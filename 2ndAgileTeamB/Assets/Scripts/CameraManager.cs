@@ -14,20 +14,15 @@ public class CameraManager : MonoBehaviour
 
     private void Start()
     {
-        transform.SetParent(player);
-
-        transform.localPosition = new Vector3(player.localPosition.x,
-                                              cameraHeight,
-                                              -cameraWidth);//player.localPosition.z - player.localPosition.y + 
-        transform.localRotation = Quaternion.identity;
+        player = GetComponent<Transform>();
+        
     }
 
     private void LateUpdate()
     {
-        //this.transform.position = new Vector3(player.localPosition.x,
-        //                                                 player.localPosition.y + cameraHeight,
-        //                                                 player.localPosition.z - cameraWidth);
-
-
+        transform.localPosition = new Vector3(player.localPosition.x,
+                                              player.localPosition.y + cameraHeight,
+                                              player.localPosition.z - cameraWidth);
+        transform.localRotation = Quaternion.identity;
     }
 }

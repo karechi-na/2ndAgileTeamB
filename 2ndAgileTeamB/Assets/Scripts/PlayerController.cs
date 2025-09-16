@@ -49,12 +49,12 @@ public class PlayerController : MonoBehaviour
     //‰ÁŒ¸‘¬‚Ì‚PƒtƒŒ[ƒ€‚²‚Æ‚Ì•Ï‰»—Ê
     private float accelRate = 3.0f;
 
-
+    public int playerNum = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        gamePad = Gamepad.current;
+        gamePad = Gamepad.all[playerNum];
     }
 
     // Update is called once per frame
