@@ -4,12 +4,16 @@
 //=================================================================================================
 
 
+using DG.Tweening.Core.Easing;
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    //ゲームマネージャー
+    private GameManager gameManager;
+
     //GamePad
     private Gamepad gamePad = null;
 
@@ -54,7 +58,13 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        gamePad = Gamepad.all[playerNum];
+        gamePad = Singleton.instance.gamePads[playerNum];
+        gameManager = Object.FindAnyObjectByType<GameManager>();
+
+        if (gamePad == null)
+        {
+            Debug.LogWarning($"Player{playerNum}のGamePadが未割当です。");
+        }
     }
 
     // Update is called once per frame
@@ -62,17 +72,21 @@ public class PlayerController : MonoBehaviour
     {
         if (gamePad == null) return;
 
-        //加速
-        if (gamePad.yButton.isPressed)
-            HoldHandle(ref holdTimeY, +accelRate);
-        else
-            holdTimeY = 0.0f;
+        if (!gameManager.gameEndFlag)
+        {
+            //加速
+            if (gamePad.yButton.isPressed)
+                HoldHandle(ref holdTimeY, +accelRate);
+            else
+                holdTimeY = 0.0f;
 
-        //減速
-        if (gamePad.bButton.isPressed)
-            HoldHandle(ref holdTimeB, -accelRate);
-        else
-            holdTimeB = 0.0f;
+            //減速
+            if (gamePad.bButton.isPressed)
+                HoldHandle(ref holdTimeB, -accelRate);
+            else
+                holdTimeB = 0.0f;
+        }
+
 
     }
 
@@ -80,31 +94,35 @@ public class PlayerController : MonoBehaviour
     {
         if (gamePad == null) return;
 
-        //上下左右の入力を受け取る
-        input = new Vector3(gamePad.leftStick.ReadValue().x, gamePad.leftStick.ReadValue().y, 0);
+        if (!gameManager.gameEndFlag)
+        {
+            //上下左右の入力を受け取る
+            input = new Vector3(gamePad.leftStick.ReadValue().x, gamePad.leftStick.ReadValue().y, 0);
 
-        //入力の値分移動
-        this.gameObject.transform.position += input * Time.deltaTime * speed;
+            //入力の値分移動
+            this.gameObject.transform.position += input * Time.deltaTime * speed;
 
-        //前進移動
-        this.gameObject.transform.position += transform.forward * Time.deltaTime * speed;
+            //前進移動
+            this.gameObject.transform.position += transform.forward * Time.deltaTime * speed;
 
-        //上下角度
-        float pitch = -input.y * maxPitch;
+            //上下角度
+            float pitch = -input.y * maxPitch;
 
-        //左右角度
-        float roll = -input.x * maxRoll;
+            //左右角度
+            float roll = -input.x * maxRoll;
 
-        //傾きに応じて旋回
-        currentYaw += input.x * rotationSpeed * Time.deltaTime;
+            //傾きに応じて旋回
+            currentYaw += input.x * rotationSpeed * Time.deltaTime;
 
-        //入力がないときは自動で水平に戻る
-        Quaternion targetrotation = Quaternion.Euler(pitch, currentYaw, roll);
+            //入力がないときは自動で水平に戻る
+            Quaternion targetrotation = Quaternion.Euler(pitch, currentYaw, roll);
 
-        //スムーズに補間
-        transform.localRotation = Quaternion.Lerp(transform.localRotation,
-                                                  targetrotation,
-                                                  Time.deltaTime * tiltSmooth);
+            //スムーズに補間
+            transform.localRotation = Quaternion.Lerp(transform.localRotation,
+                                                      targetrotation,
+                                                      Time.deltaTime * tiltSmooth);
+        }
+
     }
 
     /// <summary>
