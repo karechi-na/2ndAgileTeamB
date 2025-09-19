@@ -47,32 +47,34 @@ public class GameManager : MonoBehaviour
             //カメラを生成
             GameObject cameraObj = new GameObject($"Camera{i + 1}P");
             Camera camera = cameraObj.AddComponent<Camera>();
-            camera.AddComponent<CameraManager>();
+            CameraManager cameraManager = cameraObj.AddComponent<CameraManager>();
+            cameraManager.SetPlayer(player.transform);
 
             //カメラを各プレイヤーの子オブジェクトにする
-            cameraObj.transform.SetParent(player.transform);
-            cameraObj.transform.localPosition = new Vector3(0, 3, -10);
-            cameraObj.transform.localRotation = Quaternion.identity;
+            //cameraObj.transform.SetParent(player.transform);
+            //cameraObj.transform.localPosition = new Vector3(0, 3, -10);
+            //cameraObj.transform.localRotation = Quaternion.identity;
 
             //画面を４分割し割り当て
             switch (i)
             {
                 case 0:
-                    camera.rect = new Rect(0.0f, 0.0f, 0.5f, 0.5f);
-                    break;
-                case 1:
-                    camera.rect = new Rect(0.5f, 0.0f, 0.5f, 0.5f);
-                    break;
-                case 2:
                     camera.rect = new Rect(0.0f, 0.5f, 0.5f, 0.5f);
                     break;
-                case 3:
+                case 1:
                     camera.rect = new Rect(0.5f, 0.5f, 0.5f, 0.5f);
+                    break;
+                case 2:
+                    camera.rect = new Rect(0.0f, 0.0f, 0.5f, 0.5f);
+                    
+                    break;
+                case 3:
+                    camera.rect = new Rect(0.5f, 0.0f, 0.5f, 0.5f);
                     break;
             }
         }
 
-
+        gameEndFlag = true;
         //カウントダウンコルーチン開始
         StartCoroutine(StartCountDown());
     }
@@ -116,5 +118,8 @@ public class GameManager : MonoBehaviour
 
         //テキストを見えなくする
         startCountDownText.enabled = false;
+
+        //プレイヤー操作可能に
+        gameEndFlag = false;
     }
 }
