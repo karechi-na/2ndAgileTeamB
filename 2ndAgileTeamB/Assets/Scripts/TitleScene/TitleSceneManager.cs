@@ -29,6 +29,7 @@ public class TitleSceneManager : MonoBehaviour
             if (!startFlag[0])
             {
                 startFlag[0] = true;
+                Debug.Log("Player1‚Å‚·");
             }
         }
         if (Singleton.instance.gamePads[1].aButton.isPressed)
@@ -36,6 +37,7 @@ public class TitleSceneManager : MonoBehaviour
             if (!startFlag[1])
             {
                 startFlag[1] = true;
+                Debug.Log("Player2‚Å‚·");
             }
         }
         if (Singleton.instance.gamePads[2].aButton.isPressed)
@@ -43,6 +45,7 @@ public class TitleSceneManager : MonoBehaviour
             if (!startFlag[2])
             {
                 startFlag[2] = true;
+                Debug.Log("Player3‚Å‚·");
             }
         }
         if (Singleton.instance.gamePads[3].aButton.isPressed)
@@ -50,12 +53,13 @@ public class TitleSceneManager : MonoBehaviour
             if (!startFlag[3])
             {
                 startFlag[3] = true;
+                Debug.Log("Player4‚Å‚·");
             }
         }
 
         if (startFlag.All(x => x))
         {
-            SceneManager.LoadScene("GameScene");
+            SceneManager.LoadScene("SampleScene");
         }
 
     }
