@@ -35,6 +35,9 @@ public class CameraManager : MonoBehaviour
         //this.transform.rotation = Quaternion.identity;
 
         transform.LookAt(player);
+
+        //Bloom適応のためにレイヤー変更
+        this.gameObject.layer = 3;
     }
 
     public void SetPlayer(Transform target)

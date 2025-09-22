@@ -17,7 +17,7 @@ public class WeaponHuch : MonoBehaviour
 
     [SerializeField] private GameObject rightBackWingSlat = null;
 
-    [SerializeField] private bool huchOpen = false;
+    [SerializeField] public bool huchOpen = false;
     // Start is called before the first frame update
     void Start()
     {

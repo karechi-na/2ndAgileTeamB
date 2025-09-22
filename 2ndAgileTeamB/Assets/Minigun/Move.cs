@@ -11,6 +11,14 @@ public class Move : MonoBehaviour
     [SerializeField] private Vector3 input = Vector3.zero;
 
     [SerializeField] private WeaponHuch ww = null;
+
+    [SerializeField] private Flare flare = null;
+
+    [SerializeField] private bool rotation = false;
+
+    [SerializeField] private Misairu[] misairu = null;
+
+    [SerializeField] private int misairuNum = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,7 +28,7 @@ public class Move : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        
         var keyBord = Keyboard.current;
 
         if (keyBord == null)
@@ -38,24 +46,30 @@ public class Move : MonoBehaviour
 
         var spaseKey = keyBord.spaceKey;
 
+        var shift = keyBord.shiftKey;
+
+        var enter = keyBord.enterKey;
+
+        var alt = keyBord.altKey;
+
         rb.linearVelocity = transform.rotation * new Vector3(0f, 0f, moveSpeed);
 
-        
+        if (alt.isPressed)
+        {
+            rotation = false;
+        }
+        else
+        {
+            rotation = true;
+        }
 
-        float eulerAngleZ = transform.eulerAngles.z;
+            float eulerAngleZ = transform.eulerAngles.z;
 
         if(wKey.isPressed)
         {
             input.x -= 0.01f;
-            //transform.DORotate(new Vector3(-10f, 0f, 0f), 1f, RotateMode.WorldAxisAdd);
 
-            //if(eulerAngleZ <= 20f && eulerAngleZ >= -20f)
-            //{
-            //}
-            //else
-            //{
-            //    transform.DORotate(new Vector3(0f, 10f, 0f), 1f, RotateMode.WorldAxisAdd);
-            //}
+            transform.DORotate(new Vector3(-20.0f, 0.0f, 0.0f), 1f, RotateMode.LocalAxisAdd);
 
             ww.WingSlatMove(1, false);
             ww.WingSlatMove(2, false);
@@ -64,14 +78,7 @@ public class Move : MonoBehaviour
         }
         else if (sKey.isPressed)
         {
-            //transform.DORotate(new Vector3(10f, 0f, 0f), 1f, RotateMode.WorldAxisAdd);
-            //if(eulerAngleZ <= 20f && eulerAngleZ >= -20f)
-            //{
-            //}
-            //else
-            //{
-            //    transform.DORotate(new Vector3(0f, -10f, 0f), 1f, RotateMode.WorldAxisAdd);
-            //}
+            transform.DORotate(new Vector3(20.0f, 0.0f, 0.0f), 1f, RotateMode.LocalAxisAdd);
             input.x += 0.01f;
             ww.WingSlatMove(1, true);
             ww.WingSlatMove(2, true);
@@ -80,26 +87,23 @@ public class Move : MonoBehaviour
         }
         else
         {
-            if (input.x > 0.0f)
-            {
-                input.x -= 0.01f;
-            }
-            else if (input.x < 0.0f)
-            {
-                input.x += 0.01f;
-            }
-            else
-            {
-                input.x = 0.0f;
-            }
+            input.x = 0;
 
             ww.WingSlatMove(0, false);
         }
 
-        rb.AddTorque(input, ForceMode.Impulse);
+        if (rotation)
+        {
+            //rb.AddTorque(input, ForceMode.Impulse);
+        }
+        else
+        {
+          //  rb.AddTorque(Vector3.zero, ForceMode.Impulse);
+        }
+
         if (dKey.isPressed)
         {
-            // transform.DORotate(new Vector3(0f, 0f, -10f), 1f, RotateMode.WorldAxisAdd);
+            transform.DORotate(new Vector3(0.0f, 0.0f, -20.0f), 1f, RotateMode.LocalAxisAdd);
             input.z += 0.01f;
             ww.WingSlatMove(1, true);
             ww.WingSlatMove(2, false);
@@ -108,7 +112,7 @@ public class Move : MonoBehaviour
         }
         else if (aKey.isPressed)
         {
-            //transform.DORotate(new Vector3(0f, 0f, 10f), 1f, RotateMode.WorldAxisAdd);
+            transform.DORotate(new Vector3(0.0f, 0.0f, 20.0f), 1f, RotateMode.LocalAxisAdd);
             input.z -= 0.01f;
             ww.WingSlatMove(1, false);
             ww.WingSlatMove(2, true);
@@ -117,18 +121,7 @@ public class Move : MonoBehaviour
         }
         else
         {
-            if(input.z > 0.0f)
-            {
-                input.z -= 0.01f;
-            }
-            else if(input.z < 0.0f)
-            {
-                input.z += 0.01f;
-            }
-            else 
-            {
-                input.z = 0.0f;
-            }
+            input.z = 0;
 
             ww.WingSlatMove(0, false);
         }
@@ -137,5 +130,37 @@ public class Move : MonoBehaviour
         {
             transform.DORotate(new Vector3(0f, transform.eulerAngles.y, 0f), 1f);
         }
+
+        if (enter.wasPressedThisFrame)
+        {
+            
+            bool flareCon = flare.FlareCondition();
+            if (!flareCon)
+            {
+                flare.FlareSet();
+            }
+        }
+
+        if (alt.wasPressedThisFrame)
+        {
+            if (ww.huchOpen)
+            {
+                if (!misairu[misairuNum].engineOn)
+                {
+                    misairu[misairuNum].MisairuFire();
+                    misairuNum++;
+                    if (misairuNum >= 2)
+                    {
+                        misairuNum = 0;
+                    }
+                }
+                
+            }
+            else
+            {
+                ww.huchOpen = true;
+            }
+        }
+        
     }
 }

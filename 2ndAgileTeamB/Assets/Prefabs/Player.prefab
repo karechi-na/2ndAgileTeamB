@@ -128,3 +128,4 @@ MonoBehaviour:
   maxRoll: 45
   maxPitch: 30
   tiltSmooth: 5
+  playerNum: 0
