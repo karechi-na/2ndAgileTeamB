@@ -55,6 +55,24 @@ public class PlayerController : MonoBehaviour
 
     public int playerNum = 0;
 
+    [Header("銃武装オブジェクト１")]
+    [SerializeField] private NormalGun minigun1 = null;
+
+    [Header("銃武装オブジェクト２")]
+    [SerializeField] private NormalGun minigun2 = null;
+
+    [Header("フレア")]
+    [SerializeField] private Flare flare1 = null;
+
+    [Header("フレア")]
+    [SerializeField] private Flare flare2 = null;
+
+    [Header("ミサイル")]
+    [SerializeField] private Misairu[] misairus = null;
+
+    [Header("ミサイルの発射番号")]
+    [SerializeField] private int misairuUseNum = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -85,6 +103,36 @@ public class PlayerController : MonoBehaviour
                 HoldHandle(ref holdTimeB, -accelRate);
             else
                 holdTimeB = 0.0f;
+
+            //機関銃操作
+            if (gamePad.rightTrigger.isPressed)
+            {
+                minigun1.isUse = true;
+                minigun2.isUse = true;
+            }
+            else
+            {
+                minigun1.isUse = false;
+                minigun2.isUse = false;
+            }
+
+            //フレア操作
+            if (gamePad.xButton.isPressed)
+            {
+                flare1.FlareSet();
+                flare2.FlareSet();
+            }
+
+            //ミサイル操作
+            if(gamePad.leftTrigger.isPressed && gamePad.rightTrigger.isPressed)
+            {
+                misairus[misairuUseNum].MisairuFire();
+                misairuUseNum++;
+                if(misairuUseNum >= 2)
+                {
+                    misairuUseNum = 0;
+                }
+            }
         }
 
 
