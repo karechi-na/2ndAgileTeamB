@@ -77,6 +77,8 @@ public class TitleSceneManager : MonoBehaviour
         //‘Sˆõ€”õŠ®—¹‚ÅŽÀs
         if (startFlag.All(x => x))
         {
+            Singleton.instance.playerCondition = Random.Range(0, 4);
+
             StartCoroutine(SceneTransition());
         }
 

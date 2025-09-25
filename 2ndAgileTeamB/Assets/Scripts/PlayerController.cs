@@ -55,6 +55,9 @@ public class PlayerController : MonoBehaviour
 
     public int playerNum = 0;
 
+    //プレイヤーの状態
+    public string playerIndex = string.Empty;
+
     [Header("銃武装オブジェクト１")]
     [SerializeField] private NormalGun minigun1 = null;
 
@@ -82,6 +85,16 @@ public class PlayerController : MonoBehaviour
         if (gamePad == null)
         {
             Debug.LogWarning($"Player{playerNum}のGamePadが未割当です。");
+        }
+
+        //プレイヤーの状態を割り振り
+        if (playerNum == Singleton.instance.playerCondition)
+        {
+            playerIndex = "逃走者";
+        }
+        else
+        {
+            playerIndex = "鬼";
         }
     }
 

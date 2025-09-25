@@ -32,6 +32,8 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+
         for (int i = 0; i < 4; i++)
         {
             //プレイヤーを生成
@@ -50,11 +52,7 @@ public class GameManager : MonoBehaviour
             CameraManager cameraManager = cameraObj.AddComponent<CameraManager>();
             cameraManager.SetPlayer(player.transform);
 
-            //カメラを各プレイヤーの子オブジェクトにする
-            //cameraObj.transform.SetParent(player.transform);
-            //cameraObj.transform.localPosition = new Vector3(0, 3, -10);
-            //cameraObj.transform.localRotation = Quaternion.identity;
-
+           
             //画面を４分割し割り当て
             switch (i)
             {
