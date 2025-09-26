@@ -81,6 +81,7 @@ public class PlayerController : MonoBehaviour
         Runner,
         Hunter
     }
+    public PlayerState state;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -97,11 +98,11 @@ public class PlayerController : MonoBehaviour
         //ƒvƒŒƒCƒ„[‚Ìó‘Ô‚ğŠ„‚èU‚è
         if (playerNum == Singleton.instance.playerCondition)
         {
-            playerIndex = (int)PlayerState.Runner;
+            state = PlayerState.Runner;
         }
         else
         {
-            playerIndex = (int)PlayerState.Hunter;
+            state = PlayerState.Hunter;
         }
     }
 

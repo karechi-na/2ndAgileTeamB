@@ -8,6 +8,7 @@ public class PlayerConditionDisplay : MonoBehaviour
     private TextMeshProUGUI myText = null;
     private PlayerController playerController = null;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,14 +19,21 @@ public class PlayerConditionDisplay : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        myText.text = playerController.playerIndex.ToString();
-        if (playerController.playerIndex == 0)
+        //intをenumにキャスト
+        PlayerController.PlayerState playerState = (PlayerController.PlayerState)playerController.state;
+
+        myText.text = playerState.ToString();
+
+        //プレイヤーの状態に合わせてUIのカラーを変更
+        switch (playerController.state)
         {
-            myText.color = Color.blue;
+            case PlayerController.PlayerState.Runner:
+                myText.color = Color.blue;
+                break;
+            case PlayerController.PlayerState.Hunter:
+                myText.color = Color.red;
+                break;
         }
-        else
-        {
-            myText.color = Color.red;
-        }
+
     }
 }
