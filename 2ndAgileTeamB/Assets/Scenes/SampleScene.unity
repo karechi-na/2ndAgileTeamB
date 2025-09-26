@@ -793,7 +793,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f51195fba4f271845b76701c716c0038, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneReference: {fileID: 11400000, guid: 1f18efc719c4ef7439975edffe483ad7, type: 2}
   playerPrefab: {fileID: 2185911296347063389, guid: f80c7142297005142a9c1b864d443070, type: 3}
+  canvas: {fileID: 1185101790}
   timerText: {fileID: 862308595}
   timerMinutes: 3
   timerSeconds: 0

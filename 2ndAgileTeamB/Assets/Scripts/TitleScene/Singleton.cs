@@ -14,6 +14,10 @@ public class Singleton : MonoBehaviour
 
     public Gamepad[] gamePads = new Gamepad[4];
 
+    //スタート時の逃げ側のプレイヤー決定用スクリプト
+    public int playerCondition = 0;
+
+    public int winnerNum = 0;
 
     private void Awake()
     {
