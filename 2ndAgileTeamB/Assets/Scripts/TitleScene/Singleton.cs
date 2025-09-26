@@ -17,6 +17,8 @@ public class Singleton : MonoBehaviour
     //スタート時の逃げ側のプレイヤー決定用スクリプト
     public int playerCondition = 0;
 
+    public int winnerNum = 0;
+
     private void Awake()
     {
         if (instance == null)

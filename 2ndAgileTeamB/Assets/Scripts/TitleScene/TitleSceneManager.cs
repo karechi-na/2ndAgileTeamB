@@ -21,6 +21,8 @@ public class TitleSceneManager : MonoBehaviour
     [Header("準備完了テキスト")]
     [SerializeField] private TextMeshProUGUI[] playerReadyText = new TextMeshProUGUI[] { };
 
+    [SerializeField] private SceneReference scene;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,6 +35,7 @@ public class TitleSceneManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //Player1準備完了
         if (Singleton.instance.gamePads[0].aButton.isPressed)
         {
             if (!startFlag[0])
@@ -43,6 +46,7 @@ public class TitleSceneManager : MonoBehaviour
                 Debug.Log("Player1です");
             }
         }
+        //Player2準備完了
         if (Singleton.instance.gamePads[1].aButton.isPressed)
         {
             if (!startFlag[1])
@@ -53,6 +57,7 @@ public class TitleSceneManager : MonoBehaviour
                 Debug.Log("Player2です");
             }
         }
+        //Player3準備完了
         if (Singleton.instance.gamePads[2].aButton.isPressed)
         {
             if (!startFlag[2])
@@ -63,6 +68,7 @@ public class TitleSceneManager : MonoBehaviour
                 Debug.Log("Player3です");
             }
         }
+        //Player4準備完了
         if (Singleton.instance.gamePads[3].aButton.isPressed)
         {
             if (!startFlag[3])
@@ -77,8 +83,10 @@ public class TitleSceneManager : MonoBehaviour
         //全員準備完了で実行
         if (startFlag.All(x => x))
         {
+            //逃げ側のプレイヤー決定
             Singleton.instance.playerCondition = Random.Range(0, 4);
 
+            //シーン遷移
             StartCoroutine(SceneTransition());
         }
 
@@ -111,6 +119,21 @@ public class TitleSceneManager : MonoBehaviour
         //1秒待機
         yield return new WaitForSeconds(1.0f);
 
-        SceneManager.LoadScene("SampleScene");
+        LoadScene();
+    }
+
+    /// <summary>
+    /// シーン遷移メソッド
+    /// </summary>
+    public void LoadScene()
+    {
+        if (!string.IsNullOrEmpty(scene.SceneName))
+        {
+            SceneManager.LoadScene(scene.SceneName);
+        }
+        else
+        {
+            Debug.LogWarning("シーンが設定されていません");
+        }
     }
 }

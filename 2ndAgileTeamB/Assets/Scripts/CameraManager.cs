@@ -21,18 +21,12 @@ public class CameraManager : MonoBehaviour
     {
         if (player == null) return;
 
-
-        //Vector3 newPos = new Vector3(player.position.x,
-        //                                 player.position.y + cameraHeight,
-        //                                 player.position.z - cameraDistance);
-
+        //プレイヤーの後ろについていくように
         Vector3 behind = -player.forward * cameraDistance;
 
         Vector3 newPos = player.position + behind + Vector3.up * cameraHeight;
 
         transform.position = newPos;
-
-        //this.transform.rotation = Quaternion.identity;
 
         transform.LookAt(player);
 
@@ -40,6 +34,10 @@ public class CameraManager : MonoBehaviour
         this.gameObject.layer = 3;
     }
 
+    /// <summary>
+    /// プレイヤーのTransformを参照するメソッド
+    /// </summary>
+    /// <param name="target"></param>
     public void SetPlayer(Transform target)
     {
         player = target;

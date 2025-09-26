@@ -56,7 +56,7 @@ public class PlayerController : MonoBehaviour
     public int playerNum = 0;
 
     //プレイヤーの状態
-    public string playerIndex = string.Empty;
+    public int playerIndex = 0;
 
     [Header("銃武装オブジェクト１")]
     [SerializeField] private NormalGun minigun1 = null;
@@ -76,9 +76,16 @@ public class PlayerController : MonoBehaviour
     [Header("ミサイルの発射番号")]
     [SerializeField] private int misairuUseNum = 0;
 
+    public enum PlayerState
+    {
+        Runner,
+        Hunter
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //ゲームパッド割り当て
         gamePad = Singleton.instance.gamePads[playerNum];
         gameManager = Object.FindAnyObjectByType<GameManager>();
 
@@ -90,11 +97,11 @@ public class PlayerController : MonoBehaviour
         //プレイヤーの状態を割り振り
         if (playerNum == Singleton.instance.playerCondition)
         {
-            playerIndex = "逃走者";
+            playerIndex = (int)PlayerState.Runner;
         }
         else
         {
-            playerIndex = "鬼";
+            playerIndex = (int)PlayerState.Hunter;
         }
     }
 
