@@ -113129,7 +113129,7 @@ GameObject:
   - component: {fileID: 1534108289039050412}
   m_Layer: 0
   m_Name: flare (7)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -117879,7 +117879,7 @@ GameObject:
   - component: {fileID: 7357296916124074441}
   m_Layer: 0
   m_Name: flare (10)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -249753,7 +249753,7 @@ GameObject:
   - component: {fileID: 8394472737146562028}
   m_Layer: 0
   m_Name: flare (1)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -268717,7 +268717,7 @@ GameObject:
   - component: {fileID: 6559188756090939083}
   m_Layer: 0
   m_Name: flare (4)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -372521,7 +372521,7 @@ GameObject:
   - component: {fileID: 9123761804486158292}
   m_Layer: 0
   m_Name: flare (4)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -447960,7 +447960,7 @@ GameObject:
   - component: {fileID: 6531241410656045363}
   m_Layer: 0
   m_Name: "F22\u30E9\u30D7\u30BF\u30FC"
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -447985,6 +447985,7 @@ Transform:
   - {fileID: 9089377817676081371}
   - {fileID: 57719463124896091}
   - {fileID: 1791681368491810464}
+  - {fileID: 3085136375110647222}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2870705238851229375
@@ -448074,6 +448075,7 @@ MonoBehaviour:
   maxPitch: 30
   tiltSmooth: 5
   playerNum: 0
+  playerIndex: 0
   minigun1: {fileID: 2442827313714986055}
   minigun2: {fileID: 6898564644193938044}
   flare1: {fileID: 3851829068201724552}
@@ -448082,6 +448084,7 @@ MonoBehaviour:
   - {fileID: 8836678428330041579}
   - {fileID: 209555585881515212}
   misairuUseNum: 0
+  lookOn: {fileID: 8476116264352733258}
 --- !u!1 &2186398779171826355
 GameObject:
   m_ObjectHideFlags: 0
@@ -495348,7 +495351,7 @@ GameObject:
   - component: {fileID: 1056731144224734054}
   m_Layer: 0
   m_Name: flare (6)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -537671,7 +537674,7 @@ GameObject:
   - component: {fileID: 2155062964682555403}
   m_Layer: 0
   m_Name: flare (9)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -659731,7 +659734,7 @@ GameObject:
   - component: {fileID: 7836941188458055981}
   m_Layer: 0
   m_Name: flare (6)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -768028,6 +768031,7 @@ MonoBehaviour:
   moveDelta: 0
   explosion: {fileID: 3293096596876440271}
   canFire: 1
+  targetChaseMood: 0
 --- !u!54 &639173906346837167
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -952205,7 +952209,7 @@ GameObject:
   - component: {fileID: 7788305098871824571}
   m_Layer: 0
   m_Name: flare (2)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -956982,7 +956986,7 @@ GameObject:
   - component: {fileID: 82952855729430925}
   m_Layer: 0
   m_Name: flare (9)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1103319,7 +1103323,7 @@ GameObject:
   - component: {fileID: 3075811206142770038}
   m_Layer: 0
   m_Name: flare (1)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1122307,7 +1122311,7 @@ GameObject:
   - component: {fileID: 7309112667856463158}
   m_Layer: 0
   m_Name: flare (7)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1240189,7 +1240193,7 @@ GameObject:
   - component: {fileID: 4976705182290897904}
   m_Layer: 0
   m_Name: flare (8)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1466626,7 +1466630,7 @@ GameObject:
   - component: {fileID: 2667204642804890964}
   m_Layer: 0
   m_Name: flare (10)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1485425,7 +1485429,7 @@ GameObject:
   - component: {fileID: 6159987233739438693}
   m_Layer: 0
   m_Name: flare (2)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1499859,6 +1499863,7 @@ MonoBehaviour:
   moveDelta: 0
   explosion: {fileID: 1787487637758809815}
   canFire: 1
+  targetChaseMood: 0
 --- !u!54 &7754045266529410408
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1594078,7 +1594083,7 @@ GameObject:
   - component: {fileID: 1705592761552362605}
   m_Layer: 0
   m_Name: flare (8)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1702152,7 +1702157,7 @@ GameObject:
   - component: {fileID: 2541274631851839309}
   m_Layer: 0
   m_Name: flare (5)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1758800,7 +1758805,7 @@ GameObject:
   - component: {fileID: 5341166483111746996}
   m_Layer: 0
   m_Name: flare (3)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1796730,7 +1796735,7 @@ GameObject:
   - component: {fileID: 6140092890958546791}
   m_Layer: 0
   m_Name: flare (3)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1839095,6 +1839100,75 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1 &8736583668657478039
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3085136375110647222}
+  - component: {fileID: 4944681252476807749}
+  - component: {fileID: 8476116264352733258}
+  m_Layer: 0
+  m_Name: lookEye
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3085136375110647222
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8736583668657478039}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 17.62}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6654186516327678796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &4944681252476807749
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8736583668657478039}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4, y: 4, z: 72.168274}
+  m_Center: {x: 0, y: 0, z: 35.584137}
+--- !u!114 &8476116264352733258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8736583668657478039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14e642109e39a1047984110802d6db3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lookOnTargetPos: {fileID: 0}
+  playerNum: 0
+  targetSearch: 0
 --- !u!1 &8749911038377737034
 GameObject:
   m_ObjectHideFlags: 0
@@ -1839109,7 +1839183,7 @@ GameObject:
   - component: {fileID: 3121139979718318591}
   m_Layer: 0
   m_Name: flare (5)
-  m_TagString: Untagged
+  m_TagString: Flare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

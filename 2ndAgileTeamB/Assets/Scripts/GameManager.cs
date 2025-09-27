@@ -155,10 +155,10 @@ public class GameManager : MonoBehaviour
         if (!gameEndFlag)
         {
             //タイマー
-            if (timerMinutes >= 0.0f && timerSeconds > 0.0f)
+            if (timerMinutes >= 0.0f && timerSeconds >= 0.0f)
             {
                 timerSeconds -= Time.deltaTime;
-                if (timerSeconds <= 0.0f && timerMinutes > 0.0f)
+                if (timerSeconds <= 0.0f && timerMinutes >= 0.0f)
                 {
                     timerSeconds = 59.9999f;
                     timerMinutes -= 1;
@@ -189,7 +189,7 @@ public class GameManager : MonoBehaviour
                     Singleton.instance.winnerNum = runnerPlayer.playerNum;
                     Debug.Log($"勝者{runnerPlayer.playerNum + 1}P！");
 
-                    SceneManager.LoadScene(sceneReference.EndSceneName);
+                    //SceneManager.LoadScene(sceneReference.EndSceneName);
                 }
                 else
                 {

@@ -37,6 +37,8 @@ public class Misairu : MonoBehaviour
     [Header("”­ŽË‚Å‚«‚é‚©‚Ç‚¤‚©")]
     [SerializeField] private bool canFire = false;
 
+    [SerializeField] private bool targetChaseMood = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,6 +51,20 @@ public class Misairu : MonoBehaviour
         if(!engineOn && canFire)
         {
             transform.position = huchPos.position;
+
+            transform.eulerAngles = f22.transform.eulerAngles;
+        }
+
+        if (engineOn && target != null)
+        {
+            transform.LookAt(target.position);
+        }
+
+        if (targetChaseMood)
+        {
+            Vector3 move = target.position - transform.position;
+            Vector3 chaseVec = move.normalized;
+            rb.linearVelocity = chaseVec * moveSpeed;
         }
     }
 
@@ -116,12 +132,12 @@ public class Misairu : MonoBehaviour
         yield return new WaitForSeconds(1f);
         rb.useGravity = false;
         jet.Play();
-        transform.LookAt(target.position);
-        Vector3 move = target.position - transform.position;
-        Vector3 chaseVec = move.normalized;
-        rb.linearVelocity = chaseVec * moveSpeed;
-        yield return new WaitForSeconds(20.0f);
-        StartCoroutine("NotTargetMisairu");
+
+        yield return new WaitForSeconds(10.0f);
+        if (targetChaseMood)
+        {
+            StartCoroutine("NotTargetMisairu");
+        }
     }
 
     private IEnumerator MisairuReset()
@@ -138,8 +154,14 @@ public class Misairu : MonoBehaviour
         MisairuAcses();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        
+        if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Ground") || other.CompareTag("Flare"))
+        {
+            targetChaseMood = false;
+            target = null;
+            explosion.Play();
+            StartCoroutine("MisairuReset");
+        }
     }
 }

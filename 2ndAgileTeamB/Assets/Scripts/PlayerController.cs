@@ -20,10 +20,10 @@ public class PlayerController : MonoBehaviour
     //ゲームパッドの入力変数
     private Vector3 input = Vector3.zero;
 
-    [Header("プレイヤーのスピード"), Range(1, 20)]
+    [Header("プレイヤーのスピード"), Range(1, 60)]
     public float speed = 0;
 
-    [Header("プレイヤーのマックススピード"), Range(5, 20)]
+    [Header("プレイヤーのマックススピード"), Range(5,60)]
     public float maxSpeed = 0.0f;
 
     [Header("プレイヤーの最小スピード"), Range(1, 10)]
@@ -75,6 +75,9 @@ public class PlayerController : MonoBehaviour
 
     [Header("ミサイルの発射番号")]
     [SerializeField] private int misairuUseNum = 0;
+
+    [Header("プレイヤーのロックオン範囲")]
+    [SerializeField] private LookOnControlle lookOn = null;
 
     public enum PlayerState
     {
@@ -147,12 +150,39 @@ public class PlayerController : MonoBehaviour
             //ミサイル操作
             if(gamePad.leftTrigger.isPressed && gamePad.rightTrigger.isPressed)
             {
-                misairus[misairuUseNum].MisairuFire();
-                misairuUseNum++;
-                if(misairuUseNum >= 2)
+                lookOn.targetSearch = true;
+
+                if(lookOn.lookOnTargetPos != null)
                 {
-                    misairuUseNum = 0;
+                    if (!misairus[misairuUseNum].engineOn)
+                    {
+                        misairus[misairuUseNum].TargetSetting(lookOn.lookOnTargetPos.transform);
+                        misairus[misairuUseNum].MisairuFire();
+                        misairuUseNum += 1;
+                        if (misairuUseNum >= 2)
+                        {
+                            misairuUseNum = 0;
+                        }
+                    }
+                   
                 }
+                else
+                {
+                    if (!misairus[misairuUseNum].engineOn)
+                    {
+                        misairus[misairuUseNum].MisairuFire();
+                        misairuUseNum += 1;
+                        if (misairuUseNum >= 2)
+                        {
+                            misairuUseNum = 0;
+                        }
+                    }
+                }
+                
+            }
+            else
+            {
+                lookOn.targetSearch = false;
             }
         }
 
