@@ -6,7 +6,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.iOS;
+
 
 public class Singleton : MonoBehaviour
 {
