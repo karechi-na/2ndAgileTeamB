@@ -79,6 +79,9 @@ public class PlayerController : MonoBehaviour
     [Header("プレイヤーのロックオン範囲")]
     [SerializeField] private LookOnControlle lookOn = null;
 
+    [Header("ミサイルの格納庫")]
+    [SerializeField] private WeaponHuch huch = null;
+
     public enum PlayerState
     {
         Runner,
@@ -152,33 +155,35 @@ public class PlayerController : MonoBehaviour
             {
                 lookOn.targetSearch = true;
 
-                if(lookOn.lookOnTargetPos != null)
+                if (!misairus[misairuUseNum].engineOn)
                 {
-                    if (!misairus[misairuUseNum].engineOn)
+                    if (lookOn.lookOnTargetPos != null)
                     {
-                        misairus[misairuUseNum].TargetSetting(lookOn.lookOnTargetPos.transform);
-                        misairus[misairuUseNum].MisairuFire();
-                        misairuUseNum += 1;
-                        if (misairuUseNum >= 2)
+                        if (!misairus[misairuUseNum].engineOn)
                         {
-                            misairuUseNum = 0;
+                            misairus[misairuUseNum].TargetSetting(lookOn.lookOnTargetPos.transform);
+                            misairus[misairuUseNum].MisairuFire();
+                            misairuUseNum += 1;
+                            if (misairuUseNum >= 2)
+                            {
+                                misairuUseNum = 0;
+                            }
+                        }
+
+                    }
+                    else
+                    {
+                        if (!misairus[misairuUseNum].engineOn)
+                        {
+                            misairus[misairuUseNum].MisairuFire();
+                            misairuUseNum += 1;
+                            if (misairuUseNum >= 2)
+                            {
+                                misairuUseNum = 0;
+                            }
                         }
                     }
-                   
-                }
-                else
-                {
-                    if (!misairus[misairuUseNum].engineOn)
-                    {
-                        misairus[misairuUseNum].MisairuFire();
-                        misairuUseNum += 1;
-                        if (misairuUseNum >= 2)
-                        {
-                            misairuUseNum = 0;
-                        }
-                    }
-                }
-                
+                }                              
             }
             else
             {
