@@ -255027,7 +255027,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationX:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -255080,7 +255080,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -448085,6 +448085,7 @@ MonoBehaviour:
   - {fileID: 209555585881515212}
   misairuUseNum: 0
   lookOn: {fileID: 8476116264352733258}
+  huch: {fileID: 0}
 --- !u!1 &2186398779171826355
 GameObject:
   m_ObjectHideFlags: 0

@@ -32,10 +32,10 @@ public class PlayerController : MonoBehaviour
     [Header("旋回スピード"), Range(1, 50)]
     public float rotationSpeed = 0.0f;
 
-    [Header("傾きの角度(ロール最大値)"), Range(0, 45)]
+    [Header("傾きの角度(ロール最大値)"), Range(0, 90)]
     public float maxRoll = 0.0f;
 
-    [Header("傾きの角度(ピッチ最大値)"), Range(1, 30)]
+    [Header("傾きの角度(ピッチ最大値)"), Range(1, 90)]
     public float maxPitch = 0.0f;
 
     [Header("傾きの補間スピード"), Range(1, 5)]
@@ -87,7 +87,7 @@ public class PlayerController : MonoBehaviour
         Runner,
         Hunter
     }
-    public PlayerState state;
+    public PlayerState state { get; private set; }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -201,7 +201,9 @@ public class PlayerController : MonoBehaviour
         if (!gameManager.gameEndFlag)
         {
             //上下左右の入力を受け取る
-            input = new Vector3(gamePad.leftStick.ReadValue().x, gamePad.leftStick.ReadValue().y, 0);
+            input = new Vector3(gamePad.leftStick.ReadValue().x,
+                                gamePad.leftStick.ReadValue().y,
+                                0);
 
             //入力の値分移動
             this.gameObject.transform.position += input * Time.deltaTime * speed;
