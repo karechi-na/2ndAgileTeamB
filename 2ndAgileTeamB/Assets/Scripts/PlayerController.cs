@@ -6,6 +6,7 @@
 
 using DG.Tweening.Core.Easing;
 using JetBrains.Annotations;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -71,10 +72,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Flare flare2 = null;
 
     [Header("ミサイル")]
-    [SerializeField] private Misairu[] misairus = null;
+    [SerializeField] private Misairu misairus = null;
 
-    [Header("ミサイルの発射番号")]
-    [SerializeField] private int misairuUseNum = 0;
+    [Header("ミサイルの残弾数")]
+    [SerializeField] private int misairuCount = 0;
 
     [Header("プレイヤーのロックオン範囲")]
     [SerializeField] private LookOnControlle lookOn = null;
@@ -82,12 +83,15 @@ public class PlayerController : MonoBehaviour
     [Header("ミサイルの格納庫")]
     [SerializeField] private WeaponHuch huch = null;
 
+    [Header("ミサイルを発射したかのトリガー")]
+    [SerializeField] private bool isFire = false;
+
     public enum PlayerState
     {
         Runner,
         Hunter
     }
-    public PlayerState state { get; private set; }
+    public PlayerState state; //{ get; private set; }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -151,44 +155,34 @@ public class PlayerController : MonoBehaviour
             }
 
             //ミサイル操作
-            if(gamePad.leftTrigger.isPressed && gamePad.rightTrigger.isPressed)
+            if (gamePad.leftTrigger.isPressed)
             {
                 lookOn.targetSearch = true;
-
-                if (!misairus[misairuUseNum].engineOn)
-                {
-                    if (lookOn.lookOnTargetPos != null)
-                    {
-                        if (!misairus[misairuUseNum].engineOn)
-                        {
-                            misairus[misairuUseNum].TargetSetting(lookOn.lookOnTargetPos.transform);
-                            misairus[misairuUseNum].MisairuFire();
-                            misairuUseNum += 1;
-                            if (misairuUseNum >= 2)
-                            {
-                                misairuUseNum = 0;
-                            }
-                        }
-
-                    }
-                    else
-                    {
-                        if (!misairus[misairuUseNum].engineOn)
-                        {
-                            misairus[misairuUseNum].MisairuFire();
-                            misairuUseNum += 1;
-                            if (misairuUseNum >= 2)
-                            {
-                                misairuUseNum = 0;
-                            }
-                        }
-                    }
-                }                              
             }
             else
             {
                 lookOn.targetSearch = false;
             }
+
+            if (gamePad.leftTrigger.isPressed && gamePad.rightTrigger.wasPressedThisFrame)
+            {
+                lookOn.targetSearch = true;
+
+                if (!isFire)
+                {
+                    if (lookOn.lookOnTargetPos == null)
+                    {
+                        StartCoroutine(MisaillFire(false));
+                    }
+                    else
+                    {
+                        Debug.Log("LookOn");
+                        StartCoroutine(MisaillFire(true));
+                    }
+                }
+
+            }
+           
         }
 
 
@@ -243,5 +237,30 @@ public class PlayerController : MonoBehaviour
             //最低速度から最高速度までの間で変化
             speed = Mathf.Clamp(speed + accel * Time.deltaTime, minSpeed, maxSpeed);
         }
+    }
+
+    /// <summary>
+    /// ミサイル発射コルーチン
+    /// </summary>
+    /// <param name="isTarget">ロックオン対象の有無</param>
+    /// <returns></returns>
+    private IEnumerator MisaillFire(bool isTarget)
+    {
+        if(misairuCount > 0)
+        {
+            isFire = true;
+            misairuCount -= 1;
+            Misairu nowFireMisaill = Instantiate(misairus);
+            nowFireMisaill.transform.position = huch.transform.position;
+            nowFireMisaill.InstanMisaill(this, transform.eulerAngles);
+            if (isTarget)
+            {
+                nowFireMisaill.TargetSetting(lookOn.lookOnTargetPos.transform);
+            }
+            nowFireMisaill.MisairuFire();
+            yield return new WaitForSeconds(7.0f);
+            isFire = false;
+        }
+        
     }
 }

@@ -39,6 +39,12 @@ public class Misairu : MonoBehaviour
 
     [SerializeField] private bool targetChaseMood = false;
 
+    [Header("発射元のプレイヤー")]
+    [SerializeField] private PlayerController myPlayer = null;
+
+    [Header("ミサイルの発射元番号")]
+    [SerializeField] private int userNum = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -48,12 +54,12 @@ public class Misairu : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(!engineOn && canFire)
-        {
-            transform.position = huchPos.position;
+        //if(!engineOn && canFire)
+        //{
+        //    transform.position = huchPos.position;
 
-            transform.eulerAngles = f22.transform.eulerAngles;
-        }
+        //    transform.eulerAngles = f22.transform.eulerAngles;
+        //}
 
         if (engineOn && target != null)
         {
@@ -73,18 +79,27 @@ public class Misairu : MonoBehaviour
         target = targetPos;
     }
 
-    public void MisairuFire()
+    public void InstanMisaill(PlayerController player, Vector3 eulerAngle)
     {
         if (!engineOn)
         {
-            if(target != null)
-            {
-                StartCoroutine("TargetChase");
-            }
-            else
-            {
-                StartCoroutine("NotTargetMisairu");
-            }
+            transform.eulerAngles = eulerAngle;
+
+            myPlayer = player;
+
+            userNum = myPlayer.playerNum;
+        }
+    }
+
+    public void MisairuFire()
+    {
+        if (target != null)
+        {
+            StartCoroutine("TargetChase");
+        }
+        else
+        {
+            StartCoroutine("NotTargetMisairu");
         }
     }
 
@@ -101,7 +116,7 @@ public class Misairu : MonoBehaviour
     private IEnumerator NotTargetMisairu()
     {
         engineOn = true;
-        this.gameObject.transform.parent = null;
+        //this.gameObject.transform.parent = null;
         rb.useGravity = true;
         rb.isKinematic = false;
         yield return new WaitForSeconds(1f);
@@ -113,13 +128,15 @@ public class Misairu : MonoBehaviour
             yield return new WaitForSeconds(20.0f);
             rb.linearVelocity = Vector3.zero;
             explosion.Play();
-            StartCoroutine("MisairuReset");
+            gameObject.SetActive(false);
+            //StartCoroutine("MisairuReset");
         }
         else
         {
             rb.linearVelocity = Vector3.zero;
             explosion.Play();
-            StartCoroutine("MisairuReset");
+            gameObject.SetActive(false);
+            //StartCoroutine("MisairuReset");
         }
     }
 
@@ -130,6 +147,7 @@ public class Misairu : MonoBehaviour
         rb.useGravity = true;
         rb.isKinematic = false;
         yield return new WaitForSeconds(1f);
+        targetChaseMood = true;
         rb.useGravity = false;
         jet.Play();
 
@@ -143,25 +161,55 @@ public class Misairu : MonoBehaviour
     private IEnumerator MisairuReset()
     {
         jet.Stop();
+        rb.linearVelocity = Vector3.zero;
+        yield return new WaitForSeconds(2.0f);
         explosion.Stop();
-        transform.position = huchPos.position;
-        gameObject.transform.parent = f22.transform;
-        transform.eulerAngles = f22.transform.eulerAngles;
+        //transform.position = huchPos.position;
+        //gameObject.transform.parent = f22.transform;
+       // transform.eulerAngles = f22.transform.eulerAngles;
         rb.isKinematic = false;
         rb.useGravity = false;
         engineOn = false;
         yield return new WaitForSeconds(0.5f);
-        MisairuAcses();
+        gameObject.SetActive(false);
+       // MisairuAcses();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Ground") || other.CompareTag("Flare"))
+        if (other.gameObject.CompareTag("Ground") || other.CompareTag("Flare"))
         {
             targetChaseMood = false;
             target = null;
             explosion.Play();
             StartCoroutine("MisairuReset");
+            
+        }
+
+        if (other.CompareTag("Player"))
+        {
+            var collisionPlayer = other.GetComponent<PlayerController>();
+
+            if(collisionPlayer != null && collisionPlayer.playerNum != userNum)
+            {
+                if(collisionPlayer.state == PlayerController.PlayerState.Runner)
+                {
+                    targetChaseMood = false;
+                    target = null;
+                    explosion.Play();
+                    collisionPlayer.state = PlayerController.PlayerState.Hunter;
+                    myPlayer.state = PlayerController.PlayerState.Runner;
+                    StartCoroutine("MisairuReset");
+                }
+                else
+                {
+                    targetChaseMood = false;
+                    target = null;
+                    explosion.Play();
+                    StartCoroutine("MisairuReset");
+                }
+                
+            }
         }
     }
 }
