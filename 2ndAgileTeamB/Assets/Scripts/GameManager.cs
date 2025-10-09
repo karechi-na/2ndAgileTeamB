@@ -19,7 +19,12 @@ public class GameManager : MonoBehaviour
     [Header("プレイヤーのプレハブ")]
     [SerializeField] private GameObject playerPrefab = null;
 
+    [Header("各プレイヤーのカメラに対応させるキャンバス")]
+    [SerializeField] private Canvas canvasPrefab = null;
+
     private GameObject[] players = new GameObject[4];
+
+    [SerializeField] private Canvas[] canvases = new Canvas[4];
 
     [Header("キャンバス")]
     [SerializeField] private Canvas canvas = null;
@@ -51,7 +56,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
 
-
+        //各プレイヤーの生成とそれに伴うカメラ、UIの設定
         for (int i = 0; i < playerCount; i++)
         {
             //プレイヤーを生成
@@ -96,6 +101,9 @@ public class GameManager : MonoBehaviour
 
             //playerの座標を参照
             cameraManager.SetPlayer(player.transform);
+            //各プレイヤー用のキャンバスを生成
+            //cameraManager.cameraCanvas = Instantiate(canvasPrefab);
+            //cameraManager.cameraCanvas.name = $"Canvas{i + 1}P";
 
 
             //画面を４分割し割り当て
@@ -112,6 +120,8 @@ public class GameManager : MonoBehaviour
                     rect.pivot = rectPivot;
                     rect.anchoredPosition = new Vector2(anchorPosX, -anchorPosY);
                     rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
+
+                    cameraManager.cameraCanvas = canvases[i];
                     break;
                 case 1:
                     camera.rect = new Rect(0.5f, 0.5f, 0.5f, 0.5f);
@@ -121,6 +131,8 @@ public class GameManager : MonoBehaviour
                     rect.pivot = rectPivot;
                     rect.anchoredPosition = new Vector2(-anchorPosX, -anchorPosY);
                     rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
+
+                    cameraManager.cameraCanvas = canvases[i];
                     break;
                 case 2:
                     camera.rect = new Rect(0.0f, 0.0f, 0.5f, 0.5f);
@@ -130,6 +142,8 @@ public class GameManager : MonoBehaviour
                     rect.pivot = rectPivot;
                     rect.anchoredPosition = new Vector2(anchorPosX, -anchorPosY);
                     rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
+
+                    cameraManager.cameraCanvas = canvases[i];
                     break;
                 case 3:
                     camera.rect = new Rect(0.5f, 0.0f, 0.5f, 0.5f);
@@ -139,14 +153,16 @@ public class GameManager : MonoBehaviour
                     rect.pivot = rectPivot;
                     rect.anchoredPosition = new Vector2(-anchorPosX, -anchorPosY);
                     rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
+
+                    cameraManager.cameraCanvas = canvases[i];
                     break;
             }
             players[i] = player;
         }
 
-        gameEndFlag = true;
+        //gameEndFlag = true;
         //カウントダウンコルーチン開始
-        StartCoroutine(StartCountDown());
+        //StartCoroutine(StartCountDown());
     }
 
     // Update is called once per frame
@@ -189,7 +205,7 @@ public class GameManager : MonoBehaviour
                     Singleton.instance.winnerNum = runnerPlayer.playerNum;
                     Debug.Log($"勝者{runnerPlayer.playerNum + 1}P！");
 
-                    //SceneManager.LoadScene(sceneReference.EndSceneName);
+                    SceneManager.LoadScene(sceneReference.EndSceneName);
                 }
                 else
                 {

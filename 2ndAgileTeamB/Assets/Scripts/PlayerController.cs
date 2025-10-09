@@ -201,7 +201,9 @@ public class PlayerController : MonoBehaviour
         if (!gameManager.gameEndFlag)
         {
             //ã‰º¶‰E‚Ì“ü—Í‚ğó‚¯æ‚é
-            input = new Vector3(gamePad.leftStick.ReadValue().x, gamePad.leftStick.ReadValue().y, 0);
+            input = new Vector3(gamePad.leftStick.ReadValue().x,
+                                gamePad.leftStick.ReadValue().y,
+                                0);
 
             //“ü—Í‚Ì’l•ªˆÚ“®
             this.gameObject.transform.position += input * Time.deltaTime * speed;
