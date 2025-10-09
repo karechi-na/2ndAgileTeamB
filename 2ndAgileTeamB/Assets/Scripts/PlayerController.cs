@@ -24,7 +24,7 @@ public class PlayerController : MonoBehaviour
     [Header("プレイヤーのスピード"), Range(1, 60)]
     public float speed = 0;
 
-    [Header("プレイヤーのマックススピード"), Range(5,60)]
+    [Header("プレイヤーのマックススピード"), Range(5, 60)]
     public float maxSpeed = 0.0f;
 
     [Header("プレイヤーの最小スピード"), Range(1, 10)]
@@ -41,6 +41,9 @@ public class PlayerController : MonoBehaviour
 
     [Header("傾きの補間スピード"), Range(1, 5)]
     public float tiltSmooth = 0.0f;
+
+    [Header("取得したキャンバスのCanvasMangerを取得")]
+    public　CanvasManager canvasManager = null;
 
     private float currentYaw = 0.0f;
 
@@ -182,7 +185,7 @@ public class PlayerController : MonoBehaviour
                 }
 
             }
-           
+
         }
 
 
@@ -246,7 +249,7 @@ public class PlayerController : MonoBehaviour
     /// <returns></returns>
     private IEnumerator MisaillFire(bool isTarget)
     {
-        if(misairuCount > 0)
+        if (misairuCount > 0)
         {
             isFire = true;
             misairuCount -= 1;
@@ -261,6 +264,6 @@ public class PlayerController : MonoBehaviour
             yield return new WaitForSeconds(7.0f);
             isFire = false;
         }
-        
+
     }
 }

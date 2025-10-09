@@ -24,10 +24,11 @@ public class GameManager : MonoBehaviour
 
     private GameObject[] players = new GameObject[4];
 
+    [Header("各プレイヤーのキャンバス")]
     [SerializeField] private Canvas[] canvases = new Canvas[4];
 
-    [Header("キャンバス")]
-    [SerializeField] private Canvas canvas = null;
+    [Header("各プレイヤーの状態を表すキャンバス")]
+    [SerializeField] private Canvas conditionCanvas = null;
 
     //RectTransformの各要素設定用変数
     private float anchorPosX = 300.0f;
@@ -73,7 +74,7 @@ public class GameManager : MonoBehaviour
             GameObject textObj = new GameObject($"{i + 1}PPlayerConditionText", typeof(TextMeshProUGUI));
 
             //キャンバスの子に
-            textObj.transform.SetParent(canvas.transform, false);
+            textObj.transform.SetParent(conditionCanvas.transform, false);
 
             TextMeshProUGUI playerConditionText = textObj.GetComponent<TextMeshProUGUI>();
             //フォントサイズを調整
@@ -122,6 +123,8 @@ public class GameManager : MonoBehaviour
                     rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
 
                     cameraManager.cameraCanvas = canvases[i];
+
+                    controller.canvasManager = canvases[i].GetComponent<CanvasManager>();
                     break;
                 case 1:
                     camera.rect = new Rect(0.5f, 0.5f, 0.5f, 0.5f);
@@ -133,6 +136,8 @@ public class GameManager : MonoBehaviour
                     rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
 
                     cameraManager.cameraCanvas = canvases[i];
+
+                    controller.canvasManager = canvases[i].GetComponent<CanvasManager>();
                     break;
                 case 2:
                     camera.rect = new Rect(0.0f, 0.0f, 0.5f, 0.5f);
@@ -144,6 +149,8 @@ public class GameManager : MonoBehaviour
                     rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
 
                     cameraManager.cameraCanvas = canvases[i];
+
+                    controller.canvasManager = canvases[i].GetComponent<CanvasManager>();
                     break;
                 case 3:
                     camera.rect = new Rect(0.5f, 0.0f, 0.5f, 0.5f);
@@ -155,6 +162,8 @@ public class GameManager : MonoBehaviour
                     rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
 
                     cameraManager.cameraCanvas = canvases[i];
+
+                    controller.canvasManager = canvases[i].GetComponent<CanvasManager>();
                     break;
             }
             players[i] = player;

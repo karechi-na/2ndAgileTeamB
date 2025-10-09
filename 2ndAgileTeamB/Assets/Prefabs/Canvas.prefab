@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 500, y: 50}
+  m_SizeDelta: {x: 500, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3687591666702146259
 CanvasRenderer:
@@ -237,6 +237,7 @@ GameObject:
   - component: {fileID: 5063845640394099168}
   - component: {fileID: 5200001399254605410}
   - component: {fileID: 4544127328011580274}
+  - component: {fileID: 4204711397166184570}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -329,3 +330,17 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &4204711397166184570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4380978700639042946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 296601e0c9c7323449706f50082c6248, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lockOnImage: {fileID: 5989672636044098116}
+  warningImage: {fileID: 1220158725629744188}

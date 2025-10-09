@@ -20,8 +20,9 @@ public class CameraManager : MonoBehaviour
 
     public Canvas cameraCanvas;
 
-    public Image lockOnImage = null;
-    public Image warningImage = null;
+    //ロックオンしている、されている時のイメージ
+    //public Image lockOnImage = null;
+    //public Image warningImage = null;
 
     private Camera renderCamera = null;
 
@@ -31,11 +32,11 @@ public class CameraManager : MonoBehaviour
         renderCamera = GetComponent<Camera>();
         cameraCanvas.worldCamera = renderCamera;
 
-        lockOnImage = cameraCanvas.GetComponentsInChildren<Image>()
-                                  .FirstOrDefault(img => img.name == "LockOn");
+        //lockOnImage = cameraCanvas.GetComponentsInChildren<Image>()
+        //                          .FirstOrDefault(img => img.name == "LockOn");
 
-        warningImage = cameraCanvas.GetComponentsInChildren<Image>()
-                                   .FirstOrDefault(img => img.name == "Warning");
+        //warningImage = cameraCanvas.GetComponentsInChildren<Image>()
+        //                           .FirstOrDefault(img => img.name == "Warning");
 
         //cameraCanvasを自身の子階層に
         cameraCanvas.transform.SetParent(transform, false);
