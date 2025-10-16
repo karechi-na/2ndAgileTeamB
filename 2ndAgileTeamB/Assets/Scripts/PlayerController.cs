@@ -43,7 +43,7 @@ public class PlayerController : MonoBehaviour
     public float tiltSmooth = 0.0f;
 
     [Header("取得したキャンバスのCanvasMangerを取得")]
-    public　CanvasManager canvasManager = null;
+    public CanvasManager canvasManager = null;
 
     private float currentYaw = 0.0f;
 
@@ -202,30 +202,30 @@ public class PlayerController : MonoBehaviour
                                 gamePad.leftStick.ReadValue().y,
                                 0);
 
-            //入力の値分移動
-            this.gameObject.transform.position += input * Time.deltaTime * speed;
 
-            //前進移動
-            this.gameObject.transform.position += transform.forward * Time.deltaTime * speed;
-
-            //上下角度
-            float pitch = -input.y * maxPitch;
-
-            //左右角度
-            float roll = -input.x * maxRoll;
-
-            //傾きに応じて旋回
-            currentYaw += input.x * rotationSpeed * Time.deltaTime;
-
-            //入力がないときは自動で水平に戻る
-            Quaternion targetrotation = Quaternion.Euler(pitch, currentYaw, roll);
-
-            //スムーズに補間
-            transform.localRotation = Quaternion.Lerp(transform.localRotation,
-                                                      targetrotation,
-                                                      Time.deltaTime * tiltSmooth);
         }
+        //入力の値分移動
+        this.gameObject.transform.position += input * Time.deltaTime * speed;
 
+        //前進移動
+        this.gameObject.transform.position += transform.forward * Time.deltaTime * speed;
+
+        //上下角度
+        float pitch = -input.y * maxPitch;
+
+        //左右角度
+        float roll = -input.x * maxRoll;
+
+        //傾きに応じて旋回
+        currentYaw += input.x * rotationSpeed * Time.deltaTime;
+
+        //入力がないときは自動で水平に戻る
+        Quaternion targetrotation = Quaternion.Euler(pitch, currentYaw, roll);
+
+        //スムーズに補間
+        transform.localRotation = Quaternion.Lerp(transform.localRotation,
+                                                  targetrotation,
+                                                  Time.deltaTime * tiltSmooth);
     }
 
     /// <summary>

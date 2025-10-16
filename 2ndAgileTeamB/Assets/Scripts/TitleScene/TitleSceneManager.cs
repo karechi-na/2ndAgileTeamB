@@ -12,9 +12,6 @@ using System.Collections;
 
 public class TitleSceneManager : MonoBehaviour
 {
-    //Aボタンを押した時に増える
-    private int startCount = 0;
-
     //4プレイヤー全員の準備完了判定フラグ
     private bool[] startFlag = { false, false, false, false };
 
