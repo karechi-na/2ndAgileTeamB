@@ -438503,6 +438503,7 @@ MonoBehaviour:
   maxRoll: 45
   maxPitch: 30
   tiltSmooth: 5
+  canvasManager: {fileID: 0}
   playerNum: 0
   playerIndex: 0
   minigun1: {fileID: 2442827313714986055}
@@ -1776842,7 +1776843,7 @@ GameObject:
   - component: {fileID: 8476116264352733258}
   m_Layer: 0
   m_Name: lookEye
-  m_TagString: Untagged
+  m_TagString: eye
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
