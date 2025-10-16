@@ -78,7 +78,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Misairu misairus = null;
 
     [Header("ミサイルの残弾数")]
-    [SerializeField] private int misairuCount = 0;
+    [SerializeField] public int misairuCount = 0;
 
     [Header("プレイヤーのロックオン範囲")]
     [SerializeField] private LookOnControlle lookOn = null;
@@ -266,4 +266,6 @@ public class PlayerController : MonoBehaviour
         }
 
     }
+
+    
 }
