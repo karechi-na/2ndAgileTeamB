@@ -141,13 +141,13 @@ public class PlayerController : MonoBehaviour
             //‹@ŠÖe‘€ì
             if (gamePad.rightTrigger.isPressed)
             {
-                minigun1.isUse = true;
-                minigun2.isUse = true;
+                minigun1.isFire = true;
+                minigun2.isFire = true;
             }
             else
             {
-                minigun1.isUse = false;
-                minigun2.isUse = false;
+                minigun1.isFire = false;
+                minigun2.isFire = false;
             }
 
             //ƒtƒŒƒA‘€ì
