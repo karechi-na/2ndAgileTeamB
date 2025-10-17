@@ -1,63 +1,91 @@
 using UnityEngine;
 using DG.Tweening;
-using UnityEngine.InputSystem;
 using System.Collections;
-using System;
 
+/// <summary>
+/// 機関銃挙動
+/// </summary>
 public class NormalGun : MonoBehaviour
 {
+    //ゼロ(Float)
+    private static readonly float zeroFloat = 0.0f;
+
+    //ゼロ(Int)
+    private static readonly float zeroInt = 0;
+
+    [Header("銃の土台")]
     [SerializeField] private GameObject rotationBarrelBase = null;
 
-    [SerializeField] private GameObject[] barrel = null;
+    [Header("銃口オブジェクトの配列")]
+    [SerializeField] private GameObject[] barrelArray = null;
 
+    [Header("発射する弾丸")]
     [SerializeField] private Bullet bullet = null;
 
+    [Header("戦闘機のTransform")]
     [SerializeField] private Transform bodyTransform = null;
 
-    [SerializeField] private Transform firePos = null;
+    [Header("弾丸の発射位置")]
+    [SerializeField] private Transform firePosition = null;
 
+    [Header("発射までの経過時間")]
     [SerializeField] private float fireDelta = 0.0f;
 
-    [SerializeField] private ParticleSystem fireEx = null;
+    [Header("発射時のパーティクル")]
+    [SerializeField] private ParticleSystem fireExplosion = null;
 
-    [SerializeField] private ParticleSystem overHiatSmoke = null;
+    [Header("オーバーヒート時のパーティクル")]
+    [SerializeField] private ParticleSystem overHeatSmoke = null;
 
-    public enum GunStatus { STAY, FIRE, OVERHEAT }
-    public GunStatus status = GunStatus.STAY;
-
-    [SerializeField] private int gunDefence = 0;
-
-    [SerializeField] private int fired = 0;
-
-    [SerializeField] private float a = 0.0f;
-
-    [SerializeField] public bool isUse = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    /// <summary>
+    /// 機関銃の状態enum
+    /// </summary>
+    public enum GunStatus 
     {
-        
+        STAY = 0, 
+        FIRE,
+        OVERHEAT 
     }
 
-    // Update is called once per frame
-    void Update()
+    //機関銃の状態をさす変数
+    public GunStatus status = GunStatus.STAY;
+
+    [Header("機関銃の耐久度")]
+    [SerializeField] private int gunDefence = 0;
+
+    [Header("発射回数")]
+    [SerializeField] private int fireCount = 0;
+
+    [Header("発射時の銃口の角度")]
+    [SerializeField] private float barrelAngle = 0.0f;
+
+    [Header("発射しているかのトリガー")]
+    [SerializeField] public bool isFire = false;
+
+    [Header("発射しているときの銃口の角度")]
+    [SerializeField] private float fireBarrelAngleValue = 0.0f;
+
+    [Header("発射していないときの銃口の角度")]
+    [SerializeField] private float notFireBarrelAngleValue = 0.0f;
+
+    [Header("発射までの時間")]
+    [SerializeField] private float fireTime = 0.0f; //0.05f
+   
+    /// <summary>
+    /// 更新
+    /// </summary>
+    private void Update()
     {
-        //var keyBord = Keyboard.current;
-
-        //if (keyBord == null)
-        //{
-        //    return;
-        //}
-
-        //var fKey = keyBord.fKey;
-
-        if(isUse)
+        //発射トリガーがオンの間は発射回数が耐久値を超えない間は発射した分回転、オフまたはオーバーヒート時は回転した分角度を戻す
+        if(isFire)
         {
-            if(gunDefence > fired && status != GunStatus.OVERHEAT)
+            //発射回数が耐久値を超えていないかつ機関銃がオーバーヒートしていないときだけ発射状態にする
+            if(gunDefence > fireCount && status != GunStatus.OVERHEAT)
             {
                 status = GunStatus.FIRE;
-                if (a <= 50)
+                if (barrelAngle <= 50)
                 {
-                    a += 0.1f;
+                    barrelAngle += fireBarrelAngleValue;
                 }
             }
 
@@ -65,51 +93,72 @@ public class NormalGun : MonoBehaviour
         }
         else
         {
+            //機関銃がオーバーヒートしていなかったら待機状態にする
             if(status != GunStatus.OVERHEAT)
             {
                 status = GunStatus.STAY;
             }
             
-            if(a > 0)
+            //銃口の角度が0ではないときは0に戻す
+            if(barrelAngle > zeroFloat)
             {
-                a -= 0.5f;
+                barrelAngle -= notFireBarrelAngleValue;
             }
             else
             {
-                a = 0.0f;
+                barrelAngle = zeroFloat;
             }
         }
-        rotationBarrelBase.transform.DOLocalRotate(new Vector3(0f, a, 0f), 0.01f, RotateMode.LocalAxisAdd);
+        rotationBarrelBase.transform.DOLocalRotate(new Vector3(zeroFloat, barrelAngle, zeroFloat), 0.01f, RotateMode.LocalAxisAdd);
 
+        //機関銃の状態が発射状態だったら弾丸を生成して発射
         if (status == GunStatus.FIRE)
         {
+            //発射までの時間計測
             fireDelta += Time.deltaTime;
-            if (fireDelta >= 0.05f)
+
+            //発射までの時間になったら処理開始
+            if (fireDelta >= fireTime)
             {
-                Bullet b = Instantiate(bullet);
-                b.transform.position = firePos.position;
-                b.BulletFire(bodyTransform);
-                fired++;
-                fireEx.Play();
-                fireDelta = 0.0f;
+                //弾丸を生成
+                Bullet bulletObject = Instantiate(bullet);
+
+                //弾丸の位置を発射位置に補正
+                bulletObject.transform.position = firePosition.position;
+
+                //弾丸の発射メソッドに戦闘機のTransformを引数として渡して呼び出す
+                bulletObject.BulletFire(bodyTransform);
+
+                //発射回数をプラス
+                fireCount++;
+
+                //発射パーティクル再生
+                fireExplosion.Play();
+
+                //発射経過時間初期化
+                fireDelta = zeroFloat;
             }
         }
         else if(status == GunStatus.OVERHEAT)
         {
-            if (fired > 0)
+            //発射回数が初期値になるまで時間計測
+            if (fireCount > zeroFloat)
             {
                 fireDelta += Time.deltaTime;
                 
             }
            
-
-            if (fireDelta >= 0.05f)
+            //設定時間まで経過したら発射回数を減らす
+            if (fireDelta >= fireTime)
             {
-                fired--;
-                fireDelta = 0.0f;
+                fireCount--;
+
+                //経過時間を初期化
+                fireDelta = zeroFloat;
             }
 
-            if (fired == 0)
+            //発射回数が初期値になったら待機状態になる
+            if (fireCount == zeroInt)
             {
                 status = GunStatus.STAY;
             }
@@ -119,50 +168,36 @@ public class NormalGun : MonoBehaviour
         }
         else if(status == GunStatus.STAY)
         {
-            if(fired > 0)
+            if(fireCount > zeroInt)
             {
                 fireDelta += Time.deltaTime;
                
             }
            
 
-            if (fireDelta >= 0.05f)
+            if (fireDelta >= fireTime)
             {
-                fired--;
-                fireDelta = 0.0f;
+                fireCount--;
+                fireDelta = zeroFloat;
             }
 
-            fireEx.Stop();
+            fireExplosion.Stop();
         }
 
-        if(fired > gunDefence)
+        //発射回数が耐久値を超えたらオーバーヒート状態になる
+        if(fireCount > gunDefence)
         {
             status = GunStatus.OVERHEAT;
         }
 
-        if(fired > 0)
+        //発射回数が初期化されないうちは煙パーティクルを再生　0になったら止める
+        if(fireCount > zeroInt)
         {
-            overHiatSmoke.Play();
+            overHeatSmoke.Play();
         }
         else
         {
-            overHiatSmoke.Stop();
+            overHeatSmoke.Stop();
         }
-    }
-
-    private IEnumerator Guttring()
-    {
-        if(status == GunStatus.STAY)
-        {
-            for(int i = 0; i < 100; i++)
-            {
-                Bullet b = Instantiate(bullet);
-                b.transform.position = transform.position;
-                b.BulletFire(bodyTransform);
-                fired++;
-                yield return new WaitForSeconds(0.25f);
-            }
-        } 
-        yield return new WaitForSeconds(gunDefence);
     }
 }

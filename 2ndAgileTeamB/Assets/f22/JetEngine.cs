@@ -1,91 +1,79 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 
+/// <summary>
+/// エンジン挙動
+/// </summary>
 public class JetEngine : MonoBehaviour
 {
+    //0の数値
+    private static readonly float zero = 0.0f;
+
+    [Header("ジェットのパーティクル")]
     [SerializeField] private ParticleSystem jetParticle = null;
 
-    [SerializeField] private GameObject engine1 = null;
+    [Header("エンジンの駆動部分のオブジェクト配列")]
+    [SerializeField] private GameObject[] enginePropera = null;
 
-    [SerializeField] private MeshRenderer engine1Mesh = null;
 
-    [SerializeField] private GameObject engine2 = null;
-
-    [SerializeField] private MeshRenderer engine2Mesh = null;
-
-    [SerializeField] private GameObject engine3 = null;
-
-    [SerializeField] private MeshRenderer engine3Mesh = null;
-
-    [SerializeField] private GameObject engine4 = null;
-
-    [SerializeField] private MeshRenderer engine4Mesh = null;
-
-    [SerializeField] private GameObject engine5 = null;
-
-    [SerializeField] private MeshRenderer engine5Mesh = null;
-
+    [Header("エンジンが起動しているかのトリガー")]
     [SerializeField] public bool engineOn = false;
 
-    [SerializeField] private Material engineStopMate = null;
-    
-    [SerializeField] private Material engineOnMate = null;
+    [Header("プロペラの回転角度")]
+    [SerializeField] private float properaRotationValue = 0.0f;
 
-    [SerializeField] private Material[] giaMate = null;
-
-    [SerializeField] private Transform body = null;
-    // Start is called before the first frame update
-    void Start()
+    /// <summary>
+    /// ゲーム開始時処理
+    /// </summary>
+    private void Start()
     {
-        engine1Mesh = engine1.GetComponent<MeshRenderer>();
-        engine2Mesh = engine2.GetComponent<MeshRenderer>();
-        engine3Mesh = engine3.GetComponent<MeshRenderer>();
-        engine4Mesh = engine4.GetComponent<MeshRenderer>();
-        engine5Mesh = engine5.GetComponent<MeshRenderer>();
-        
+        properaRotationValue = -250.0f;
     }
 
-    // Update is called once per frame
-    void Update()
+    /// <summary>
+    /// 更新
+    /// </summary>
+    private void Update()
     {
+        //エンジン本体がずれないために補正をかける
         transform.DOLocalRotate(new Vector3(90f, transform.localEulerAngles.y, transform.localEulerAngles.z), 0.01f);
+
+        //エンジンがオンになっている場合は本体とプロペラを回転させる
         if (engineOn)
         {
-            transform.DOLocalRotate(new Vector3(0f, 0f, 90f), 1f, RotateMode.LocalAxisAdd);
-            engine1.transform.DOLocalRotate(new Vector3(0f, -250f, 0f), 1f, RotateMode.LocalAxisAdd);
+            //本体回転
+            transform.DOLocalRotate(new Vector3(zero, zero, 90f), 1f, RotateMode.LocalAxisAdd);
+
+            //配列内のプロペラ全てを回転
+            for (int i = 0; i < enginePropera.Length; i++)
+            {
+                enginePropera[i].transform.DOLocalRotate(new Vector3(zero, properaRotationValue, zero), 1f, RotateMode.LocalAxisAdd);
+            }
             
-            engine2.transform.DOLocalRotate(new Vector3(0f, -250f, 0f), 1f, RotateMode.LocalAxisAdd);
-            
-            engine3.transform.DOLocalRotate(new Vector3(0f, -250f, 0f), 1f, RotateMode.LocalAxisAdd);
-            
-            engine4.transform.DOLocalRotate(new Vector3(0f, -250f, 0f), 1f, RotateMode.LocalAxisAdd);
-            
-            engine5.transform.DOLocalRotate(new Vector3(0f, -250f, 0f), 1f, RotateMode.LocalAxisAdd);
-            
+            //ジェットのパーティクルを再生
             jetParticle.Play();
         }
         else
         {
+            //本体とプロペラの回転処理停止
             transform.DOKill();
 
-            engine1.transform.DOKill();
+            for(int i = 0;i < enginePropera.Length; i++)
+            {
+                enginePropera[i].transform.DOKill();
+            }
            
-            engine2.transform.DOKill();
-           
-            engine3.transform.DOKill();
-           
-            engine4.transform.DOKill();
-           
-            engine5.transform.DOKill();
-           
+            //ジェットのパーティクルを停止
             jetParticle.Stop();
         }
     }
 
+    /// <summary>
+    /// エンジン起動メソッド
+    /// </summary>
     public void EngineStart()
     {
+        //エンジンのトリガーがオフだったらエンジントリガーをオンにしてパーティクルを再生
         if (!engineOn)
         {
             engineOn = true;
