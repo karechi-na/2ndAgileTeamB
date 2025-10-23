@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using TMPro;
 using System.Collections;
+using DG.Tweening;
 
 public class TitleSceneManager : MonoBehaviour
 {
@@ -25,8 +26,6 @@ public class TitleSceneManager : MonoBehaviour
     {
         AssignGamePads();
 
-        //準備完了テキスト一括無効化
-        playerReadyText.ToList().ForEach(t => t.enabled = false);
     }
 
     // Update is called once per frame
@@ -38,8 +37,8 @@ public class TitleSceneManager : MonoBehaviour
             if (!startFlag[0])
             {
                 startFlag[0] = true;
-                playerReadyText[0].enabled = true;
-                playerReadyText[0].text = "1P\nReady!";
+                playerReadyText[0].text = "OK!";
+                playerReadyText[0].DOFade(0.0f, 1.5f).Loops();
                 Debug.Log("Player1です");
             }
         }
@@ -49,8 +48,7 @@ public class TitleSceneManager : MonoBehaviour
             if (!startFlag[1])
             {
                 startFlag[1] = true;
-                playerReadyText[1].enabled = true;
-                playerReadyText[1].text = "2P\nReady!";
+                playerReadyText[1].text = "OK!";
                 Debug.Log("Player2です");
             }
         }
@@ -61,7 +59,7 @@ public class TitleSceneManager : MonoBehaviour
             {
                 startFlag[2] = true;
                 playerReadyText[2].enabled = true;
-                playerReadyText[2].text = "3P\nReady!";
+                playerReadyText[2].text = "OK!";
                 Debug.Log("Player3です");
             }
         }
@@ -71,8 +69,7 @@ public class TitleSceneManager : MonoBehaviour
             if (!startFlag[3])
             {
                 startFlag[3] = true;
-                playerReadyText[3].enabled = true;
-                playerReadyText[3].text = "4P\nReady!";
+                playerReadyText[3].text = "OK!";
                 Debug.Log("Player4です");
             }
         }
