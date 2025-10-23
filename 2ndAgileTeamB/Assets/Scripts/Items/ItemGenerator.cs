@@ -17,4 +17,12 @@ public class ItemGenerator : MonoBehaviour
         misaillItems.itemActive = true;
         misaillItems.ItemEffect();
     }
+
+    public IEnumerator RotationRecoveryItemRespawn(RotationFunctionRecoveryItem rotationFunctionRecoveryItem)
+    {
+        yield return new WaitForSeconds(itemRespawnTime);
+
+        rotationFunctionRecoveryItem.itemActive = true;
+        rotationFunctionRecoveryItem.ItemEffect();
+    }
 }
