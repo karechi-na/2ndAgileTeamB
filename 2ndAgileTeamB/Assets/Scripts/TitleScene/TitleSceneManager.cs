@@ -12,19 +12,27 @@ using UnityEngine.InputSystem;
 using TMPro;
 using DG.Tweening;
 
+/// <summary>
+/// タイトルシーンを管理するマネージャークラス
+/// </summary>
 public class TitleSceneManager : MonoBehaviour
 {
-    //4プレイヤー全員の準備完了判定フラグ
-    private bool[] startFlag = { false, false, false, false };
-
     [Header("準備完了テキスト")]
     [SerializeField] private TextMeshProUGUI[] playerReadyText = new TextMeshProUGUI[] { };
 
+    [Header("シーン遷移先の情報をまとめたスクリプタブルオブジェクト")]
     [SerializeField] private SceneReference scene;
+
+    //4プレイヤー全員の準備完了判定フラグ
+    private bool[] startFlag = { false, false, false, false };
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // 一括でfalseに
+        Array.Fill(startFlag, false);
+
+        // ゲームパッドを割り当てる
         AssignGamePads();
     }
 
@@ -34,15 +42,22 @@ public class TitleSceneManager : MonoBehaviour
         // プレイヤーの準備完了確認処理
         for (int i = 0; i < Singleton.instance.gamePads.Length; i++)
         {
+            // i番地に登録されているGamePadを受け取る
             var pad = Singleton.instance.gamePads[i];
 
+            // 受け取ったGamePadがAボタンを押したら実行
             if (pad.aButton.isPressed && !startFlag[i])
             {
+                // シーン遷移用フラグのi番地をtrueに
                 startFlag[i] = true;
+                // 各プレイヤーに対応したテキストを更新
                 playerReadyText[i].text = "OK!";
+                // テキストにDOTweenでアニメーションをつける
                 playerReadyText[i].DOFade(0.0f, 1.5f)
                                   .SetLoops(-1, LoopType.Yoyo)
                                   .SetEase(Ease.InCirc);
+
+                // Console上で確認
                 Debug.Log($"Player{i + 1}です");
             }
         }
@@ -65,11 +80,14 @@ public class TitleSceneManager : MonoBehaviour
     /// </summary>
     private void AssignGamePads()
     {
+        // ゲームパッド登録処理
         for (int i = 0; i < Singleton.instance.gamePads.Length; i++)
         {
             if (Gamepad.all.Count > i)
             {
+                // ここでゲームパッドを登録
                 Singleton.instance.gamePads[i] = Gamepad.all[i];
+                // 確認
                 Debug.Log($"Player{i + 1}に{Gamepad.all[i].displayName}を割り当てました。");
             }
             else
@@ -84,9 +102,12 @@ public class TitleSceneManager : MonoBehaviour
     /// </summary>
     private IEnumerator SceneTransition()
     {
+        // シーン遷移前に画面を暗転させるのありかもね
+
         //1秒待機
         yield return new WaitForSeconds(1.0f);
 
+        // 待機後シーン遷移
         LoadScene();
     }
 
@@ -95,13 +116,14 @@ public class TitleSceneManager : MonoBehaviour
     /// </summary>
     public void LoadScene()
     {
+        // エラーチェック
+        // スクリプタブルオブジェクトに遷移先が登録されているかチェック
         if (!string.IsNullOrEmpty(scene.SceneName))
         {
-            // 一括でfalseに
-            Array.Fill(startFlag, false);
-
+            // シーン遷移
             SceneManager.LoadScene(scene.SceneName);
         }
+        // エラーを吐いた場合Consoleに表示
         else
         {
             Debug.LogWarning("シーンが設定されていません");
