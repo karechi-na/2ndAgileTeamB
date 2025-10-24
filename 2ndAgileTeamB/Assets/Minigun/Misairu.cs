@@ -2,13 +2,16 @@ using UnityEngine;
 using DG.Tweening;
 using System.Collections;
 
+/// <summary>
+/// ミサイル挙動
+/// </summary>
 public class Misairu : MonoBehaviour
 {
     [Header("起動済みかどうか")]
     [SerializeField] public bool engineOn = false;
 
     [Header("ジェットのパーティクル")]
-    [SerializeField] private ParticleSystem jet = null;
+    [SerializeField] private ParticleSystem jetParticle = null;
 
     [Header("目標地点のTransform")]
     [SerializeField] private Transform target = null;
@@ -17,10 +20,10 @@ public class Misairu : MonoBehaviour
     [SerializeField] private GameObject f22 = null;
 
     [Header("ミサイル格納庫のTransform")]
-    [SerializeField] private Transform huchPos = null;
+    [SerializeField] private Transform huchPosition = null;
 
     [Header("RigidBody")]
-    [SerializeField] private Rigidbody rb = null;
+    [SerializeField] private Rigidbody rigidBody = null;
 
     [Header("移動速度")]
     [SerializeField] private float moveSpeed = 0.0f;
@@ -37,6 +40,7 @@ public class Misairu : MonoBehaviour
     [Header("発射できるかどうか")]
     [SerializeField] private bool canFire = false;
 
+    [Header("ターゲット追跡トリガー")]
     [SerializeField] private bool targetChaseMood = false;
 
     [Header("発射元のプレイヤー")]
@@ -45,153 +49,230 @@ public class Misairu : MonoBehaviour
     [Header("ミサイルの発射元番号")]
     [SerializeField] private int userNum = 0;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Header("ミサイルが影響を受ける重力の変更時間")]
+    [SerializeField] private float gravityChangeTime = 0.0f; //1.0f
+
+    [Header("追跡終了時間")]
+    [SerializeField] private float chaseCompleteTime = 0.0f;//10.0f
+
+    [Header("ミサイルの自壊時間")]
+    [SerializeField] private float missillDestroyTime = 0.0f;//20.0f
+
+    [Header("当たったプレイヤーの旋回性能を下げる値")]
+    [SerializeField] private float debuffRotateSpeed = 0.0f;
+
+    /// <summary>
+    /// 更新
+    /// </summary>
+    private void Update()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        //if(!engineOn && canFire)
-        //{
-        //    transform.position = huchPos.position;
-
-        //    transform.eulerAngles = f22.transform.eulerAngles;
-        //}
-
+        //エンジンがかかっていて追跡対象がアタッチされている場合常に追跡対象を向くようにする
         if (engineOn && target != null)
         {
             transform.LookAt(target.position);
         }
 
+        //追跡処理
         if (targetChaseMood)
         {
+            //追跡対象の位置に自身の位置を移動させる処理
             Vector3 move = target.position - transform.position;
             Vector3 chaseVec = move.normalized;
-            rb.linearVelocity = chaseVec * moveSpeed;
+            rigidBody.linearVelocity = chaseVec * moveSpeed;
         }
     }
 
+    /// <summary>
+    /// 追跡対象を動的にアタッチするメソッド
+    /// </summary>
+    /// <param name="targetPos"></param>
     public void TargetSetting(Transform targetPos)
     {
+        //引数を追跡対象のTransforに代入
         target = targetPos;
     }
 
+    /// <summary>
+    /// ミサイル生成時に呼び出すメソッド　
+    /// </summary>
+    /// <param name="player">呼び出したプレイヤーの情報</param>
+    /// <param name="eulerAngle">呼び出したプレイヤーの現在角度</param>
     public void InstanMisaill(PlayerController player, Vector3 eulerAngle)
     {
+        //エンジンがオフの時は自身の角度を呼び出したプレイヤーの角度に補正
         if (!engineOn)
         {
+            //角度補正
             transform.eulerAngles = eulerAngle;
 
+            //呼び出したプレイヤー情報の引数を保持
             myPlayer = player;
 
+            //呼び出したプレイヤーのIDを取得
             userNum = myPlayer.playerNum;
         }
     }
 
-    public void MisairuFire()
+    /// <summary>
+    /// ミサイル発射メソッド
+    /// </summary>
+    public void MissillFire()
     {
+        //追跡対象が登録されているならミサイル追跡発射コルーチンを呼び出す
         if (target != null)
         {
-            StartCoroutine("TargetChase");
+            StartCoroutine(TargetChase());
         }
         else
         {
-            StartCoroutine("NotTargetMisairu");
+            //追跡対象が登録されていないならミサイル普通発射コルーチンを呼び出す
+            StartCoroutine(NotTargetMissill());
         }
     }
 
-    public bool MisairuCondition()
+    /// <summary>
+    /// 追跡対象がいない場合のミサイル発射コルーチン
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator NotTargetMissill()
     {
-        return canFire;
-    }
-
-    public void MisairuAcses()
-    {
-        canFire = true;
-    }
-
-    private IEnumerator NotTargetMisairu()
-    {
+        //エンジン点火
         engineOn = true;
-        //this.gameObject.transform.parent = null;
-        rb.useGravity = true;
-        rb.isKinematic = false;
-        yield return new WaitForSeconds(1f);
-        rb.useGravity = false;
-        rb.linearVelocity = transform.rotation * new Vector3(0.0f, 0.0f, moveSpeed);
-        jet.Play();
+
+        //重力落下ON
+        rigidBody.useGravity = true;
+
+        //物理演算ON
+        rigidBody.isKinematic = false;
+
+        //指定した秒数たったら重力影響をOFFにして発射
+        yield return new WaitForSeconds(gravityChangeTime);
+        rigidBody.useGravity = false;
+
+        //移動処理
+        rigidBody.linearVelocity = transform.rotation * new Vector3(0.0f, 0.0f, moveSpeed);
+
+        //ジェットのパーティクルを再生
+        jetParticle.Play();
+
+        //エンジンがオンの状態で指定した秒数たったら強制的にミサイルの動きを止めて消す
         if (engineOn)
         {
-            yield return new WaitForSeconds(20.0f);
-            rb.linearVelocity = Vector3.zero;
+            yield return new WaitForSeconds(missillDestroyTime);
+
+            //動かないようにRigidbodyに掛けられた力を初期化
+            rigidBody.linearVelocity = Vector3.zero;
+
+            //爆破パーティクルを再生
             explosion.Play();
+
+            //消す
             gameObject.SetActive(false);
-            //StartCoroutine("MisairuReset");
         }
         else
         {
-            rb.linearVelocity = Vector3.zero;
+            //何らかの原因でエンジンがオフになった場合もミサイルの動きを止め消す
+            rigidBody.linearVelocity = Vector3.zero;
+
+            //爆破パーティクル再生
             explosion.Play();
+
+            //消す
             gameObject.SetActive(false);
-            //StartCoroutine("MisairuReset");
         }
     }
 
+    /// <summary>
+    /// 追跡発散コルーチン
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator TargetChase()
     {
+        //エンジン点火
         engineOn = true;
-        gameObject.transform.parent = null;
-        rb.useGravity = true;
-        rb.isKinematic = false;
-        yield return new WaitForSeconds(1f);
-        targetChaseMood = true;
-        rb.useGravity = false;
-        jet.Play();
 
-        yield return new WaitForSeconds(10.0f);
+        //何かの子オブジェクトだったらそれを解消する
+        gameObject.transform.parent = null;
+
+        //重力落下ON
+        rigidBody.useGravity = true;
+
+        //物理演算ON
+        rigidBody.isKinematic = false;
+
+        //指定した秒数たったら重力影響をOFFにして発射
+        yield return new WaitForSeconds(gravityChangeTime);
+
+        //追跡トリガーON
+        targetChaseMood = true;
+
+        //重力落下解除
+        rigidBody.useGravity = false;
+
+        //ジェットのパーティクルを再生
+        jetParticle.Play();
+
+        //指定した秒数経過してもまだミサイルが追跡していた場合通常発射に切り替えて追跡解除
+        yield return new WaitForSeconds(chaseCompleteTime);
         if (targetChaseMood)
         {
-            StartCoroutine("NotTargetMisairu");
+            StartCoroutine(NotTargetMissill());
         }
     }
 
-    private IEnumerator MisairuReset()
+    /// <summary>
+    /// 発射済みのミサイルを初期化するメソッド
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator MissillReset()
     {
-        jet.Stop();
-        rb.linearVelocity = Vector3.zero;
-        yield return new WaitForSeconds(2.0f);
+        //ジェットのパーティクルを停止
+        jetParticle.Stop();
+
+        //Rigidbodyに掛けられた力を初期化
+        rigidBody.linearVelocity = Vector3.zero;
+        yield return new WaitForSeconds(gravityChangeTime);
         explosion.Stop();
-        //transform.position = huchPos.position;
-        //gameObject.transform.parent = f22.transform;
-       // transform.eulerAngles = f22.transform.eulerAngles;
-        rb.isKinematic = false;
-        rb.useGravity = false;
+        rigidBody.isKinematic = false;
+        rigidBody.useGravity = false;
         engineOn = false;
         yield return new WaitForSeconds(0.5f);
         gameObject.SetActive(false);
-       // MisairuAcses();
     }
 
+    /// <summary>
+    /// 当たり判定処理
+    /// </summary>
+    /// <param name="other">接触コライダー</param>
     private void OnTriggerEnter(Collider other)
     {
+        //接触したオブジェクトがステージの場外物もしくはフレアだった場合追跡を即座に停止しリセット
         if (other.gameObject.CompareTag("Ground") || other.CompareTag("Flare"))
         {
+            //追跡解除
             targetChaseMood = false;
+
+            //追跡対象の情報を初期化
             target = null;
+
+            //爆破パーティクル再生
             explosion.Play();
-            StartCoroutine("MisairuReset");
+
+            //リセットコルーチンを呼び出す
+            StartCoroutine(MissillReset());
             
         }
 
+        //プレイヤーに接触した場合
         if (other.CompareTag("Player"))
         {
+            //接触したプレイヤーの情報をローカル変数として保持
             var collisionPlayer = other.GetComponent<PlayerController>();
 
+            //取得したプレイヤー情報のIDが自身を発射したプレイヤーのIDと異なっていたら処理
             if(collisionPlayer != null && collisionPlayer.playerNum != userNum)
             {
+                //接触したプレイヤーが逃走者だった場合逃走者を即座に鬼に変更し発射元のプレイヤーを逃走者に変更しミサイルを初期化
                 if(collisionPlayer.state == PlayerController.PlayerState.Runner)
                 {
                     targetChaseMood = false;
@@ -203,6 +284,9 @@ public class Misairu : MonoBehaviour
                 }
                 else
                 {
+                    //接触したプレイヤーが鬼だった場合そのプレイヤーの旋回性能を下げてミサイルを初期化
+
+                    collisionPlayer.rotationSpeed -= debuffRotateSpeed;
                     targetChaseMood = false;
                     target = null;
                     explosion.Play();

@@ -112,7 +112,7 @@ public class NormalGun : MonoBehaviour
         rotationBarrelBase.transform.DOLocalRotate(new Vector3(zeroFloat, barrelAngle, zeroFloat), 0.01f, RotateMode.LocalAxisAdd);
 
         //機関銃の状態が発射状態だったら弾丸を生成して発射
-        if (status == GunStatus.FIRE)
+        if (status == GunStatus.FIRE) //発射中の処理
         {
             //発射までの時間計測
             fireDelta += Time.deltaTime;
@@ -139,7 +139,7 @@ public class NormalGun : MonoBehaviour
                 fireDelta = zeroFloat;
             }
         }
-        else if(status == GunStatus.OVERHEAT)
+        else if(status == GunStatus.OVERHEAT) //オーバーヒート中の処理
         {
             //発射回数が初期値になるまで時間計測
             if (fireCount > zeroFloat)
@@ -166,21 +166,25 @@ public class NormalGun : MonoBehaviour
             
 
         }
-        else if(status == GunStatus.STAY)
+        else if(status == GunStatus.STAY) //待機中の処理
         {
+            //待機中に発射回数が0回出ない場合発射回数を減らす時間を計測
             if(fireCount > zeroInt)
             {
                 fireDelta += Time.deltaTime;
                
             }
            
-
+            //発射時間に達したら発射回数を減らす
             if (fireDelta >= fireTime)
             {
                 fireCount--;
+
+                //計測した時間を初期化
                 fireDelta = zeroFloat;
             }
 
+            //待機中は必ず発射パーティクルを停止
             fireExplosion.Stop();
         }
 

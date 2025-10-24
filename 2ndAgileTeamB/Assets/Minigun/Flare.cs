@@ -1,26 +1,36 @@
 using UnityEngine;
 using DG.Tweening;
 using System.Collections;
-using UnityEditor;
 
 public class Flare : MonoBehaviour
 {
+    [Header("フレアを発射したかどうかのトリガー")]
     [SerializeField] private bool flareted = false;
 
+    [Header("フレアの子オブジェクト")]
     [SerializeField] private GameObject[] fireObj = null;
 
+    [Header("子オブジェクトの初期位置のVectror")]
     [SerializeField] private Vector3[] fireObjStartPos = null;
 
+    [Header("煙パーティクル")]
     [SerializeField] private ParticleSystem smokeCloud = null;
 
+    [Header("フレア自体の初期位置")]
     [SerializeField] private Vector3 startPos = Vector3.zero;
 
+    [Header("フレアの拡散位置のランダム数値")]
     [SerializeField] private float randomNum = 0;
 
+    [Header("Rigidbody")]
     [SerializeField] private Rigidbody rb = null;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    /// <summary>
+    /// ゲーム開始時処理
+    /// </summary>
+    private void Start()
     {
+        //最初に子オブジェクトの初期位置を取得
         for (int i = 0; i < fireObj.Length ; i++)
         {
             fireObjStartPos[i] = fireObj[i].transform.localPosition;
@@ -30,28 +40,37 @@ public class Flare : MonoBehaviour
         startPos = transform.localPosition;
     }
 
-    // Update is called once per frame
-    void Update()
+    /// <summary>
+    /// 更新
+    /// </summary>
+    private void Update()
     {
-        if (!flareted)
-        {
-           
-        }
-
+        //数値をランダムにふる
         randomNum = Random.Range(-1.0f,2.0f);
     }
 
+    /// <summary>
+    /// フレア発射コルーチンを呼び出すメソッド
+    /// </summary>
     public void FlareSet()
     {
         
         StartCoroutine("FlareStart");
     }
 
+    /// <summary>
+    /// フレアの状態を返すメソッド
+    /// </summary>
+    /// <returns></returns>
     public bool FlareCondition()
     {
         return flareted;
     }
 
+    /// <summary>
+    /// フレア発射コルーチン
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator FlareStart()
     {
         flareted = true;

@@ -147,7 +147,7 @@ public class Move : MonoBehaviour
             {
                 if (!misairu[misairuNum].engineOn)
                 {
-                    misairu[misairuNum].MisairuFire();
+                    misairu[misairuNum].MissillFire();
                     misairuNum++;
                     if (misairuNum >= 2)
                     {

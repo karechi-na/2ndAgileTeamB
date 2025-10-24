@@ -38412,16 +38412,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   engineOn: 0
-  jet: {fileID: 8185955424466040018}
+  jetParticle: {fileID: 8185955424466040018}
   target: {fileID: 0}
   f22: {fileID: 0}
-  huchPos: {fileID: 0}
-  rb: {fileID: 2774665342224401635}
+  huchPosition: {fileID: 0}
+  rigidBody: {fileID: 2774665342224401635}
   moveSpeed: 60
   moveTime: 20
   moveDelta: 0
   explosion: {fileID: 6184602216894254940}
   canFire: 1
+  targetChaseMood: 0
+  myPlayer: {fileID: 0}
+  userNum: 0
+  gravityChangeTime: 1
+  chaseCompleteTime: 10
+  missillDestroyTime: 20
+  debuffRotateSpeed: 10
 --- !u!54 &2774665342224401635
 Rigidbody:
   m_ObjectHideFlags: 0
