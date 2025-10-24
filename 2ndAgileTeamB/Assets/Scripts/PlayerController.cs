@@ -263,7 +263,7 @@ public class PlayerController : MonoBehaviour
             {
                 nowFireMisaill.TargetSetting(lookOn.lookOnTargetPos.transform);
             }
-            nowFireMisaill.MisairuFire();
+            nowFireMisaill.MissillFire();
             yield return new WaitForSeconds(7.0f);
             isFire = false;
         }
