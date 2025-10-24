@@ -3,12 +3,13 @@
 //制作：鈴木
 //=================================================================================================
 
+using System;
 using System.Linq;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using TMPro;
-using System.Collections;
 using DG.Tweening;
 
 public class TitleSceneManager : MonoBehaviour
@@ -25,60 +26,33 @@ public class TitleSceneManager : MonoBehaviour
     void Start()
     {
         AssignGamePads();
-
     }
 
     // Update is called once per frame
     void Update()
     {
-        //Player1準備完了
-        if (Singleton.instance.gamePads[0].aButton.isPressed)
+        // プレイヤーの準備完了確認処理
+        for (int i = 0; i < Singleton.instance.gamePads.Length; i++)
         {
-            if (!startFlag[0])
+            var pad = Singleton.instance.gamePads[i];
+
+            if (pad.aButton.isPressed && !startFlag[i])
             {
-                startFlag[0] = true;
-                playerReadyText[0].text = "OK!";
-                playerReadyText[0].DOFade(0.0f, 1.5f).Loops();
-                Debug.Log("Player1です");
+                startFlag[i] = true;
+                playerReadyText[i].text = "OK!";
+                playerReadyText[i].DOFade(0.0f, 1.5f)
+                                  .SetLoops(-1, LoopType.Yoyo)
+                                  .SetEase(Ease.InCirc);
+                Debug.Log($"Player{i + 1}です");
             }
         }
-        //Player2準備完了
-        if (Singleton.instance.gamePads[1].aButton.isPressed)
-        {
-            if (!startFlag[1])
-            {
-                startFlag[1] = true;
-                playerReadyText[1].text = "OK!";
-                Debug.Log("Player2です");
-            }
-        }
-        //Player3準備完了
-        if (Singleton.instance.gamePads[2].aButton.isPressed)
-        {
-            if (!startFlag[2])
-            {
-                startFlag[2] = true;
-                playerReadyText[2].enabled = true;
-                playerReadyText[2].text = "OK!";
-                Debug.Log("Player3です");
-            }
-        }
-        //Player4準備完了
-        if (Singleton.instance.gamePads[3].aButton.isPressed)
-        {
-            if (!startFlag[3])
-            {
-                startFlag[3] = true;
-                playerReadyText[3].text = "OK!";
-                Debug.Log("Player4です");
-            }
-        }
+
 
         //全員準備完了で実行
         if (startFlag.All(x => x))
         {
             //逃げ側のプレイヤー決定
-            Singleton.instance.playerCondition = Random.Range(0, 4);
+            Singleton.instance.playerCondition = UnityEngine.Random.Range(0, 4);
 
             //シーン遷移
             StartCoroutine(SceneTransition());
@@ -123,6 +97,9 @@ public class TitleSceneManager : MonoBehaviour
     {
         if (!string.IsNullOrEmpty(scene.SceneName))
         {
+            // 一括でfalseに
+            Array.Fill(startFlag, false);
+
             SceneManager.LoadScene(scene.SceneName);
         }
         else

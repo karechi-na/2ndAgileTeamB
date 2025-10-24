@@ -117,6 +117,8 @@ public class PlayerController : MonoBehaviour
         {
             state = PlayerState.Hunter;
         }
+
+
     }
 
     // Update is called once per frame
@@ -253,6 +255,7 @@ public class PlayerController : MonoBehaviour
         {
             isFire = true;
             misairuCount -= 1;
+            canvasManager.remainingMissiles = misairuCount;
             Misairu nowFireMisaill = Instantiate(misairus);
             nowFireMisaill.transform.position = huch.transform.position;
             nowFireMisaill.InstanMisaill(this, transform.eulerAngles);
