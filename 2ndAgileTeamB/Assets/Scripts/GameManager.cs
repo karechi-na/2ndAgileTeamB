@@ -8,9 +8,6 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 using UnityEngine.SceneManagement;
-using UnityEditor.SceneManagement;
-using UnityEngine.Rendering.PostProcessing;
-using Kino;
 
 public class GameManager : MonoBehaviour
 {
@@ -55,7 +52,7 @@ public class GameManager : MonoBehaviour
     public bool gameEndFlag = false;
 
     //カウントダウンタイマー
-    public float timerMinutes = 3.0f;
+    public float timerMinutes = 1.0f;
     public float timerSeconds = 0.0f;
 
     // 各プレイヤーの登録しておくGameObject型配列
