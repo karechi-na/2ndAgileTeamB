@@ -8,21 +8,27 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 using UnityEngine.SceneManagement;
+using UnityEditor.SceneManagement;
+using UnityEngine.Rendering.PostProcessing;
+using Kino;
 
 public class GameManager : MonoBehaviour
 {
     //プレイヤーの人数
-    private readonly int playerCount = 4;
+    private readonly int PLAYER_COUNT = 4;
 
     // プレイヤーの状態を表示するUIのフォントサイズ
-    private readonly float playerConditionTextFontSize = 100.0f;
+    private readonly float PLAYER_CONDITION_TEXT_FONT_SIZE = 100.0f;
 
     //RectTransformの各要素設定用定数
-    private readonly float anchorPosX = 300.0f;
-    private readonly float anchorPosY = 100.0f;
-    private readonly float anchorWidth = 500.0f;
-    private readonly float anchorHeight = 50.0f;
-    private readonly Vector2 rectPivot = new Vector2(0.5f, 0.5f);
+    private readonly float ANCHOR_POSITION_X = 300.0f;
+    private readonly float ANCHOR_POSITION_Y = 100.0f;
+    private readonly float ANCHOR_WIDTH = 500.0f;
+    private readonly float ANCHOR_HEIGHT = 50.0f;
+    private readonly Vector2 RECT_PIVOT = new Vector2(0.5f, 0.5f);
+
+    // ポストプロセスの指定レイヤー
+    private readonly string LAYER_NAME = "PostProcess";
 
     [Header("シーン遷移先の情報を持ったスクリプタブルオブジェクト")]
     [SerializeField] private SceneReference sceneReference;
@@ -58,20 +64,21 @@ public class GameManager : MonoBehaviour
     //カウントダウン
     private float startCountDownTime = 0;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //各プレイヤーの生成とそれに伴うカメラ、UIの設定
-        for (int i = 0; i < playerCount; i++)
+        for (int i = 0; i < PLAYER_COUNT; i++)
         {
             //プレイヤーを生成
             PlayerController controller = GeneratePlayer(i);
-            // 
             GameObject player = players[i];
 
-
+            // 各プレイヤー対応のUIを生成
             var (playerConditionText, rect) = GeneratePlayerUI(i, player);
 
+            // 各プレイヤー対応のカメラを生成
             var (camera, cameraManager) = GenerateCamera(i, player);
             
 
@@ -86,9 +93,9 @@ public class GameManager : MonoBehaviour
                     //各プレイヤーの状態を表示するUIの位置とサイズを調整
                     rect.anchorMin = new Vector2(0, 1);
                     rect.anchorMax = new Vector2(0, 1);
-                    rect.pivot = rectPivot;
-                    rect.anchoredPosition = new Vector2(anchorPosX, -anchorPosY);
-                    rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
+                    rect.pivot = RECT_PIVOT;
+                    rect.anchoredPosition = new Vector2(ANCHOR_POSITION_X, -ANCHOR_POSITION_Y);
+                    rect.sizeDelta = new Vector2(ANCHOR_WIDTH, ANCHOR_HEIGHT);
 
                     cameraManager.cameraCanvas = canvases[i];
 
@@ -99,9 +106,9 @@ public class GameManager : MonoBehaviour
 
                     rect.anchorMin = new Vector2(1, 1);
                     rect.anchorMax = new Vector2(1, 1);
-                    rect.pivot = rectPivot;
-                    rect.anchoredPosition = new Vector2(-anchorPosX, -anchorPosY);
-                    rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
+                    rect.pivot = RECT_PIVOT;
+                    rect.anchoredPosition = new Vector2(-ANCHOR_POSITION_X, -ANCHOR_POSITION_Y);
+                    rect.sizeDelta = new Vector2(ANCHOR_WIDTH, ANCHOR_HEIGHT);
 
                     cameraManager.cameraCanvas = canvases[i];
 
@@ -112,9 +119,9 @@ public class GameManager : MonoBehaviour
 
                     rect.anchorMin = new Vector2(0, 0.5f);
                     rect.anchorMax = new Vector2(0, 0.5f);
-                    rect.pivot = rectPivot;
-                    rect.anchoredPosition = new Vector2(anchorPosX, -anchorPosY);
-                    rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
+                    rect.pivot = RECT_PIVOT;
+                    rect.anchoredPosition = new Vector2(ANCHOR_POSITION_X, -ANCHOR_POSITION_Y);
+                    rect.sizeDelta = new Vector2(ANCHOR_WIDTH, ANCHOR_HEIGHT);
 
                     cameraManager.cameraCanvas = canvases[i];
 
@@ -125,9 +132,9 @@ public class GameManager : MonoBehaviour
 
                     rect.anchorMin = new Vector2(1, 0.5f);
                     rect.anchorMax = new Vector2(1, 0.5f);
-                    rect.pivot = rectPivot;
-                    rect.anchoredPosition = new Vector2(-anchorPosX, -anchorPosY);
-                    rect.sizeDelta = new Vector2(anchorWidth, anchorHeight);
+                    rect.pivot = RECT_PIVOT;
+                    rect.anchoredPosition = new Vector2(-ANCHOR_POSITION_X, -ANCHOR_POSITION_Y);
+                    rect.sizeDelta = new Vector2(ANCHOR_WIDTH, ANCHOR_HEIGHT);
 
                     cameraManager.cameraCanvas = canvases[i];
 
@@ -194,9 +201,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // プレイヤー生成メソッド
+    /// <summary>
+    /// プレイヤー生成メソッド
+    /// </summary>
     private PlayerController GeneratePlayer(int index)
     {
+        // 生成
         GameObject player = Instantiate(playerPrefab);
 
         // プレイヤーのヒエラルキー上の名前を設定
@@ -211,12 +221,17 @@ public class GameManager : MonoBehaviour
             controller.playerNum = index;
         }
 
+        // プレイヤーを格納するGameObject配列に登録
         players[index] = player;
 
+        // PlayerControllerを返す
         return controller;
     }
 
-    // 各プレイヤーのUI生成
+    /// <summary>
+    /// 各プレイヤーのUI生成
+    /// 返り値はTextMeshProUGUI、RectTransformのタプル型
+    /// </summary>
     private (TextMeshProUGUI text, RectTransform rect) GeneratePlayerUI(int index, GameObject player)
     {
         //各プレイヤーの状態を表示するTextMeshProを生成
@@ -229,7 +244,7 @@ public class GameManager : MonoBehaviour
         TextMeshProUGUI playerConditionText = textObj.GetComponent<TextMeshProUGUI>();
 
         //フォントサイズを調整
-        playerConditionText.fontSize = playerConditionTextFontSize;
+        playerConditionText.fontSize = PLAYER_CONDITION_TEXT_FONT_SIZE;
 
         //テキスト枠内の表示位置調整
         playerConditionText.alignment = TextAlignmentOptions.Midline;
@@ -243,14 +258,24 @@ public class GameManager : MonoBehaviour
         //PlayerConditionDisplayのplayer用変数に生成したplayerPrefabを代入
         playerConditionDisplay.player = player;
 
+        // タプル型を返す
         return (playerConditionText, rect);
     }
 
+    /// <summary>
+    /// カメラ生成メソッド
+    /// 返り値はCamera、CameraManagerのタプル型
+    /// </summary>
     private (Camera camera, CameraManager cameraManager) GenerateCamera(int index, GameObject player)
     {
         //カメラを生成
         GameObject cameraObj = new GameObject($"Camera{index + 1}P");
         Camera camera = cameraObj.AddComponent<Camera>();
+
+        // カメラの基本設定
+        camera.allowHDR = true;
+        camera.allowMSAA = false;
+        camera.clearFlags = CameraClearFlags.Skybox;
 
         //Cameraに追従用スクリプトをアタッチ
         CameraManager cameraManager = cameraObj.AddComponent<CameraManager>();
@@ -258,8 +283,21 @@ public class GameManager : MonoBehaviour
         //playerの座標を参照
         cameraManager.SetPlayer(player.transform);
 
+        // KinoBloomをアタッチ
+        var bloom = camera.gameObject.AddComponent<Kino.Bloom>();
+
+        // KinoBloomの初期化
+        bloom.thresholdGamma = 1.0f;       // 光らせる明るさの閾値
+        bloom.intensity = 1.0f;            // 発光の強さ
+        bloom.softKnee = 0.7f;             // 滑らかさ
+        bloom.radius = 2.0f;               // 光の拡散範囲
+        bloom.antiFlicker = true;          // 点滅防止
+
+        // タプル型で返す
         return (camera, cameraManager);
     }
+
+    
 
     private IEnumerator StartCountDown()
     {
