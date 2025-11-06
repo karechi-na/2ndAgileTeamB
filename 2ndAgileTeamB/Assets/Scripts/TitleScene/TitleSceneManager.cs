@@ -30,6 +30,14 @@ public class TitleSceneManager : MonoBehaviour
     [Header("タイトルの「ボタンを押せ！」のTextMeshPro")]
     [SerializeField] private TextMeshProUGUI AbuttonInfo = null;
 
+    [SerializeField] private TextMeshProUGUI timeCount = null;
+
+    [SerializeField] private float timer = 0.0f;
+
+    [SerializeField] private GameObject canvasObj = null;
+
+    [SerializeField] private bool isFlag = false;
+
     //4プレイヤー全員の準備完了判定フラグ
     private bool[] startFlag = { false, false, false, false };
 
@@ -83,15 +91,17 @@ public class TitleSceneManager : MonoBehaviour
         }
 
 
-
         //全員準備完了で実行
-        if (startFlag.All(x => x))
+        if (startFlag.All(x => x) && !isFlag)
         {
             //逃げ側のプレイヤー決定
             Singleton.instance.playerCondition = UnityEngine.Random.Range(0, 4);
 
             //シーン遷移
             StartCoroutine(SceneTransition());
+            isFlag = true;
+            Debug.Log("コルーチン開始");
+
         }
 
     }
@@ -169,8 +179,13 @@ public class TitleSceneManager : MonoBehaviour
         // スクリプタブルオブジェクトに遷移先が登録されているかチェック
         if (!string.IsNullOrEmpty(scene.SceneName))
         {
+            //canvasObj.SetActive(false);
             // シーン遷移
-            SceneManager.LoadScene(scene.SceneName);
+            SceneManager.LoadSceneAsync(scene.SceneName);
+
+            timer += 1.0f;
+            timeCount.text = "" + timer;
+            Debug.Log("シーン繊維開始");
         }
         // エラーを吐いた場合Consoleに表示
         else
