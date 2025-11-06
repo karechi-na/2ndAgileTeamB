@@ -11,27 +11,35 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float lifeDelta = 0.0f;
 
     [SerializeField] private Transform bodyTransform = null;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
+    [SerializeField] public int playerID = 0;
+
+    [SerializeField] private bool used = false;
+    
+    /// <summary>
+    /// 更新
+    /// </summary>
     void Update()
     {
-        transform.eulerAngles = bodyTransform.eulerAngles;
-        rb.linearVelocity = transform.rotation * new Vector3(0.0f, 0.0f, bulletSpeed);
         lifeDelta += Time.deltaTime;
 
-        if(lifeDelta >= 7.0f)
+        if(lifeDelta >= 7.0f && !used)
         {
-            Destroy(gameObject);
+            gameObject.transform.parent = Singleton.instance.dustBox.transform;
+            Singleton.instance.dustIndex++;
+            used = true;
         }
     }
 
-    public void BulletFire(Transform transform)
+    /// <summary>
+    /// 弾丸生成メソッド
+    /// </summary>
+    /// <param name="transform"></param>
+    public void BulletFire(Transform transform,int userID)
     {
+        playerID = userID;
         bodyTransform = transform;
+        transform.eulerAngles = bodyTransform.eulerAngles;
+        rb.AddForce(bodyTransform.forward * bulletSpeed * bulletSpeed / 2);
     }
 }

@@ -28889,11 +28889,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   engineOn: 0
-  jet: {fileID: 7812654441418405472}
+  jetParticle: {fileID: 7812654441418405472}
   target: {fileID: 0}
   f22: {fileID: 0}
-  huchPos: {fileID: 0}
-  rb: {fileID: 4285126296863393361}
+  huchPosition: {fileID: 0}
+  rigidBody: {fileID: 4285126296863393361}
   moveSpeed: 60
   moveTime: 20
   moveDelta: 0
@@ -28902,6 +28902,10 @@ MonoBehaviour:
   targetChaseMood: 0
   myPlayer: {fileID: 0}
   userNum: 0
+  gravityChangeTime: 1
+  chaseCompleteTime: 10
+  missillDestroyTime: 20
+  debuffRotateSpeed: 0
 --- !u!54 &4285126296863393361
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -29320,7 +29324,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationX:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -29373,7 +29377,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:

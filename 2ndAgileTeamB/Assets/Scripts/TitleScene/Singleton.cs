@@ -23,6 +23,12 @@ public class Singleton : MonoBehaviour
     // 最後に逃げ側だった人を保持する変数
     public int winnerNum = 0;
 
+    //生成したオブジェクトのゴミ箱
+    public GameObject dustBox = null;
+
+    //ゴミ箱の中身の数
+    public int dustIndex = 0;
+
     private void Awake()
     {
         if (instance == null)

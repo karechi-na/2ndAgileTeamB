@@ -9,6 +9,7 @@ using JetBrains.Annotations;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.UIElements.UxmlAttributeDescription;
 
 public class PlayerController : MonoBehaviour
 {
@@ -89,6 +90,20 @@ public class PlayerController : MonoBehaviour
     [Header("ミサイルを発射したかのトリガー")]
     [SerializeField] private bool isFire = false;
 
+    [Header("スキャンを受けた際に発行するオブジェクト")]
+    [SerializeField] private GameObject scanLightObject = null;
+
+    [Header("スキャン可能回数")]
+    [SerializeField] private int scanCount = 0;
+
+    [Header("スキャンオブジェクト")]
+    [SerializeField] private ScanController scanController = null;
+
+    [Header("索敵範囲")]
+    [SerializeField] private Vector3 searchSize = Vector3.zero;
+
+
+
     public enum PlayerState
     {
         Runner,
@@ -163,10 +178,14 @@ public class PlayerController : MonoBehaviour
             if (gamePad.leftTrigger.isPressed)
             {
                 lookOn.targetSearch = true;
+                lookOn.eyeCol.size = searchSize;
+                lookOn.eyeCol.center = new Vector3(0.0f, 0.0f, 125.0f);
             }
             else
             {
                 lookOn.targetSearch = false;
+                lookOn.eyeCol.center = Vector3.zero;
+                lookOn.eyeCol.size = Vector3.one;
             }
 
             if (gamePad.leftTrigger.isPressed && gamePad.rightTrigger.wasPressedThisFrame)
@@ -186,6 +205,14 @@ public class PlayerController : MonoBehaviour
                     }
                 }
 
+            }
+
+            if(gamePad.aButton.wasPressedThisFrame && scanCount > 0)
+            {
+                ScanController scanObject = Instantiate(scanController);
+                scanObject.transform.position = transform.position;
+                scanObject.ScanObjectSpwan(this);
+                scanCount--;
             }
 
         }
@@ -270,5 +297,49 @@ public class PlayerController : MonoBehaviour
 
     }
 
-    
+    private IEnumerator ThisScand()
+    {
+        scanLightObject.SetActive(true);
+        yield return new WaitForSeconds(10.0f);
+        scanLightObject.SetActive(false);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("scan"))
+        {
+            var scanObject = other.GetComponent<ScanController>();
+            if(scanObject != null && scanObject.playerID != playerNum)
+            {
+                StartCoroutine(ThisScand());
+            }
+        }
+
+        if (other.CompareTag("heal"))
+        {
+            if(rotationSpeed < 50)
+            {
+                rotationSpeed += 10.0f; 
+            }
+        }
+
+        if (other.CompareTag("Bullet"))
+        {
+            var collisionBullet = other.GetComponent<Bullet>();
+
+            if(collisionBullet != null && collisionBullet.playerID != playerNum)
+            {
+                rotationSpeed--;
+                collisionBullet.gameObject.transform.parent = Singleton.instance.dustBox.transform;
+                Singleton.instance.dustIndex++;
+                
+            }
+        }
+
+        if (other.CompareTag("scanItem"))
+        {
+            scanCount++;
+            other.gameObject.SetActive(false);
+        }
+    }
 }
