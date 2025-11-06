@@ -9,6 +9,9 @@ TagManager:
   - Bullet
   - MisaillItem
   - eye
+  - scan
+  - heal
+  - scanItem
   layers:
   - Default
   - TransparentFX
@@ -16,8 +19,8 @@ TagManager:
   - PostProcess
   - Water
   - UI
-  - 
-  - 
+  - ItemLayer
+  - EyeLayer
   - 
   - 
   - 

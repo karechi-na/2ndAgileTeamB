@@ -10,6 +10,8 @@ public class LookOnControlle : MonoBehaviour
 
     [SerializeField] public bool targetSearch = false;
 
+    [SerializeField] public BoxCollider eyeCol = null;
+
     //[SerializeField] private Image targetCursol = null;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

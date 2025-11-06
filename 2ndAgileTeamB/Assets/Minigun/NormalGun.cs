@@ -70,6 +70,9 @@ public class NormalGun : MonoBehaviour
 
     [Header("発射までの時間")]
     [SerializeField] private float fireTime = 0.0f; //0.05f
+
+    [Header("使用するプレイヤー")]
+    [SerializeField] private PlayerController playerController = null;
    
     /// <summary>
     /// 更新
@@ -127,7 +130,7 @@ public class NormalGun : MonoBehaviour
                 bulletObject.transform.position = firePosition.position;
 
                 //弾丸の発射メソッドに戦闘機のTransformを引数として渡して呼び出す
-                bulletObject.BulletFire(bodyTransform);
+                bulletObject.BulletFire(bodyTransform,playerController.playerNum);
 
                 //発射回数をプラス
                 fireCount++;

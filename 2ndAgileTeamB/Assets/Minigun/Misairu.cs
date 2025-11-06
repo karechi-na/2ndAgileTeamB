@@ -280,7 +280,7 @@ public class Misairu : MonoBehaviour
                     explosion.Play();
                     collisionPlayer.state = PlayerController.PlayerState.Hunter;
                     myPlayer.state = PlayerController.PlayerState.Runner;
-                    StartCoroutine("MisairuReset");
+                    StartCoroutine(MissillReset());
                 }
                 else
                 {
@@ -290,7 +290,7 @@ public class Misairu : MonoBehaviour
                     targetChaseMood = false;
                     target = null;
                     explosion.Play();
-                    StartCoroutine("MisairuReset");
+                    StartCoroutine(MissillReset());
                 }
                 
             }
