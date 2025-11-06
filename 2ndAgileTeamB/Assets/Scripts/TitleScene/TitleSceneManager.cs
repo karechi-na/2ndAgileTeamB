@@ -7,6 +7,7 @@ using System;
 using System.Linq;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using TMPro;
@@ -23,44 +24,64 @@ public class TitleSceneManager : MonoBehaviour
     [Header("シーン遷移先の情報をまとめたスクリプタブルオブジェクト")]
     [SerializeField] private SceneReference scene;
 
+    [Header("タイトルのイメージ")]
+    [SerializeField] private Image titleImage = null;
+
+    [Header("タイトルの「ボタンを押せ！」のTextMeshPro")]
+    [SerializeField] private TextMeshProUGUI AbuttonInfo = null;
+
     //4プレイヤー全員の準備完了判定フラグ
     private bool[] startFlag = { false, false, false, false };
+
+    // タイトルからロビーに移ったか
+    private bool titleFlag = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // 初期状態に
+        AbuttonInfo.enabled = true;
+
         // 一括でfalseに
         Array.Fill(startFlag, false);
 
         // ゲームパッドを割り当てる
         AssignGamePads();
+
+        // ロビー画面に移れる状態になるまで待機
+        StartCoroutine(TitleToLobby());
     }
 
     // Update is called once per frame
     void Update()
     {
-        // プレイヤーの準備完了確認処理
-        for (int i = 0; i < Singleton.instance.gamePads.Length; i++)
+
+        if (titleFlag)
         {
-            // i番地に登録されているGamePadを受け取る
-            var pad = Singleton.instance.gamePads[i];
-
-            // 受け取ったGamePadがAボタンを押したら実行
-            if (pad.aButton.isPressed && !startFlag[i])
+            // プレイヤーの準備完了確認処理
+            for (int i = 0; i < Singleton.instance.gamePads.Length; i++)
             {
-                // シーン遷移用フラグのi番地をtrueに
-                startFlag[i] = true;
-                // 各プレイヤーに対応したテキストを更新
-                playerReadyText[i].text = "OK!";
-                // テキストにDOTweenでアニメーションをつける
-                playerReadyText[i].DOFade(0.0f, 1.5f)
-                                  .SetLoops(-1, LoopType.Yoyo)
-                                  .SetEase(Ease.InCirc);
+                // i番地に登録されているGamePadを受け取る
+                var pad = Singleton.instance.gamePads[i];
 
-                // Console上で確認
-                Debug.Log($"Player{i + 1}です");
+                // 受け取ったGamePadがAボタンを押したら実行
+                if (pad.aButton.isPressed && !startFlag[i])
+                {
+                    // シーン遷移用フラグのi番地をtrueに
+                    startFlag[i] = true;
+                    // 各プレイヤーに対応したテキストを更新
+                    playerReadyText[i].text = "OK!";
+                    // テキストにDOTweenでアニメーションをつける
+                    playerReadyText[i].DOFade(0.0f, 1.5f)
+                                      .SetLoops(-1, LoopType.Yoyo)
+                                      .SetEase(Ease.InCirc);
+
+                    // Console上で確認
+                    Debug.Log($"Player{i + 1}です");
+                }
             }
         }
+
 
 
         //全員準備完了で実行
@@ -95,6 +116,34 @@ public class TitleSceneManager : MonoBehaviour
                 Singleton.instance.gamePads[i] = null;
             }
         }
+    }
+
+    /// <summary>
+    /// タイトル画面表示からロビー表示に切り替えるコルーチン
+    /// </summary>
+    private IEnumerator TitleToLobby()
+    {
+        // 誰かがボタンを押すまで待機
+        yield return new WaitUntil(() => 
+                            Singleton.instance.gamePads[0].aButton.isPressed ||
+                            Singleton.instance.gamePads[1].aButton.isPressed ||
+                            Singleton.instance.gamePads[2].aButton.isPressed ||
+                            Singleton.instance.gamePads[3].aButton.isPressed
+                            );
+
+        // Imageの色を黒色に
+        yield return titleImage.DOColor(Color.black, 0.5f).WaitForCompletion();
+
+        // 文字消す
+        AbuttonInfo.enabled = false;
+
+        // 1.0秒待機
+        yield return new WaitForSeconds(0.5f);
+
+        // Imageのアルファ値を0にする
+        yield return titleImage.DOFade(0, 0.5f).WaitForCompletion();
+
+        titleFlag = true;
     }
 
     /// <summary>
