@@ -18,6 +18,7 @@ public class CameraManager : MonoBehaviour
     [Header("プレイヤーとのz方向の距離"), Range(3, 10)]
     public float cameraDistance = 10.0f;
 
+    [Header("カメラの子階層に入れるキャンバス")]
     public Canvas cameraCanvas;
 
     //ロックオンしている、されている時のイメージ
