@@ -36,7 +36,6 @@ public class TitleSceneManager : MonoBehaviour
     // タイトルからロビーに移ったか
     private bool titleFlag = false;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // 初期状態に

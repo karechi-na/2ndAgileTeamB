@@ -4,8 +4,6 @@
 //=================================================================================================
 
 using UnityEngine;
-using UnityEngine.UI;
-using System.Linq;
 
 public class CameraManager : MonoBehaviour
 {
@@ -21,10 +19,6 @@ public class CameraManager : MonoBehaviour
     [Header("カメラの子階層に入れるキャンバス")]
     public Canvas cameraCanvas;
 
-    //ロックオンしている、されている時のイメージ
-    //public Image lockOnImage = null;
-    //public Image warningImage = null;
-
     private Camera renderCamera = null;
 
     private void Start()
@@ -32,12 +26,6 @@ public class CameraManager : MonoBehaviour
         cameraCanvas.renderMode = RenderMode.ScreenSpaceCamera;
         renderCamera = GetComponent<Camera>();
         cameraCanvas.worldCamera = renderCamera;
-
-        //lockOnImage = cameraCanvas.GetComponentsInChildren<Image>()
-        //                          .FirstOrDefault(img => img.name == "LockOn");
-
-        //warningImage = cameraCanvas.GetComponentsInChildren<Image>()
-        //                           .FirstOrDefault(img => img.name == "Warning");
 
         //cameraCanvasを自身の子階層に
         cameraCanvas.transform.SetParent(transform, false);
