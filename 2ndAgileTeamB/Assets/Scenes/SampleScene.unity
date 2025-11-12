@@ -108679,7 +108679,7 @@ Camera:
     height: 0.5
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 26.991467
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -312770,11 +312770,6 @@ MonoBehaviour:
   sceneReference: {fileID: 11400000, guid: 1f18efc719c4ef7439975edffe483ad7, type: 2}
   playerPrefab: {fileID: 2185911296347063389, guid: f80c7142297005142a9c1b864d443070, type: 3}
   canvasPrefab: {fileID: 3887279933996164203, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
-  canvases:
-  - {fileID: 1864571037}
-  - {fileID: 1803785640}
-  - {fileID: 1769375576}
-  - {fileID: 1326670540}
   conditionCanvas: {fileID: 1185101790}
   timerText: {fileID: 862308595}
   startCountDownText: {fileID: 2078033659}

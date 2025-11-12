@@ -4,12 +4,9 @@
 //=================================================================================================
 
 
-using DG.Tweening.Core.Easing;
-using JetBrains.Annotations;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.UIElements.UxmlAttributeDescription;
 
 public class PlayerController : MonoBehaviour
 {
@@ -109,9 +106,8 @@ public class PlayerController : MonoBehaviour
         Runner,
         Hunter
     }
-    public PlayerState state; //{ get; private set; }
+    public PlayerState state;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //ゲームパッド割り当て
@@ -274,8 +270,6 @@ public class PlayerController : MonoBehaviour
     /// <summary>
     /// ミサイル発射コルーチン
     /// </summary>
-    /// <param name="isTarget">ロックオン対象の有無</param>
-    /// <returns></returns>
     private IEnumerator MisaillFire(bool isTarget)
     {
         if (misairuCount > 0)
