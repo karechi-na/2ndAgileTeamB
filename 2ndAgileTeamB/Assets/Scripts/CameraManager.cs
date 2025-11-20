@@ -20,6 +20,7 @@ public class CameraManager : MonoBehaviour
     public Canvas cameraCanvas;
 
     private Camera renderCamera = null;
+    
 
     private void Start()
     {
@@ -29,7 +30,7 @@ public class CameraManager : MonoBehaviour
 
         //cameraCanvasを自身の子階層に
         cameraCanvas.transform.SetParent(transform, false);
-
+        
     }
 
     private void LateUpdate()
@@ -47,6 +48,7 @@ public class CameraManager : MonoBehaviour
 
         //Bloom適応のためにレイヤー変更
         this.gameObject.layer = 3;
+
     }
 
     /// <summary>
