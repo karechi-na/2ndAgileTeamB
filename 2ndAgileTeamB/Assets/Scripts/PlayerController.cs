@@ -19,13 +19,13 @@ public class PlayerController : MonoBehaviour
     //ゲームパッドの入力変数
     private Vector3 input = Vector3.zero;
 
-    [Header("プレイヤーのスピード"), Range(1, 60)]
+    [Header("プレイヤーのスピード"), Range(60, 120)]
     public float speed = 0;
 
-    [Header("プレイヤーのマックススピード"), Range(5, 60)]
+    [Header("プレイヤーのマックススピード"), Range(5, 120)]
     public float maxSpeed = 0.0f;
 
-    [Header("プレイヤーの最小スピード"), Range(1, 10)]
+    [Header("プレイヤーの最小スピード"), Range(1, 60)]
     public float minSpeed = 0.0f;
 
     [Header("旋回スピード"), Range(1, 50)]
@@ -37,7 +37,7 @@ public class PlayerController : MonoBehaviour
     [Header("傾きの角度(ピッチ最大値)"), Range(1, 90)]
     public float maxPitch = 0.0f;
 
-    [Header("傾きの補間スピード"), Range(1, 5)]
+    [Header("傾きの補間スピード")]
     public float tiltSmooth = 0.0f;
 
     [Header("取得したキャンバスのCanvasMangerを取得")]
@@ -53,12 +53,9 @@ public class PlayerController : MonoBehaviour
     private float holdTimeB = 0.0f;
 
     //加減速の１フレームごとの変化量
-    private float accelRate = 3.0f;
+    private float accelRate = 30.0f;
 
     public int playerNum = 0;
-
-    //プレイヤーの状態
-    public int playerIndex = 0;
 
     [Header("銃武装オブジェクト１")]
     [SerializeField] private NormalGun minigun1 = null;
@@ -225,15 +222,12 @@ public class PlayerController : MonoBehaviour
             //上下左右の入力を受け取る
             input = new Vector3(gamePad.leftStick.ReadValue().x,
                                 gamePad.leftStick.ReadValue().y,
-                                0);
-
-
+                                0.0f);
         }
         //入力の値分移動
-        this.gameObject.transform.position += input * Time.deltaTime * speed;
 
         //前進移動
-        this.gameObject.transform.position += transform.forward * Time.deltaTime * speed;
+        this.gameObject.transform.position += (input + transform.forward) * Time.deltaTime * speed;
 
         //上下角度
         float pitch = -input.y * maxPitch;
@@ -242,13 +236,21 @@ public class PlayerController : MonoBehaviour
         float roll = -input.x * maxRoll;
 
         //傾きに応じて旋回
+        currentYaw = MathUtil.Wrap(currentYaw, 0.0f, 360.0f);
         currentYaw += input.x * rotationSpeed * Time.deltaTime;
 
         //入力がないときは自動で水平に戻る
-        Quaternion targetrotation = Quaternion.Euler(pitch, currentYaw, roll);
+        Quaternion yawRot = Quaternion.Euler(0.0f, currentYaw, 0.0f);
+        Quaternion tiltRot = Quaternion.Euler(pitch, 0.0f, roll);
+        Quaternion targetrotation = yawRot * tiltRot;
+
+        // 回転角度が360度を超えたら値を360度内に変換
+        Vector3 rot = transform.localEulerAngles;
+        rot.y = MathUtil.Wrap(rot.y, 0.0f, 360.0f);
+        transform.localEulerAngles = rot;
 
         //スムーズに補間
-        transform.localRotation = Quaternion.Lerp(transform.localRotation,
+        transform.localRotation = Quaternion.Slerp(transform.localRotation,
                                                   targetrotation,
                                                   Time.deltaTime * tiltSmooth);
     }
