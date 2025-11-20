@@ -3023,6 +3023,22 @@ PrefabInstance:
       value: playerf22
       objectReference: {fileID: 0}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: speed
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: maxSpeed
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: minSpeed
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: tiltSmooth
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: canvasManager
       value: 
       objectReference: {fileID: 1864571038}
@@ -108623,7 +108639,6 @@ GameObject:
   - component: {fileID: 706709869}
   - component: {fileID: 706709871}
   - component: {fileID: 706709870}
-  - component: {fileID: 706709872}
   m_Layer: 0
   m_Name: Camera3P
   m_TagString: Untagged
@@ -108722,25 +108737,6 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 706709867}
   m_Enabled: 1
---- !u!114 &706709872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 706709867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5bf5c198f3fd5aa4787eef0dab28e267, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _threshold: 0.8
-  _softKnee: 0.5
-  _radius: 2.5
-  _intensity: 0.8
-  _highQuality: 1
-  _antiFlicker: 1
-  _shader: {fileID: 0}
 --- !u!64 &707106060
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -121436,7 +121432,6 @@ GameObject:
   - component: {fileID: 797096082}
   - component: {fileID: 797096084}
   - component: {fileID: 797096083}
-  - component: {fileID: 797096085}
   m_Layer: 0
   m_Name: Camera4P
   m_TagString: Untagged
@@ -121535,25 +121530,6 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 797096080}
   m_Enabled: 1
---- !u!114 &797096085
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 797096080}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5bf5c198f3fd5aa4787eef0dab28e267, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _threshold: 0.8
-  _softKnee: 0.5
-  _radius: 2.5
-  _intensity: 0.8
-  _highQuality: 1
-  _antiFlicker: 1
-  _shader: {fileID: 0}
 --- !u!64 &797150676
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -171681,6 +171657,18 @@ PrefabInstance:
       value: playerf22 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: speed
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: maxSpeed
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: minSpeed
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: playerNum
       value: 1
       objectReference: {fileID: 0}
@@ -212182,6 +212170,18 @@ PrefabInstance:
     - target: {fileID: 2185911296347063389, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: m_Name
       value: playerf22 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: speed
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: maxSpeed
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: minSpeed
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: playerNum
@@ -271367,7 +271367,6 @@ GameObject:
   - component: {fileID: 1760736843}
   - component: {fileID: 1760736845}
   - component: {fileID: 1760736844}
-  - component: {fileID: 1760736846}
   m_Layer: 0
   m_Name: Camera2P
   m_TagString: Untagged
@@ -271466,25 +271465,6 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1760736841}
   m_Enabled: 1
---- !u!114 &1760736846
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1760736841}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5bf5c198f3fd5aa4787eef0dab28e267, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _threshold: 0.8
-  _softKnee: 0.5
-  _radius: 2.5
-  _intensity: 0.8
-  _highQuality: 1
-  _antiFlicker: 1
-  _shader: {fileID: 0}
 --- !u!1 &1761715118
 GameObject:
   m_ObjectHideFlags: 0
@@ -272023,6 +272003,18 @@ PrefabInstance:
     - target: {fileID: 2185911296347063389, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: m_Name
       value: playerf22 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: speed
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: maxSpeed
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: minSpeed
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: playerNum
@@ -314586,7 +314578,6 @@ GameObject:
   - component: {fileID: 2036381420}
   - component: {fileID: 2036381422}
   - component: {fileID: 2036381421}
-  - component: {fileID: 2036381423}
   m_Layer: 0
   m_Name: Camera1P
   m_TagString: Untagged
@@ -314685,25 +314676,6 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2036381418}
   m_Enabled: 1
---- !u!114 &2036381423
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2036381418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5bf5c198f3fd5aa4787eef0dab28e267, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _threshold: 0.8
-  _softKnee: 0.5
-  _radius: 2.5
-  _intensity: 0.8
-  _highQuality: 1
-  _antiFlicker: 1
-  _shader: {fileID: 0}
 --- !u!1 &2036490710
 GameObject:
   m_ObjectHideFlags: 0

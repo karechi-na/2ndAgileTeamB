@@ -61,6 +61,8 @@ public class GameManager : MonoBehaviour
             if (timerMinutes >= 0.0f && timerSeconds >= 0.0f)
             {
                 timerSeconds -= Time.deltaTime;
+                
+
                 if (timerSeconds <= 0.0f && timerMinutes >= 0.0f)
                 {
                     timerSeconds = 59.9999f;
@@ -99,7 +101,9 @@ public class GameManager : MonoBehaviour
                     Debug.LogWarning("èüé“Ç™Ç¢Ç‹ÇπÇÒÇ≈ÇµÇΩÅI");
                 }
             }
-            timerText.text = timerMinutes + ":" + Mathf.FloorToInt(timerSeconds);
+            // 2åÖï\é¶Ç…ïœä∑
+            string seconds = Mathf.FloorToInt(timerSeconds).ToString("D2");
+            timerText.text = timerMinutes + ":" + seconds;
 
         }
     }
