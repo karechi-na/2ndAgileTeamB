@@ -173,12 +173,14 @@ public class PlayerController : MonoBehaviour
                 lookOn.targetSearch = true;
                 lookOn.eyeCol.size = searchSize;
                 lookOn.eyeCol.center = new Vector3(0.0f, 0.0f, 125.0f);
+                canvasManager.cursorDisplay = CanvasManager.CursorState.TargetSerach;
             }
             else
             {
                 lookOn.targetSearch = false;
                 lookOn.eyeCol.center = Vector3.zero;
                 lookOn.eyeCol.size = Vector3.one;
+                canvasManager.cursorDisplay = CanvasManager.CursorState.Normal;
             }
 
             if (gamePad.leftTrigger.isPressed && gamePad.rightTrigger.wasPressedThisFrame)
@@ -190,11 +192,13 @@ public class PlayerController : MonoBehaviour
                     if (lookOn.lookOnTargetPos == null)
                     {
                         StartCoroutine(MisaillFire(false));
+                        canvasManager.cursorDisplay = CanvasManager.CursorState.TargetSerach;
                     }
                     else
                     {
                         Debug.Log("LookOn");
                         StartCoroutine(MisaillFire(true));
+                        canvasManager.cursorDisplay = CanvasManager.CursorState.TargetLookOn;
                     }
                 }
 

@@ -1,6 +1,7 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class CanvasManager : MonoBehaviour
 {
@@ -25,6 +26,22 @@ public class CanvasManager : MonoBehaviour
     // ミサイルの残弾数の変化を検知する用の変数
     private int previousRemainingMissiles = 0;
 
+    [Header("通常照準")]
+    [SerializeField] public Image targetCursor = null;
+
+    /// <summary>
+    /// 照準の状態
+    /// </summary>
+    public enum CursorState
+    {
+        none,//-1
+        Normal,
+        TargetSerach,
+        TargetLookOn
+    }
+
+    public CursorState cursorDisplay;
+
     private void Start()
     {
         // 各UIの初期状態を設定
@@ -42,6 +59,8 @@ public class CanvasManager : MonoBehaviour
 
         // ゲージのサイズを取得
         gaugeMaxSize = overHeatGauge.rectTransform.localScale;
+
+        cursorDisplay = CursorState.Normal;
     }
 
     private void Update()
@@ -51,6 +70,22 @@ public class CanvasManager : MonoBehaviour
         {
             RefreshMissilesUI();
             previousRemainingMissiles = remainingMissiles;
+        }
+
+        //照準色変更
+        switch (cursorDisplay)
+        {
+            case CursorState.Normal:
+                targetCursor.DOColor(Color.green, 1.0f);
+                break;
+            case CursorState.TargetSerach:
+                targetCursor.DOColor(Color.yellow, 1.0f);
+                break;
+            case CursorState.TargetLookOn:
+                targetCursor.DOColor(Color.red, 1.0f);
+                break;
+            default:
+                break;
         }
     }
 
