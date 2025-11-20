@@ -28,7 +28,7 @@ public class PlayerController : MonoBehaviour
     [Header("プレイヤーの最小スピード"), Range(1, 60)]
     public float minSpeed = 0.0f;
 
-    [Header("旋回スピード"), Range(1, 50)]
+    [Header("旋回スピード")]
     public float rotationSpeed = 0.0f;
 
     [Header("傾きの角度(ロール最大値)"), Range(0, 90)]
@@ -44,6 +44,11 @@ public class PlayerController : MonoBehaviour
     public CanvasManager canvasManager = null;
 
     private float currentYaw = 0.0f;
+
+    private Quaternion yawQuat = Quaternion.identity;
+
+    public Transform yawPivot = null;
+    public Transform tiltPivot = null;
 
     //ボタンの長押し判定用
     private float holdThreshold = 0.2f;
@@ -97,7 +102,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Vector3 searchSize = Vector3.zero;
 
 
-
+    /// <summary>
+    /// プレイヤーの状態(鬼か逃走者か)
+    /// </summary>
     public enum PlayerState
     {
         Runner,
@@ -112,21 +119,13 @@ public class PlayerController : MonoBehaviour
         gameManager = Object.FindAnyObjectByType<GameManager>();
 
         if (gamePad == null)
-        {
             Debug.LogWarning($"Player{playerNum}のGamePadが未割当です。");
-        }
 
         //プレイヤーの状態を割り振り
         if (playerNum == Singleton.instance.playerCondition)
-        {
             state = PlayerState.Runner;
-        }
         else
-        {
             state = PlayerState.Hunter;
-        }
-
-
     }
 
     // Update is called once per frame
@@ -173,14 +172,12 @@ public class PlayerController : MonoBehaviour
                 lookOn.targetSearch = true;
                 lookOn.eyeCol.size = searchSize;
                 lookOn.eyeCol.center = new Vector3(0.0f, 0.0f, 125.0f);
-                canvasManager.cursorDisplay = CanvasManager.CursorState.TargetSerach;
             }
             else
             {
                 lookOn.targetSearch = false;
                 lookOn.eyeCol.center = Vector3.zero;
                 lookOn.eyeCol.size = Vector3.one;
-                canvasManager.cursorDisplay = CanvasManager.CursorState.Normal;
             }
 
             if (gamePad.leftTrigger.isPressed && gamePad.rightTrigger.wasPressedThisFrame)
@@ -192,19 +189,17 @@ public class PlayerController : MonoBehaviour
                     if (lookOn.lookOnTargetPos == null)
                     {
                         StartCoroutine(MisaillFire(false));
-                        canvasManager.cursorDisplay = CanvasManager.CursorState.TargetSerach;
                     }
                     else
                     {
                         Debug.Log("LookOn");
                         StartCoroutine(MisaillFire(true));
-                        canvasManager.cursorDisplay = CanvasManager.CursorState.TargetLookOn;
                     }
                 }
 
             }
 
-            if(gamePad.aButton.wasPressedThisFrame && scanCount > 0)
+            if (gamePad.aButton.wasPressedThisFrame && scanCount > 0)
             {
                 ScanController scanObject = Instantiate(scanController);
                 scanObject.transform.position = transform.position;
@@ -222,16 +217,18 @@ public class PlayerController : MonoBehaviour
         if (gamePad == null) return;
 
         if (!gameManager.gameEndFlag)
-        {
             //上下左右の入力を受け取る
             input = new Vector3(gamePad.leftStick.ReadValue().x,
                                 gamePad.leftStick.ReadValue().y,
                                 0.0f);
-        }
-        //入力の値分移動
 
-        //前進移動
-        this.gameObject.transform.position += (input + transform.forward) * Time.deltaTime * speed;
+        float yawDelta = input.x * rotationSpeed * Time.deltaTime;
+        yawQuat = Quaternion.AngleAxis(yawDelta, Vector3.up) * yawQuat;
+
+        yawPivot.localRotation = yawQuat;
+
+        ////前進移動
+        //this.gameObject.transform.position += (input + transform.forward) * Time.deltaTime * speed;
 
         //上下角度
         float pitch = -input.y * maxPitch;
@@ -239,24 +236,29 @@ public class PlayerController : MonoBehaviour
         //左右角度
         float roll = -input.x * maxRoll;
 
-        //傾きに応じて旋回
-        currentYaw = MathUtil.Wrap(currentYaw, 0.0f, 360.0f);
-        currentYaw += input.x * rotationSpeed * Time.deltaTime;
+        Quaternion tilt = Quaternion.Euler(pitch, 0.0f, roll);
 
-        //入力がないときは自動で水平に戻る
-        Quaternion yawRot = Quaternion.Euler(0.0f, currentYaw, 0.0f);
-        Quaternion tiltRot = Quaternion.Euler(pitch, 0.0f, roll);
-        Quaternion targetrotation = yawRot * tiltRot;
+        tiltPivot.localRotation = Quaternion.Slerp(
+            tiltPivot.localRotation,
+            tilt, Time.deltaTime * tiltSmooth
+            );
 
-        // 回転角度が360度を超えたら値を360度内に変換
-        Vector3 rot = transform.localEulerAngles;
-        rot.y = MathUtil.Wrap(rot.y, 0.0f, 360.0f);
-        transform.localEulerAngles = rot;
+        yawPivot.position += tiltPivot.forward * (speed * Time.deltaTime);
 
-        //スムーズに補間
-        transform.localRotation = Quaternion.Slerp(transform.localRotation,
-                                                  targetrotation,
-                                                  Time.deltaTime * tiltSmooth);
+        //float yawDelta = input.x * rotationSpeed * Time.deltaTime;
+
+        //yawQuat = Quaternion.AngleAxis(yawDelta, Vector3.up) * yawQuat;
+
+        //Quaternion tilt = Quaternion.Euler(pitch, 0.0f, roll);
+
+        //Quaternion target = yawQuat * tilt;
+
+
+        ////スムーズに補間
+        //transform.localRotation = Quaternion.Slerp(transform.localRotation,
+        //                                           target,
+        //                                           Time.deltaTime * tiltSmooth);
+
     }
 
     /// <summary>
@@ -267,10 +269,8 @@ public class PlayerController : MonoBehaviour
         holdTime += Time.deltaTime;
         //長押しされたら速度変化
         if (holdTime > holdThreshold)
-        {
             //最低速度から最高速度までの間で変化
             speed = Mathf.Clamp(speed + accel * Time.deltaTime, minSpeed, maxSpeed);
-        }
     }
 
     /// <summary>
@@ -309,7 +309,7 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("scan"))
         {
             var scanObject = other.GetComponent<ScanController>();
-            if(scanObject != null && scanObject.playerID != playerNum)
+            if (scanObject != null && scanObject.playerID != playerNum)
             {
                 StartCoroutine(ThisScand());
             }
@@ -317,9 +317,9 @@ public class PlayerController : MonoBehaviour
 
         if (other.CompareTag("heal"))
         {
-            if(rotationSpeed < 50)
+            if (rotationSpeed < 50)
             {
-                rotationSpeed += 10.0f; 
+                rotationSpeed += 10.0f;
             }
         }
 
@@ -327,12 +327,12 @@ public class PlayerController : MonoBehaviour
         {
             var collisionBullet = other.GetComponent<Bullet>();
 
-            if(collisionBullet != null && collisionBullet.playerID != playerNum)
+            if (collisionBullet != null && collisionBullet.playerID != playerNum)
             {
                 rotationSpeed--;
                 collisionBullet.gameObject.transform.parent = Singleton.instance.dustBox.transform;
                 Singleton.instance.dustIndex++;
-                
+
             }
         }
 
