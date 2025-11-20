@@ -438516,7 +438516,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b76e3db24b56340832169d2427d464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 8
+  speed: 60
   maxSpeed: 20
   minSpeed: 1
   rotationSpeed: 40.2
@@ -438524,8 +438524,9 @@ MonoBehaviour:
   maxPitch: 30
   tiltSmooth: 5
   canvasManager: {fileID: 0}
+  yawPivot: {fileID: 0}
+  tiltPivot: {fileID: 0}
   playerNum: 0
-  playerIndex: 0
   minigun1: {fileID: 2442827313714986055}
   minigun2: {fileID: 450860343645802437}
   flare1: {fileID: 3851829068201724552}
