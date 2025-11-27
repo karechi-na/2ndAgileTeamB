@@ -8,6 +8,11 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SceneReference", menuName = "Scriptable Objects/SceneReference")]
 public class SceneReference : ScriptableObject
 {
+    [Header("ロードシーン")]
+    [SerializeField] private string loadSceneName;
+
+    public string LoadSceneName => loadSceneName;
+
     [Header("メインシーン")]
     [SerializeField] private string mainSceneName;
 

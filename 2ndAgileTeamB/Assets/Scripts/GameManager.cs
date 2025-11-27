@@ -45,13 +45,6 @@ public class GameManager : MonoBehaviour
     private float startCountDownTime = 0;
 
 
-    void Start()
-    {
-        //gameEndFlag = true;
-        //カウントダウンコルーチン開始
-        //StartCoroutine(StartCountDown());
-    }
-
     // Update is called once per frame
     void Update()
     {
