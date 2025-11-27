@@ -164,17 +164,10 @@ public class TitleSceneManager : MonoBehaviour
     /// </summary>
     public void LoadScene()
     {
-        // エラーチェック
-        // スクリプタブルオブジェクトに遷移先が登録されているかチェック
-        if (!string.IsNullOrEmpty(scene.SceneName))
-        {
-            // シーン遷移
-            SceneManager.LoadScene(scene.SceneName);
-        }
-        // エラーを吐いた場合Consoleに表示
-        else
-        {
-            Debug.LogWarning("シーンが設定されていません");
-        }
+        // 遷移先のシーン名をLoadingDataに格納
+        LoadingData.NextScene = scene.SceneName;
+
+        // 非同期読み込みシーンへ遷移
+        SceneManager.LoadScene(scene.LoadSceneName);
     }
 }

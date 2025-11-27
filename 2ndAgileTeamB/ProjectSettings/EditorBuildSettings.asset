@@ -9,11 +9,15 @@ EditorBuildSettings:
     path: Assets/Scenes/TitleScene.unity
     guid: 31555bc9f46fba54b899879b59a6cb92
   - enabled: 1
+    path: Assets/Scenes/LoadScene.unity
+    guid: 530ae197749166b4eba4b1f058c1ab98
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/Scenes/EndScene.unity
     guid: 2b5cfb7d0d25f0f4d9de19f36bd375e3
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 8eaff18a1c499fe47b192bb0cf48d9d0, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

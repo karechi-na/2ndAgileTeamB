@@ -25,7 +25,7 @@ public class CameraManager : MonoBehaviour
     private void Start()
     {
         // 初期の回転を少し下向きに設定
-        transform.rotation = Quaternion.Euler(3.0f, 0.0f, 0.0f);
+        Quaternion camRot = transform.rotation = Quaternion.Euler(3.0f, 0.0f, 0.0f);
 
         //cameraCanvas.renderMode = RenderMode.ScreenSpaceCamera;
         //renderCamera = GetComponent<Camera>();
@@ -45,6 +45,9 @@ public class CameraManager : MonoBehaviour
 
         // カメラの位置を更新
         transform.position = player.position + offset;
+
+        transform.rotation = player.rotation * Quaternion.Euler(3.0f, 0.0f, 0.0f);
+
 
         // プレイヤーの少し上を向く
         //transform.LookAt(player.position + Vector3.up * 1.5f);
