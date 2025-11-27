@@ -10,44 +10,57 @@ public class CameraManager : MonoBehaviour
     [Header("プレイヤー")]
     [SerializeField] private Transform player = null;
 
-    [Header("カメラの高さ"), Range(0.5f, 3)]
-    public float cameraHeight = 3.0f;
+    [Header("カメラの高さ")]
+    public float cameraHeight = 0.0f;
 
-    [Header("プレイヤーとのz方向の距離"), Range(3, 10)]
-    public float cameraDistance = 10.0f;
+    [Header("プレイヤーとのz方向の距離")]
+    public float cameraDistance = 0.0f;
 
-    [Header("カメラの子階層に入れるキャンバス")]
-    public Canvas cameraCanvas;
+    //[Header("カメラの子階層に入れるキャンバス")]
+    //public Canvas cameraCanvas;
 
-    private Camera renderCamera = null;
-    
+    //private Camera renderCamera = null;
+
 
     private void Start()
     {
-        cameraCanvas.renderMode = RenderMode.ScreenSpaceCamera;
-        renderCamera = GetComponent<Camera>();
-        cameraCanvas.worldCamera = renderCamera;
+        // 初期の回転を少し下向きに設定
+        transform.rotation = Quaternion.Euler(3.0f, 0.0f, 0.0f);
 
-        //cameraCanvasを自身の子階層に
-        cameraCanvas.transform.SetParent(transform, false);
-        
+        //cameraCanvas.renderMode = RenderMode.ScreenSpaceCamera;
+        //renderCamera = GetComponent<Camera>();
+        //cameraCanvas.worldCamera = renderCamera;
+
+        ////cameraCanvasを自身の子階層に
+        //cameraCanvas.transform.SetParent(transform, false);
+
     }
 
     private void LateUpdate()
     {
         if (player == null) return;
 
-        //プレイヤーの後ろについていくように
-        Vector3 behind = -player.forward * cameraDistance;
+        // プレイヤーの回転を使ったオフセット計算
+        Vector3 offset = player.rotation * new Vector3(0, cameraHeight, -cameraDistance);
 
-        Vector3 newPos = player.position + behind + Vector3.up * cameraHeight;
+        // カメラの位置を更新
+        transform.position = player.position + offset;
 
-        transform.position = newPos;
+        // プレイヤーの少し上を向く
+        //transform.LookAt(player.position + Vector3.up * 1.5f);
 
-        transform.LookAt(player);
 
-        //Bloom適応のためにレイヤー変更
-        this.gameObject.layer = 3;
+        ////プレイヤーの後ろについていくように
+        //Vector3 behind = -player.forward * cameraDistance;
+
+        //Vector3 newPos = player.position + behind + Vector3.up * cameraHeight;
+
+        //transform.position = newPos;
+
+        //transform.LookAt(player);
+
+        ////Bloom適応のためにレイヤー変更
+        //this.gameObject.layer = 3;
 
     }
 
