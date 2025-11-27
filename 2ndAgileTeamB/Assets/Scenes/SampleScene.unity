@@ -108654,14 +108654,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 706709867}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 289.3, y: 17.6, z: -4.3}
+  m_LocalRotation: {x: 0.026176924, y: 0, z: 0, w: 0.99965733}
+  m_LocalPosition: {x: -28.2, y: 3, z: -29.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1769375578}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 3, y: 0, z: 0}
 --- !u!20 &706709869
 Camera:
   m_ObjectHideFlags: 0
@@ -108727,8 +108727,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 1765643433}
   cameraHeight: 3
-  cameraDistance: 10
-  cameraCanvas: {fileID: 1769375576}
+  cameraDistance: 8.6
 --- !u!81 &706709871
 AudioListener:
   m_ObjectHideFlags: 0
@@ -121447,14 +121446,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 797096080}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 289.3, y: 17.6, z: -4.3}
+  m_LocalRotation: {x: 0.026176924, y: 0, z: 0, w: 0.99965733}
+  m_LocalPosition: {x: -28.2, y: 3, z: -29.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1326670542}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 3, y: 0, z: 0}
 --- !u!20 &797096082
 Camera:
   m_ObjectHideFlags: 0
@@ -121520,8 +121519,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 1381992487}
   cameraHeight: 3
-  cameraDistance: 10
-  cameraCanvas: {fileID: 1326670540}
+  cameraDistance: 8.6
 --- !u!81 &797096084
 AudioListener:
   m_ObjectHideFlags: 0
@@ -202693,11 +202691,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
---- !u!223 &1326670540 stripped
-Canvas:
-  m_CorrespondingSourceObject: {fileID: 5063845640394099168, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
-  m_PrefabInstance: {fileID: 1326670539}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1326670541 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4204711397166184570, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
@@ -271397,14 +271390,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1760736841}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 289.3, y: 17.6, z: -4.3}
+  m_LocalRotation: {x: 0.026176924, y: 0, z: 0, w: 0.99965733}
+  m_LocalPosition: {x: -28.2, y: 3, z: -29.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1803785642}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 3, y: 0, z: 0}
 --- !u!20 &1760736843
 Camera:
   m_ObjectHideFlags: 0
@@ -271470,8 +271463,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 1124087286}
   cameraHeight: 3
-  cameraDistance: 10
-  cameraCanvas: {fileID: 1803785640}
+  cameraDistance: 8.6
 --- !u!81 &1760736845
 AudioListener:
   m_ObjectHideFlags: 0
@@ -272575,11 +272567,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
---- !u!223 &1769375576 stripped
-Canvas:
-  m_CorrespondingSourceObject: {fileID: 5063845640394099168, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
-  m_PrefabInstance: {fileID: 1769375575}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1769375577 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4204711397166184570, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
@@ -278374,11 +278361,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
---- !u!223 &1803785640 stripped
-Canvas:
-  m_CorrespondingSourceObject: {fileID: 5063845640394099168, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
-  m_PrefabInstance: {fileID: 1803785639}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1803785641 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4204711397166184570, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
@@ -287936,11 +287918,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
---- !u!223 &1864571037 stripped
-Canvas:
-  m_CorrespondingSourceObject: {fileID: 5063845640394099168, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
-  m_PrefabInstance: {fileID: 1864571036}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1864571038 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4204711397166184570, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
@@ -314653,14 +314630,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2036381418}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 289.3, y: 17.6, z: -4.3}
+  m_LocalRotation: {x: 0.026176924, y: 0, z: 0, w: 0.99965733}
+  m_LocalPosition: {x: -28.2, y: 3, z: -29.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1864571039}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 3, y: 0, z: 0}
 --- !u!20 &2036381420
 Camera:
   m_ObjectHideFlags: 0
@@ -314726,8 +314703,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 20059701}
   cameraHeight: 3
-  cameraDistance: 10
-  cameraCanvas: {fileID: 1864571037}
+  cameraDistance: 8.6
 --- !u!81 &2036381422
 AudioListener:
   m_ObjectHideFlags: 0
