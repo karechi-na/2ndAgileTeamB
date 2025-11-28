@@ -205,8 +205,8 @@ MonoBehaviour:
   - {fileID: 730384033}
   - {fileID: 406194786}
   scene: {fileID: 11400000, guid: 1f18efc719c4ef7439975edffe483ad7, type: 2}
-  titleImage: {fileID: 383689052}
-  AbuttonInfo: {fileID: 2070367161}
+  titleBackGroundImage: {fileID: 383689052}
+  buttonPushInfo: {fileID: 2070367161}
 --- !u!4 &46661842
 Transform:
   m_ObjectHideFlags: 0
