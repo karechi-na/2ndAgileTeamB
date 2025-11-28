@@ -438558,7 +438558,7 @@ MonoBehaviour:
   canvasManager: {fileID: 0}
   yawPivot: {fileID: 0}
   tiltPivot: {fileID: 0}
-  playerNum: 0
+  userId: -1
   minigun1: {fileID: 2442827313714986055}
   minigun2: {fileID: 450860343645802437}
   flare1: {fileID: 3851829068201724552}
@@ -754153,7 +754153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19a44f3ebca47354e8aff088cfefd0e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  engineOn: 0
+  isEngineOn: 0
   jetParticle: {fileID: 0}
   target: {fileID: 0}
   f22: {fileID: 2185911296347063389}
@@ -1781832,10 +1781832,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14e642109e39a1047984110802d6db3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lookOnTargetPos: {fileID: 0}
+  lookOnTarget: {fileID: 0}
   playerNum: 0
-  targetSearch: 0
-  eyeCol: {fileID: 4944681252476807749}
+  isTargetSearch: 0
+  eyeCollider: {fileID: 4944681252476807749}
 --- !u!1 &8749911038377737034
 GameObject:
   m_ObjectHideFlags: 0

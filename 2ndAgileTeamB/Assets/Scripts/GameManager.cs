@@ -84,8 +84,8 @@ public class GameManager : MonoBehaviour
                 //シーン遷移後に勝者が誰か表示するためにSingletonに勝者の番号を渡す
                 if (runnerPlayer != null)
                 {
-                    Singleton.instance.winnerNum = runnerPlayer.playerNum;
-                    Debug.Log($"勝者{runnerPlayer.playerNum + 1}P！");
+                    Singleton.instance.winnerNum = (int)runnerPlayer.userId;
+                    Debug.Log($"勝者{runnerPlayer.userId + 1}P！");
 
                     SceneManager.LoadScene(sceneReference.EndSceneName);
                 }

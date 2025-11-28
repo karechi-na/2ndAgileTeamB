@@ -2,6 +2,7 @@ using UnityEngine;
 using DG.Tweening;
 using UnityEngine.InputSystem;
 
+//未使用スクリプト
 public class Move : MonoBehaviour
 {
     [SerializeField] private Rigidbody rb = null;
@@ -145,7 +146,7 @@ public class Move : MonoBehaviour
         {
             if (ww.huchOpen)
             {
-                if (!misairu[misairuNum].engineOn)
+                if (!misairu[misairuNum].isEngineOn)
                 {
                     misairu[misairuNum].MissillFire();
                     misairuNum++;

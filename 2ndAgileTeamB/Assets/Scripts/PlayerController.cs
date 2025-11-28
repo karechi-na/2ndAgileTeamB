@@ -8,6 +8,18 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// プレイヤー番号のenum
+/// </summary>
+public enum UserID:int 
+{
+    [Tooltip("何も設定されていない状態")]None = -1,
+    [Tooltip("右上")] UserID_1 = 0,
+    [Tooltip("左上")] UserID_2,
+    [Tooltip("右下")] UserID_3,
+    [Tooltip("左下")] UserID_4
+}
+
 public class PlayerController : MonoBehaviour
 {
     //ゲームマネージャー
@@ -60,7 +72,7 @@ public class PlayerController : MonoBehaviour
     //加減速の１フレームごとの変化量
     private float accelRate = 30.0f;
 
-    public int playerNum = 0;
+    public UserID userId = UserID.None;
 
     [Header("銃武装オブジェクト１")]
     [SerializeField] private NormalGun minigun1 = null;
@@ -115,14 +127,14 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         //ゲームパッド割り当て
-        gamePad = Singleton.instance.gamePads[playerNum];
+        gamePad = Singleton.instance.gamePads[(int)userId];
         gameManager = Object.FindAnyObjectByType<GameManager>();
 
         if (gamePad == null)
-            Debug.LogWarning($"Player{playerNum}のGamePadが未割当です。");
+            Debug.LogWarning($"Player{userId}のGamePadが未割当です。");
 
         //プレイヤーの状態を割り振り
-        if (playerNum == Singleton.instance.playerCondition)
+        if ((int)userId == Singleton.instance.playerCondition)
             state = PlayerState.Runner;
         else
             state = PlayerState.Hunter;
@@ -169,24 +181,24 @@ public class PlayerController : MonoBehaviour
             //ミサイル操作
             if (gamePad.leftTrigger.isPressed)
             {
-                lookOn.targetSearch = true;
-                lookOn.eyeCol.size = searchSize;
-                lookOn.eyeCol.center = new Vector3(0.0f, 0.0f, 125.0f);
+                lookOn.isTargetSearch = true;
+                lookOn.eyeCollider.size = searchSize;
+                lookOn.eyeCollider.center = new Vector3(0.0f, 0.0f, 125.0f);
             }
             else
             {
-                lookOn.targetSearch = false;
-                lookOn.eyeCol.center = Vector3.zero;
-                lookOn.eyeCol.size = Vector3.one;
+                lookOn.isTargetSearch = false;
+                lookOn.eyeCollider.center = Vector3.zero;
+                lookOn.eyeCollider.size = Vector3.one;
             }
 
             if (gamePad.leftTrigger.isPressed && gamePad.rightTrigger.wasPressedThisFrame)
             {
-                lookOn.targetSearch = true;
+                lookOn.isTargetSearch = true;
 
                 if (!isFire)
                 {
-                    if (lookOn.lookOnTargetPos == null)
+                    if (lookOn.lookOnTarget == null)
                     {
                         StartCoroutine(MisaillFire(false));
                     }
@@ -288,7 +300,7 @@ public class PlayerController : MonoBehaviour
             nowFireMisaill.InstanMisaill(this, transform.eulerAngles);
             if (isTarget)
             {
-                nowFireMisaill.TargetSetting(lookOn.lookOnTargetPos.transform);
+                nowFireMisaill.TargetSetting(lookOn.lookOnTarget.transform);
             }
             nowFireMisaill.MissillFire();
             yield return new WaitForSeconds(7.0f);
@@ -309,7 +321,7 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("scan"))
         {
             var scanObject = other.GetComponent<ScanController>();
-            if (scanObject != null && scanObject.playerID != playerNum)
+            if (scanObject != null && scanObject.playerID != userId)
             {
                 StartCoroutine(ThisScand());
             }
@@ -327,7 +339,7 @@ public class PlayerController : MonoBehaviour
         {
             var collisionBullet = other.GetComponent<Bullet>();
 
-            if (collisionBullet != null && collisionBullet.playerID != playerNum)
+            if (collisionBullet != null && collisionBullet.playerID != userId)
             {
                 rotationSpeed--;
                 collisionBullet.gameObject.transform.parent = Singleton.instance.dustBox.transform;
