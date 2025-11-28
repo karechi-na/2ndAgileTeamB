@@ -34,6 +34,7 @@ public abstract class ItemBase : MonoBehaviour
         //アイテムの上下動
         float newY = Mathf.PingPong(Time.time * speed, swingWidth) - (swingWidth / 2.0f);
 
+        // positionを更新
         transform.position = new Vector3(startPos.x,
                                          startPos.y + newY,
                                          startPos.z);

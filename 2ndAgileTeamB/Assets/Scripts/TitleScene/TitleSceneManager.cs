@@ -79,7 +79,7 @@ public class TitleSceneManager : MonoBehaviour
 
 
         // 以下はシーン遷移条件を満たしているかを見る
-        bool allPressed = true;
+        bool allPressedFlag = true;
 
         for (int i = 0; i < startFlag.Length; i++)
         {
@@ -87,12 +87,12 @@ public class TitleSceneManager : MonoBehaviour
             if (!startFlag[i])
             {
                 // 遷移条件のフラグをfalseにして遷移できないようにしてforから抜ける
-                allPressed = false;
+                allPressedFlag = false;
                 break;
             }
         }
         // 条件を満たしたら遷移
-        if (allPressed)
+        if (allPressedFlag)
         {
             //逃げ側のプレイヤー決定
             Singleton.instance.playerCondition = UnityEngine.Random.Range(0, 4);
@@ -157,10 +157,9 @@ public class TitleSceneManager : MonoBehaviour
     /// </summary>
     private IEnumerator SceneTransition()
     {
-        // シーン遷移前に画面を暗転させるのありかもね
-
         //1秒待機
-        yield return new WaitForSeconds(1.0f);
+        yield return new WaitForSeconds(0.5f);
+        yield return titleBackGroundImage.DOFade(1, 0.5f).WaitForCompletion();
 
         // 待機後シーン遷移
         LoadScene();

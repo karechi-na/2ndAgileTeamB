@@ -363,6 +363,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   progressBar: {fileID: 2121562042}
+  reference: {fileID: 11400000, guid: 1f18efc719c4ef7439975edffe483ad7, type: 2}
 --- !u!4 &548748863
 Transform:
   m_ObjectHideFlags: 0

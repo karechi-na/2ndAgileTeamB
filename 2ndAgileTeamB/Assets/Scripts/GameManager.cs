@@ -10,9 +10,6 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    // ポストプロセスの指定レイヤー
-    private readonly string LAYER_NAME = "PostProcess";
-
     [Header("シーン遷移先の情報を持ったスクリプタブルオブジェクト")]
     [SerializeField] private SceneReference sceneReference;
 
@@ -45,8 +42,7 @@ public class GameManager : MonoBehaviour
     private float startCountDownTime = 0;
 
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if (!gameEndFlag)
         {
@@ -62,8 +58,10 @@ public class GameManager : MonoBehaviour
                     timerMinutes -= 1;
                 }
             }
+            // タイマーが0になったら
             else
             {
+                // プレイヤーの操作を不可能に
                 gameEndFlag = true;
 
                 //最後の逃走者を見つける
@@ -73,10 +71,10 @@ public class GameManager : MonoBehaviour
                 {
                     if (player == null) continue;
 
-                    PlayerController pc = player.GetComponent<PlayerController>();
-                    if (pc != null && pc.state == PlayerController.PlayerState.Runner)
+                    PlayerController playerController = player.GetComponent<PlayerController>();
+                    if (playerController != null && playerController.state == PlayerController.PlayerState.Runner)
                     {
-                        runnerPlayer = pc;
+                        runnerPlayer = playerController;
                         break;
                     }
                 }
@@ -85,7 +83,6 @@ public class GameManager : MonoBehaviour
                 if (runnerPlayer != null)
                 {
                     Singleton.instance.winnerNum = (int)runnerPlayer.userId;
-                    Debug.Log($"勝者{runnerPlayer.userId + 1}P！");
 
                     SceneManager.LoadScene(sceneReference.EndSceneName);
                 }
