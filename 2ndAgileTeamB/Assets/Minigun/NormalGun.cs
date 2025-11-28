@@ -130,7 +130,7 @@ public class NormalGun : MonoBehaviour
                 bulletObject.transform.position = firePosition.position;
 
                 //弾丸の発射メソッドに戦闘機のTransformを引数として渡して呼び出す
-                bulletObject.BulletFire(bodyTransform,playerController.playerNum);
+                bulletObject.BulletFire(bodyTransform,playerController.userId);
 
                 //発射回数をプラス
                 fireCount++;

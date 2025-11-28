@@ -8,7 +8,7 @@ using System.Collections;
 public class Misairu : MonoBehaviour
 {
     [Header("起動済みかどうか")]
-    [SerializeField] public bool engineOn = false;
+    [SerializeField] public bool isEngineOn = false;
 
     [Header("ジェットのパーティクル")]
     [SerializeField] private ParticleSystem jetParticle = null;
@@ -47,7 +47,7 @@ public class Misairu : MonoBehaviour
     [SerializeField] private PlayerController myPlayer = null;
 
     [Header("ミサイルの発射元番号")]
-    [SerializeField] private int userNum = 0;
+    [SerializeField] private UserID userNum = UserID.None;
 
     [Header("ミサイルが影響を受ける重力の変更時間")]
     [SerializeField] private float gravityChangeTime = 0.0f; //1.0f
@@ -67,7 +67,7 @@ public class Misairu : MonoBehaviour
     private void Update()
     {
         //エンジンがかかっていて追跡対象がアタッチされている場合常に追跡対象を向くようにする
-        if (engineOn && target != null)
+        if (isEngineOn && target != null)
         {
             transform.LookAt(target.position);
         }
@@ -100,7 +100,7 @@ public class Misairu : MonoBehaviour
     public void InstanMisaill(PlayerController player, Vector3 eulerAngle)
     {
         //エンジンがオフの時は自身の角度を呼び出したプレイヤーの角度に補正
-        if (!engineOn)
+        if (!isEngineOn)
         {
             //角度補正
             transform.eulerAngles = eulerAngle;
@@ -109,7 +109,7 @@ public class Misairu : MonoBehaviour
             myPlayer = player;
 
             //呼び出したプレイヤーのIDを取得
-            userNum = myPlayer.playerNum;
+            userNum = myPlayer.userId;
         }
     }
 
@@ -137,7 +137,7 @@ public class Misairu : MonoBehaviour
     private IEnumerator NotTargetMissill()
     {
         //エンジン点火
-        engineOn = true;
+        isEngineOn = true;
 
         //重力落下ON
         rigidBody.useGravity = true;
@@ -156,7 +156,7 @@ public class Misairu : MonoBehaviour
         jetParticle.Play();
 
         //エンジンがオンの状態で指定した秒数たったら強制的にミサイルの動きを止めて消す
-        if (engineOn)
+        if (isEngineOn)
         {
             yield return new WaitForSeconds(missillDestroyTime);
 
@@ -189,7 +189,7 @@ public class Misairu : MonoBehaviour
     private IEnumerator TargetChase()
     {
         //エンジン点火
-        engineOn = true;
+        isEngineOn = true;
 
         //何かの子オブジェクトだったらそれを解消する
         gameObject.transform.parent = null;
@@ -235,7 +235,7 @@ public class Misairu : MonoBehaviour
         explosion.Stop();
         rigidBody.isKinematic = false;
         rigidBody.useGravity = false;
-        engineOn = false;
+        isEngineOn = false;
         yield return new WaitForSeconds(0.5f);
         gameObject.SetActive(false);
     }
@@ -270,7 +270,7 @@ public class Misairu : MonoBehaviour
             var collisionPlayer = other.GetComponent<PlayerController>();
 
             //取得したプレイヤー情報のIDが自身を発射したプレイヤーのIDと異なっていたら処理
-            if(collisionPlayer != null && collisionPlayer.playerNum != userNum)
+            if(collisionPlayer != null && collisionPlayer.userId != userNum)
             {
                 //接触したプレイヤーが逃走者だった場合逃走者を即座に鬼に変更し発射元のプレイヤーを逃走者に変更しミサイルを初期化
                 if(collisionPlayer.state == PlayerController.PlayerState.Runner)
