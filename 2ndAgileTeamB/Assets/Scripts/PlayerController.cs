@@ -11,9 +11,9 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// プレイヤー番号のenum
 /// </summary>
-public enum UserID:int 
+public enum UserID : int
 {
-    [Tooltip("何も設定されていない状態")]None = -1,
+    [Tooltip("何も設定されていない状態")] None = -1,
     [Tooltip("右上")] UserID_1 = 0,
     [Tooltip("左上")] UserID_2,
     [Tooltip("右下")] UserID_3,
@@ -55,11 +55,12 @@ public class PlayerController : MonoBehaviour
     [Header("取得したキャンバスのCanvasMangerを取得")]
     public CanvasManager canvasManager = null;
 
-    private float currentYaw = 0.0f;
-
     private Quaternion yawQuat = Quaternion.identity;
 
+    [Header("上下回転、左右回転計算に使うTransform")]
+    [Header("最上階層")]
     public Transform yawPivot = null;
+    [Header("一つ下の空オブジェクトの子階層")]
     public Transform tiltPivot = null;
 
     //ボタンの長押し判定用
@@ -124,11 +125,11 @@ public class PlayerController : MonoBehaviour
     }
     public PlayerState state;
 
-    void Start()
+    private void Start()
     {
         //ゲームパッド割り当て
         gamePad = Singleton.instance.gamePads[(int)userId];
-        gameManager = Object.FindAnyObjectByType<GameManager>();
+        gameManager = FindAnyObjectByType<GameManager>();
 
         if (gamePad == null)
             Debug.LogWarning($"Player{userId}のGamePadが未割当です。");
@@ -140,8 +141,7 @@ public class PlayerController : MonoBehaviour
             state = PlayerState.Hunter;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if (gamePad == null) return;
 
@@ -239,9 +239,6 @@ public class PlayerController : MonoBehaviour
 
         yawPivot.localRotation = yawQuat;
 
-        ////前進移動
-        //this.gameObject.transform.position += (input + transform.forward) * Time.deltaTime * speed;
-
         //上下角度
         float pitch = -input.y * maxPitch;
 
@@ -256,21 +253,6 @@ public class PlayerController : MonoBehaviour
             );
 
         yawPivot.position += tiltPivot.forward * (speed * Time.deltaTime);
-
-        //float yawDelta = input.x * rotationSpeed * Time.deltaTime;
-
-        //yawQuat = Quaternion.AngleAxis(yawDelta, Vector3.up) * yawQuat;
-
-        //Quaternion tilt = Quaternion.Euler(pitch, 0.0f, roll);
-
-        //Quaternion target = yawQuat * tilt;
-
-
-        ////スムーズに補間
-        //transform.localRotation = Quaternion.Slerp(transform.localRotation,
-        //                                           target,
-        //                                           Time.deltaTime * tiltSmooth);
-
     }
 
     /// <summary>

@@ -4,7 +4,6 @@
 //=================================================================================================
 
 using System;
-using System.Linq;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,11 +23,11 @@ public class TitleSceneManager : MonoBehaviour
     [Header("シーン遷移先の情報をまとめたスクリプタブルオブジェクト")]
     [SerializeField] private SceneReference scene;
 
-    [Header("タイトルのイメージ")]
-    [SerializeField] private Image titleImage = null;
+    [Header("タイトルロゴのイメージ")]
+    [SerializeField] private Image titleBackGroundImage = null;
 
     [Header("タイトルの「ボタンを押せ！」のTextMeshPro")]
-    [SerializeField] private TextMeshProUGUI AbuttonInfo = null;
+    [SerializeField] private TextMeshProUGUI buttonPushInfo = null;
 
     //4プレイヤー全員の準備完了判定フラグ
     private bool[] startFlag = { false, false, false, false };
@@ -36,10 +35,10 @@ public class TitleSceneManager : MonoBehaviour
     // タイトルからロビーに移ったか
     private bool titleFlag = false;
 
-    void Start()
+    private void Start()
     {
         // 初期状態に
-        AbuttonInfo.enabled = true;
+        buttonPushInfo.enabled = true;
 
         // 一括でfalseに
         Array.Fill(startFlag, false);
@@ -52,7 +51,7 @@ public class TitleSceneManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
 
         if (titleFlag)
@@ -74,17 +73,26 @@ public class TitleSceneManager : MonoBehaviour
                     playerReadyText[i].DOFade(0.0f, 1.5f)
                                       .SetLoops(-1, LoopType.Yoyo)
                                       .SetEase(Ease.InCirc);
-
-                    // Console上で確認
-                    Debug.Log($"Player{i + 1}です");
                 }
             }
         }
 
 
+        // 以下はシーン遷移条件を満たしているかを見る
+        bool allPressedFlag = true;
 
-        //全員準備完了で実行
-        if (startFlag.All(x => x))
+        for (int i = 0; i < startFlag.Length; i++)
+        {
+            // falseのフラグが見つかったら
+            if (!startFlag[i])
+            {
+                // 遷移条件のフラグをfalseにして遷移できないようにしてforから抜ける
+                allPressedFlag = false;
+                break;
+            }
+        }
+        // 条件を満たしたら遷移
+        if (allPressedFlag)
         {
             //逃げ側のプレイヤー決定
             Singleton.instance.playerCondition = UnityEngine.Random.Range(0, 4);
@@ -92,7 +100,6 @@ public class TitleSceneManager : MonoBehaviour
             //シーン遷移
             StartCoroutine(SceneTransition());
         }
-
     }
 
     /// <summary>
@@ -123,7 +130,7 @@ public class TitleSceneManager : MonoBehaviour
     private IEnumerator TitleToLobby()
     {
         // 誰かがボタンを押すまで待機
-        yield return new WaitUntil(() => 
+        yield return new WaitUntil(() =>
                             Singleton.instance.gamePads[0].aButton.isPressed ||
                             Singleton.instance.gamePads[1].aButton.isPressed ||
                             Singleton.instance.gamePads[2].aButton.isPressed ||
@@ -131,16 +138,16 @@ public class TitleSceneManager : MonoBehaviour
                             );
 
         // Imageの色を黒色に
-        yield return titleImage.DOColor(Color.black, 0.5f).WaitForCompletion();
+        yield return titleBackGroundImage.DOColor(Color.black, 0.5f).WaitForCompletion();
 
         // 文字消す
-        AbuttonInfo.enabled = false;
+        buttonPushInfo.enabled = false;
 
-        // 1.0秒待機
+        // 0.5秒待機
         yield return new WaitForSeconds(0.5f);
 
-        // Imageのアルファ値を0にする
-        yield return titleImage.DOFade(0, 0.5f).WaitForCompletion();
+        // Imageのアルファ値を0.5秒で0にする
+        yield return titleBackGroundImage.DOFade(0, 0.5f).WaitForCompletion();
 
         titleFlag = true;
     }
@@ -150,10 +157,9 @@ public class TitleSceneManager : MonoBehaviour
     /// </summary>
     private IEnumerator SceneTransition()
     {
-        // シーン遷移前に画面を暗転させるのありかもね
-
         //1秒待機
-        yield return new WaitForSeconds(1.0f);
+        yield return new WaitForSeconds(0.5f);
+        yield return titleBackGroundImage.DOFade(1, 0.5f).WaitForCompletion();
 
         // 待機後シーン遷移
         LoadScene();

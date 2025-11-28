@@ -7,7 +7,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System;
-using System.Linq;
 using System.Collections;
 
 /// <summary>
@@ -46,9 +45,27 @@ public class EndSceneManager : MonoBehaviour
                 titleBackFlag[i] = true ;
         }
 
-        // 全員がAボタンを押したら実行
-        if (titleBackFlag.All(x => x))
+
+        // 以下はシーン遷移条件を満たしているかを見る
+        bool allPressedFlag = true;
+
+        for (int i = 0; i < titleBackFlag.Length; i++)
         {
+            // falseのフラグが見つかったら
+            if (!titleBackFlag[i])
+            {
+                // 遷移条件のフラグをfalseにして遷移できないようにしてforから抜ける
+                allPressedFlag = false;
+                break;
+            }
+        }
+        // 条件を満たしたら遷移
+        if (allPressedFlag)
+        {
+            //逃げ側のプレイヤー決定
+            Singleton.instance.playerCondition = UnityEngine.Random.Range(0, 4);
+
+            //シーン遷移
             StartCoroutine(LoadScene());
         }
     }
