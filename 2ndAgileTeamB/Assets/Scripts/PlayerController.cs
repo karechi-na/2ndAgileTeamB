@@ -31,6 +31,7 @@ public class PlayerController : MonoBehaviour
     //ゲームパッドの入力変数
     private Vector3 input = Vector3.zero;
 
+    #region プレイヤーの移動にかかわる変数群
     [Header("プレイヤーのスピード"), Range(60, 120)]
     public float speed = 0;
 
@@ -52,8 +53,8 @@ public class PlayerController : MonoBehaviour
     [Header("傾きの補間スピード")]
     public float tiltSmooth = 0.0f;
 
-    [Header("取得したキャンバスのCanvasMangerを取得")]
-    public CanvasManager canvasManager = null;
+    //加減速の１フレームごとの変化量
+    private float accelRate = 30.0f;
 
     private Quaternion yawQuat = Quaternion.identity;
 
@@ -63,18 +64,25 @@ public class PlayerController : MonoBehaviour
     [Header("一つ下の空オブジェクトの子階層")]
     public Transform tiltPivot = null;
 
+    public float autoLevelSpeed = 2.0f;
+
+    private Quaternion pitchRot = Quaternion.identity;
+    private float rollValue = 0.0f;
+    private float pitchAngle = 0.0f;
+    #endregion
+
+    #region ボタン判定用変数群
     //ボタンの長押し判定用
     private float holdThreshold = 0.2f;
 
     //各ボタンを押し続けている間の長押し判定用変数
     private float holdTimeY = 0.0f;
     private float holdTimeB = 0.0f;
-
-    //加減速の１フレームごとの変化量
-    private float accelRate = 30.0f;
+    #endregion
 
     public UserID userId = UserID.None;
 
+    #region 装備の変数群
     [Header("銃武装オブジェクト１")]
     [SerializeField] private NormalGun minigun1 = null;
 
@@ -101,8 +109,10 @@ public class PlayerController : MonoBehaviour
 
     [Header("ミサイルを発射したかのトリガー")]
     [SerializeField] private bool isFire = false;
+    #endregion
 
-    [Header("スキャンを受けた際に発行するオブジェクト")]
+    #region 索敵にかかわる変数群
+    [Header("スキャンを受けた際に発光するオブジェクト")]
     [SerializeField] private GameObject scanLightObject = null;
 
     [Header("スキャン可能回数")]
@@ -113,6 +123,10 @@ public class PlayerController : MonoBehaviour
 
     [Header("索敵範囲")]
     [SerializeField] private Vector3 searchSize = Vector3.zero;
+    #endregion
+
+    [Header("取得したキャンバスのCanvasMangerを取得")]
+    public CanvasManager canvasManager = null;
 
 
     /// <summary>
@@ -127,6 +141,7 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
+
         //ゲームパッド割り当て
         gamePad = Singleton.instance.gamePads[(int)userId];
         gameManager = FindAnyObjectByType<GameManager>();
@@ -226,33 +241,37 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (gamePad == null) return;
+        Vector2 stick = gamePad.leftStick.ReadValue();
 
-        if (!gameManager.gameEndFlag)
-            //上下左右の入力を受け取る
-            input = new Vector3(gamePad.leftStick.ReadValue().x,
-                                gamePad.leftStick.ReadValue().y,
-                                0.0f);
-
-        float yawDelta = input.x * rotationSpeed * Time.deltaTime;
+        // ---- Yaw（左右旋回）----
+        float yawDelta = stick.x * rotationSpeed * Time.deltaTime;
         yawQuat = Quaternion.AngleAxis(yawDelta, Vector3.up) * yawQuat;
-
         yawPivot.localRotation = yawQuat;
 
-        //上下角度
-        float pitch = -input.y * maxPitch;
 
-        //左右角度
-        float roll = -input.x * maxRoll;
+        // ---- Pitch（上下・360°回転可能）----
+        pitchAngle += -stick.y * rotationSpeed * Time.deltaTime;
 
-        Quaternion tilt = Quaternion.Euler(pitch, 0.0f, roll);
 
-        tiltPivot.localRotation = Quaternion.Slerp(
-            tiltPivot.localRotation,
-            tilt, Time.deltaTime * tiltSmooth
-            );
+        // ---- Roll（左右傾き）----
+        if (Mathf.Abs(stick.x) > 0.01f)
+        {
+            float rollTarget = -stick.x * maxRoll;
+            rollValue = Mathf.Lerp(rollValue, rollTarget, Time.deltaTime * 5f);
+        }
+        else
+        {
+            rollValue = Mathf.Lerp(rollValue, 0f, Time.deltaTime * autoLevelSpeed);
+        }
 
+
+        // ---- tiltPivot の回転（Yaw は親なので触らない）----
+        tiltPivot.localRotation = Quaternion.Euler(pitchAngle, 0f, rollValue);
+
+
+        // ---- 移動 ----
         yawPivot.position += tiltPivot.forward * (speed * Time.deltaTime);
+
     }
 
     /// <summary>
