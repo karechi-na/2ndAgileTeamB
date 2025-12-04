@@ -16,17 +16,33 @@ public class CameraManager : MonoBehaviour
     [Header("プレイヤーとのz方向の距離")]
     public float cameraDistance = 0.0f;
 
+    private void Start()
+    {
+        //transform.SetParent (player);
+    }
+
     private void LateUpdate()
     {
         if (player == null) return;
 
-        // プレイヤーの回転を使ったオフセット計算
-        Vector3 offset = player.rotation * new Vector3(0, cameraHeight, -cameraDistance);
+        // roll を無視したいのでプレイヤーの forward だけ使う
+        Vector3 forward = player.forward;
+        forward.y = player.forward.y;
+        forward.Normalize();
 
-        // カメラの位置を更新
+        // カメラの回転（上下左右に追従）
+        Quaternion rot = Quaternion.LookRotation(forward, player.up);
+
+        // オフセット
+        Vector3 offset = rot * new Vector3(0, cameraHeight, -cameraDistance);
+
         transform.position = player.position + offset;
 
-        transform.rotation = player.rotation * Quaternion.Euler(3.0f, 0.0f, 0.0f);
+        // カメラをプレイヤー方向へ向ける（UP固定）
+        transform.rotation = Quaternion.LookRotation(
+            player.position - transform.position,
+            player.up
+        );
     }
 
     /// <summary>

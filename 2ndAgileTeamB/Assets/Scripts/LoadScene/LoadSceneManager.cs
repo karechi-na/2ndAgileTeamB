@@ -41,7 +41,7 @@ public class LoadSceneManager : MonoBehaviour
         }
 
         // ロード完了後１秒待機
-        yield return new WaitForSeconds(1.0f);
+        yield return new WaitForSeconds(1.5f);
 
         // ここに来た時点でシーンの読み込みは完了しているが、
         // activateOnLoad = false のためシーンはまだアクティブになっていない
