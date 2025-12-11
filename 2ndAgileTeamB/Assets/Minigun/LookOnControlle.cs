@@ -17,6 +17,25 @@ public class LookOnControlle : MonoBehaviour
     [Header("検知範囲のCollider")]
     [SerializeField] public BoxCollider eyeCollider = null;
 
+    [Header("自身のプレイヤーのTransform")]
+    [SerializeField] private Transform myPlayerTransform = null;
+
+    /// <summary>
+    /// 更新
+    /// </summary>
+    private void Update()
+    {
+
+        //Transformをプレイヤーと同期
+        transform.position = myPlayerTransform.position;
+       // transform.rotation = myPlayerTransform.rotation;
+        transform.eulerAngles = myPlayerTransform.eulerAngles;
+
+        if (isTargetSearch && lookOnTarget != null)
+        {
+            lookOnTarget.isWarningFlag = true;
+        }
+    }
     /// <summary>
     /// 検知範囲にほかのプレイヤーが入っている場合のみの処理
     /// </summary>
@@ -29,6 +48,7 @@ public class LookOnControlle : MonoBehaviour
             //範囲内にいるプレイヤー情報を保持
             lookOnTarget = other.gameObject.GetComponent<PlayerController>();
 
+            
             //検知元のプレイヤーは除外
             if(lookOnTarget.userId == playerNum)
             {
@@ -46,7 +66,11 @@ public class LookOnControlle : MonoBehaviour
         //検知範囲からロックオン中のプレイヤーが抜けた場合保持していたプレイヤー情報を空にする
         if (other.CompareTag("Player") )
         {
-            lookOnTarget = null;
+            if(lookOnTarget != null)
+            {
+                lookOnTarget.isWarningFlag = false;
+                lookOnTarget = null;
+            }
         }
     }
 }

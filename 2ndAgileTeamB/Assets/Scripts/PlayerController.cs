@@ -69,6 +69,12 @@ public class PlayerController : MonoBehaviour
     private Quaternion pitchRot = Quaternion.identity;
     private float rollValue = 0.0f;
     private float pitchAngle = 0.0f;
+
+    [Header("戦闘機のエンジン")]
+    [SerializeField] private JetEngine[] engins = null;
+
+    [Header("ソニックブームのパーティクル")]
+    [SerializeField] private ParticleSystem sonicBoomParticle = null;
     #endregion
 
     #region ボタン判定用変数群
@@ -123,6 +129,15 @@ public class PlayerController : MonoBehaviour
 
     [Header("索敵範囲")]
     [SerializeField] private Vector3 searchSize = Vector3.zero;
+
+    [Header("ロックオンされている時のトリガー")]
+    [SerializeField] public bool isWarningFlag = false;
+
+    [Header("ワーニングフラグが経ってから解除するまでの時間")]
+    [SerializeField] private float warningOffTime = 0.0f;
+
+    [Header("ワーニングフラグが経ってからの秒数")]
+    [SerializeField] private float warningOffDelta = 0.0f;
     #endregion
 
     [Header("取得したキャンバスのCanvasMangerを取得")]
@@ -197,16 +212,17 @@ public class PlayerController : MonoBehaviour
             if (gamePad.leftTrigger.isPressed)
             {
                 lookOn.isTargetSearch = true;
-                lookOn.eyeCollider.size = searchSize;
-                lookOn.eyeCollider.center = new Vector3(0.0f, 0.0f, 125.0f);
+                //lookOn.eyeCollider.size = searchSize;
+                //lookOn.eyeCollider.center = new Vector3(0.0f, 0.0f, 125.0f);
             }
             else
             {
                 lookOn.isTargetSearch = false;
-                lookOn.eyeCollider.center = Vector3.zero;
-                lookOn.eyeCollider.size = Vector3.one;
+                //lookOn.eyeCollider.center = Vector3.zero;
+                //lookOn.eyeCollider.size = Vector3.one;
             }
 
+            //ロックオン処理
             if (gamePad.leftTrigger.isPressed && gamePad.rightTrigger.wasPressedThisFrame)
             {
                 lookOn.isTargetSearch = true;
@@ -226,6 +242,27 @@ public class PlayerController : MonoBehaviour
 
             }
 
+            //ロックオンのUI処理
+            if (lookOn.isTargetSearch)
+            {
+                if(lookOn.lookOnTarget == null)
+                {
+                    canvasManager.cursorDisplay = CursorState.TargetSerach;
+                    canvasManager.lockOnImage.enabled = false;
+                }
+                else
+                {
+                    canvasManager.cursorDisplay=CursorState.TargetLookOn;
+                    canvasManager.lockOnImage.enabled = true;
+                }
+            }
+            else
+            {
+                canvasManager.cursorDisplay=CursorState.Normal;
+                canvasManager.lockOnImage.enabled = false;
+            }
+
+            //スキャン処理
             if (gamePad.aButton.wasPressedThisFrame && scanCount > 0)
             {
                 ScanController scanObject = Instantiate(scanController);
@@ -234,6 +271,33 @@ public class PlayerController : MonoBehaviour
                 scanCount--;
             }
 
+
+            engins[0].nowSpeed = speed;
+            engins[1].nowSpeed = speed;
+
+            if(speed >= 120.0f)
+            {
+                sonicBoomParticle.Play();
+            }
+            else
+            {
+                sonicBoomParticle.Stop();
+            }
+
+            if (isWarningFlag)
+            {
+                canvasManager.warningImage.enabled = true;
+                warningOffDelta += Time.deltaTime;
+                if(warningOffTime <= warningOffDelta)
+                {
+                    isWarningFlag = false;
+                    warningOffDelta = 0.0f;
+                }
+            }
+            else
+            {
+                canvasManager.warningImage.enabled = false;
+            }
         }
 
 
@@ -272,6 +336,27 @@ public class PlayerController : MonoBehaviour
         // ---- 移動 ----
         yawPivot.position += tiltPivot.forward * (speed * Time.deltaTime);
 
+        if(stick.x != 0.0f)
+        {
+            if (stick.x > 0.0f)
+            {
+                huch.WingSlatMove(1, true);
+                huch.WingSlatMove(2, false);
+                huch.WingSlatMove(3, true);
+                huch.WingSlatMove(4, false);
+            }
+            else
+            {
+                huch.WingSlatMove(1, false);
+                huch.WingSlatMove(2, true);
+                huch.WingSlatMove(3, false);
+                huch.WingSlatMove(4, true);
+            }
+        }
+        else
+        {
+            huch.WingSlatMove(0, false);
+        }
     }
 
     /// <summary>

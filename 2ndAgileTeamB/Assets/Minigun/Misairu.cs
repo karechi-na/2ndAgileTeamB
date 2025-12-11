@@ -278,6 +278,7 @@ public class Misairu : MonoBehaviour
                     targetChaseMood = false;
                     target = null;
                     explosion.Play();
+                    collisionPlayer.isWarningFlag = false;
                     collisionPlayer.state = PlayerController.PlayerState.Hunter;
                     myPlayer.state = PlayerController.PlayerState.Runner;
                     StartCoroutine(MissillReset());
@@ -287,6 +288,7 @@ public class Misairu : MonoBehaviour
                     //接触したプレイヤーが鬼だった場合そのプレイヤーの旋回性能を下げてミサイルを初期化
 
                     collisionPlayer.rotationSpeed -= debuffRotateSpeed;
+                    collisionPlayer.isWarningFlag = false;
                     targetChaseMood = false;
                     target = null;
                     explosion.Play();

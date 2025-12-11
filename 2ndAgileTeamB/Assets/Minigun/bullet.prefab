@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071067, z: 0.7071068, w: 0}
   m_LocalPosition: {x: 48.38, y: 27.062151, z: 8.913}
-  m_LocalScale: {x: 0.26883978, y: 0.09835228, z: 2.008502}
+  m_LocalScale: {x: 0.26883978, y: 0.94007677, z: 0.13747945}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -124,11 +124,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c85cc50f4e2aa14f8ea06ac7e417e7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rb: {fileID: 2762413979488332823}
-  target: {fileID: 0}
-  bulletSpeed: 120
-  lifeDelta: 0
+  bulletRigidBody: {fileID: 2762413979488332823}
+  bulletSpeed: 180
+  bulletDestroyTime: 6
+  bulletSpwanDelta: 0
   bodyTransform: {fileID: 0}
+  playerID: -1
 --- !u!54 &2762413979488332823
 Rigidbody:
   m_ObjectHideFlags: 0
