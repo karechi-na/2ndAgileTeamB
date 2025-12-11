@@ -444079,7 +444079,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -444109,9 +444109,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
+  m_Interpolate: 1
+  m_Constraints: 80
+  m_CollisionDetection: 2
 --- !u!114 &6531241410656045363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -444124,6 +444124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b76e3db24b56340832169d2427d464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rigidbody: {fileID: 2793156550636999196}
   speed: 60
   maxSpeed: 20
   minSpeed: 1
@@ -444152,7 +444153,13 @@ MonoBehaviour:
   scanCount: 0
   scanController: {fileID: 5568232759554561566, guid: a1b7a2f2dae5c0e45b1ee8619345348d, type: 3}
   searchSize: {x: 10, y: 10, z: 250}
+  isWarningFlag: 0
+  warningOffTime: 0
+  warningOffDelta: 0
   canvasManager: {fileID: 0}
+  deathFlag: 0
+  playerExplosionPrefab: {fileID: 1824070710934869949, guid: ea16dc67c03598f48a33d416a9e9cfa5, type: 3}
+  playerExplosionEffect: {fileID: 546185121696734850, guid: dd9e38720fab8a443b91b77a914e443a, type: 3}
   state: 0
 --- !u!1 &2186398779171826355
 GameObject:

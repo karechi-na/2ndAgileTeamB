@@ -12,6 +12,7 @@ TagManager:
   - scan
   - heal
   - scanItem
+  - Stage
   layers:
   - Default
   - TransparentFX
@@ -21,7 +22,7 @@ TagManager:
   - UI
   - ItemLayer
   - EyeLayer
-  - 
+  - StageLayer
   - 
   - 
   - 

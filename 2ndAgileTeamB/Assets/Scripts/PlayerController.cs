@@ -22,6 +22,12 @@ public enum UserID : int
 
 public class PlayerController : MonoBehaviour
 {
+    // ステージのレイヤー名
+    private readonly string LAYER_NAME_STAGELAYER = "StageLayer";
+
+    [Header("プレイヤーのリジッドボディ")]
+    [SerializeField] private Rigidbody rigidbody = null;
+
     //ゲームマネージャー
     private GameManager gameManager;
 
@@ -86,6 +92,7 @@ public class PlayerController : MonoBehaviour
     private float holdTimeB = 0.0f;
     #endregion
 
+    // ユーザー判定用enum
     public UserID userId = UserID.None;
 
     #region 装備の変数群
@@ -143,6 +150,15 @@ public class PlayerController : MonoBehaviour
     [Header("取得したキャンバスのCanvasMangerを取得")]
     public CanvasManager canvasManager = null;
 
+    #region 死亡時に使う変数
+    [Header("志望判定フラグ")]
+    public bool deathFlag = false;
+
+    [Header("死亡時に使うプレハブ")]
+    [SerializeField] private GameObject playerExplosionPrefab = null;
+    [SerializeField] private GameObject playerExplosionEffect = null;
+    #endregion
+
 
     /// <summary>
     /// プレイヤーの状態(鬼か逃走者か)
@@ -152,11 +168,10 @@ public class PlayerController : MonoBehaviour
         Runner,
         Hunter
     }
-    public PlayerState state;
+    public PlayerState state;   // 現在の状態
 
     private void Start()
     {
-
         //ゲームパッド割り当て
         gamePad = Singleton.instance.gamePads[(int)userId];
         gameManager = FindAnyObjectByType<GameManager>();
@@ -173,7 +188,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (gamePad == null) return;
+        if (gamePad == null || deathFlag) return;
 
         if (!gameManager.gameEndFlag)
         {
@@ -245,20 +260,20 @@ public class PlayerController : MonoBehaviour
             //ロックオンのUI処理
             if (lookOn.isTargetSearch)
             {
-                if(lookOn.lookOnTarget == null)
+                if (lookOn.lookOnTarget == null)
                 {
                     canvasManager.cursorDisplay = CursorState.TargetSerach;
                     canvasManager.lockOnImage.enabled = false;
                 }
                 else
                 {
-                    canvasManager.cursorDisplay=CursorState.TargetLookOn;
+                    canvasManager.cursorDisplay = CursorState.TargetLookOn;
                     canvasManager.lockOnImage.enabled = true;
                 }
             }
             else
             {
-                canvasManager.cursorDisplay=CursorState.Normal;
+                canvasManager.cursorDisplay = CursorState.Normal;
                 canvasManager.lockOnImage.enabled = false;
             }
 
@@ -275,7 +290,7 @@ public class PlayerController : MonoBehaviour
             engins[0].nowSpeed = speed;
             engins[1].nowSpeed = speed;
 
-            if(speed >= 120.0f)
+            if (speed >= 120.0f)
             {
                 sonicBoomParticle.Play();
             }
@@ -288,7 +303,7 @@ public class PlayerController : MonoBehaviour
             {
                 canvasManager.warningImage.enabled = true;
                 warningOffDelta += Time.deltaTime;
-                if(warningOffTime <= warningOffDelta)
+                if (warningOffTime <= warningOffDelta)
                 {
                     isWarningFlag = false;
                     warningOffDelta = 0.0f;
@@ -305,6 +320,11 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (deathFlag) return;
+
+
+        #region プレイヤー操作処理
+        // スティック入力取得
         Vector2 stick = gamePad.leftStick.ReadValue();
 
         // ---- Yaw（左右旋回）----
@@ -334,9 +354,11 @@ public class PlayerController : MonoBehaviour
 
 
         // ---- 移動 ----
-        yawPivot.position += tiltPivot.forward * (speed * Time.deltaTime);
+        //yawPivot.position += tiltPivot.forward * (speed * Time.deltaTime);
+        rigidbody.MovePosition(rigidbody.position + tiltPivot.forward * (speed * Time.fixedDeltaTime));
+        #endregion
 
-        if(stick.x != 0.0f)
+        if (stick.x != 0.0f)
         {
             if (stick.x > 0.0f)
             {
@@ -356,6 +378,67 @@ public class PlayerController : MonoBehaviour
         else
         {
             huch.WingSlatMove(0, false);
+        }
+
+
+    }
+
+    /// <summary>
+    /// 通過判定
+    /// </summary>
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("scan"))
+        {
+            var scanObject = other.GetComponent<ScanController>();
+            if (scanObject != null && scanObject.playerID != userId)
+            {
+                StartCoroutine(ThisScand());
+            }
+        }
+
+        if (other.CompareTag("heal"))
+        {
+            if (rotationSpeed < 50)
+            {
+                rotationSpeed += 10.0f;
+            }
+        }
+
+        if (other.CompareTag("Bullet"))
+        {
+            var collisionBullet = other.GetComponent<Bullet>();
+
+            if (collisionBullet != null && collisionBullet.playerID != userId)
+            {
+                rotationSpeed--;
+                collisionBullet.gameObject.transform.parent = Singleton.instance.dustBox.transform;
+                Singleton.instance.dustIndex++;
+
+            }
+        }
+
+        if (other.CompareTag("scanItem"))
+        {
+            scanCount++;
+            other.gameObject.SetActive(false);
+        }
+
+    }
+
+    /// <summary>
+    /// 衝突判定
+    /// </summary>
+    private void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log("衝突");
+
+        // ステージ衝突時
+        if (collision.gameObject.CompareTag("Stage")) ;
+        {
+            Debug.Log("ステージです");
+            // 爆破演出
+            StartCoroutine(DeathAnimation());
         }
     }
 
@@ -402,42 +485,45 @@ public class PlayerController : MonoBehaviour
         scanLightObject.SetActive(false);
     }
 
-    private void OnTriggerEnter(Collider other)
+    /// <summary>
+    /// 死亡時に使う演出用コルーチン
+    /// </summary>
+    private IEnumerator DeathAnimation()
     {
-        if (other.CompareTag("scan"))
+        deathFlag = true;
+        PlayerRendererSwitch(deathFlag);
+
+        // 爆発演出用プレハブを生成
+        // 生成したプレハブのクラスを取得
+        GameObject deathPrefab = Instantiate(playerExplosionPrefab, transform.position, Quaternion.identity);
+        FragmentMove fragmentMove = deathPrefab.GetComponent<FragmentMove>();
+
+        GameObject deathEffect = Instantiate(playerExplosionEffect, transform.position, Quaternion.identity);
+        DestroyExplosionParticle destroyExplosionParticle = deathEffect.GetComponent<DestroyExplosionParticle>();
+
+        // 各プレハブの爆破処理を実行
+        fragmentMove.Explode();
+        StartCoroutine(destroyExplosionParticle.ExplosionStart());
+
+        yield return new WaitForSeconds(5.0f);
+
+        PlayerRendererSwitch(deathFlag);
+        deathFlag = false;
+
+        // 5秒後破棄
+        Destroy(deathPrefab, 5.0f);
+        Destroy(deathEffect, 5.0f);
+    }
+
+    /// <summary>
+    /// プレイヤー表示切り替えメソッド
+    /// 見た目のみを切り替えるときに使用
+    /// </summary>
+    private void PlayerRendererSwitch(bool switching)
+    {
+        foreach (var renderer in GetComponentsInChildren<Renderer>())
         {
-            var scanObject = other.GetComponent<ScanController>();
-            if (scanObject != null && scanObject.playerID != userId)
-            {
-                StartCoroutine(ThisScand());
-            }
-        }
-
-        if (other.CompareTag("heal"))
-        {
-            if (rotationSpeed < 50)
-            {
-                rotationSpeed += 10.0f;
-            }
-        }
-
-        if (other.CompareTag("Bullet"))
-        {
-            var collisionBullet = other.GetComponent<Bullet>();
-
-            if (collisionBullet != null && collisionBullet.playerID != userId)
-            {
-                rotationSpeed--;
-                collisionBullet.gameObject.transform.parent = Singleton.instance.dustBox.transform;
-                Singleton.instance.dustIndex++;
-
-            }
-        }
-
-        if (other.CompareTag("scanItem"))
-        {
-            scanCount++;
-            other.gameObject.SetActive(false);
+            renderer.enabled = !switching;
         }
     }
 }
