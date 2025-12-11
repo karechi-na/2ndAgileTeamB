@@ -22,7 +22,7 @@ public class Flare : MonoBehaviour
     [Header("フレアの拡散位置のランダム数値")]
     [SerializeField] private float randomNum = 0;
 
-    [Header("Rigidbody")]
+    [Header("フレアのRigidbody")]
     [SerializeField] private Rigidbody rb = null;
 
     /// <summary>

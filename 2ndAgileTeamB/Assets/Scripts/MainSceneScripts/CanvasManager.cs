@@ -29,16 +29,7 @@ public class CanvasManager : MonoBehaviour
     [Header("’ÊíÆ€")]
     [SerializeField] public Image targetCursor = null;
 
-    /// <summary>
-    /// Æ€‚Ìó‘Ô
-    /// </summary>
-    public enum CursorState
-    {
-        none,//-1
-        Normal,
-        TargetSerach,
-        TargetLookOn
-    }
+   
 
     public CursorState cursorDisplay;
 
@@ -96,4 +87,16 @@ public class CanvasManager : MonoBehaviour
             missileImages[i].enabled = (i < remainingMissiles);
         }
     }
+}
+
+
+/// <summary>
+/// Æ€‚Ìó‘Ô
+/// </summary>
+public enum CursorState
+{
+    none,//-1
+    Normal,
+    TargetSerach,
+    TargetLookOn
 }

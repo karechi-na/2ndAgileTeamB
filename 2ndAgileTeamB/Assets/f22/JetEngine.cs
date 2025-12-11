@@ -1,5 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
+using System.Collections;
 
 /// <summary>
 /// エンジン挙動
@@ -27,6 +28,21 @@ public class JetEngine : MonoBehaviour
     [Header("オブジェクト回転処理の間隔")]
     [SerializeField] private float objectRotationTime = 0.0f; //1.0f
 
+    [SerializeField] private ParticleSystem[] jetObject = null;
+
+    [SerializeField] private float[] checkSpeed = default;
+
+    [SerializeField] public float nowSpeed = 0.0f;
+
+    [SerializeField] private JetColor jetState = JetColor.None;
+    public enum JetColor 
+    {
+        [Tooltip("何も設定されていない状態")] None = -1,
+        [Tooltip("通常ジェット")] normalJet = 0,
+        [Tooltip("強ジェット")] higperJet = 1,
+        [Tooltip("最大ジェット")] fullMaxJet = 2,
+       
+    }
     /// <summary>
     /// 更新
     /// </summary>
@@ -46,9 +62,42 @@ public class JetEngine : MonoBehaviour
             {
                 enginePropera[i].transform.DOLocalRotate(new Vector3(floatZero, properaRotationValue, floatZero), objectRotationTime, RotateMode.LocalAxisAdd);
             }
-            
+
+
+            switch (jetState) 
+            {
+                case JetColor.normalJet:
+                    jetObject[0].Play();
+                    jetObject[1].Stop();
+                    jetObject[2].Stop();
+                    break;
+                case JetColor.higperJet:
+                    jetObject[0].Stop();
+                    jetObject[1].Play();
+                    jetObject[2].Stop();
+                    break;
+                case JetColor.fullMaxJet:
+                    jetObject[0].Stop();
+                    jetObject[1].Stop();
+                    jetObject[2].Play();
+                    break;
+            }
+
+            if(nowSpeed < checkSpeed[0])
+            {
+                jetState = JetColor.normalJet;
+            }
+            else if (nowSpeed < checkSpeed[1])
+            {
+                jetState = JetColor.higperJet;
+            }
+            else if(nowSpeed >= checkSpeed[1])
+            {
+                jetState= JetColor.fullMaxJet;
+            }
+
             //ジェットのパーティクルを再生
-            jetParticle.Play();
+            //jetParticle.Play();
         }
         else
         {
@@ -64,6 +113,8 @@ public class JetEngine : MonoBehaviour
             //ジェットのパーティクルを停止
             jetParticle.Stop();
         }
+
+        
     }
 
     /// <summary>
@@ -79,4 +130,6 @@ public class JetEngine : MonoBehaviour
             jetParticle.Play();
         }
     }
+
+   
 }
