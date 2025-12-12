@@ -30,6 +30,8 @@ public class LoadSceneManager : MonoBehaviour
         var handle = Addressables.LoadSceneAsync(address, LoadSceneMode.Single, false);
 
         // 読み込みが終了するまでループ
+        // ここにアニメーションなどの演出追加もあり。
+        // 戦闘機が離陸するシーンなど、メインシーンに至る動きが見えるとよさそう
         while (!handle.IsDone)
         {
             // PercentCompleteは0.0～1.0の進行度を返す
