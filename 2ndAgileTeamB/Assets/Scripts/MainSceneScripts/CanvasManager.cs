@@ -29,7 +29,8 @@ public class CanvasManager : MonoBehaviour
     [Header("通常照準")]
     [SerializeField] public Image targetCursor = null;
 
-   
+    [Header("死亡時のブラックアウト用Image")]
+    public Image blackOutImage = null;
 
     public CursorState cursorDisplay;
 

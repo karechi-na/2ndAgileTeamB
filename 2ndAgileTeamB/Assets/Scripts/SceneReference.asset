@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9751276ce4be3fd4487bef922140fa37, type: 3}
   m_Name: SceneReference
   m_EditorClassIdentifier: 
-  loadSceneName: LoadScene
+  loadSceneName: LoadAnimationScene
   mainSceneName: SampleScene
   endSceneName: EndScene
   titleSceneName: TitleScene

@@ -6,8 +6,8 @@ using System.Collections;
 
 public class LoadSceneManager : MonoBehaviour
 {
-    [Header("ロード状況を表示するスライダー")]
-    [SerializeField] private Slider progressBar = null;
+    [Header("ロードシーンのアニメーションを扱うクラス")]
+    [SerializeField] private LoadSceneMover loadSceneMover = null;
 
     public void Start()
     {
@@ -32,11 +32,8 @@ public class LoadSceneManager : MonoBehaviour
         // 読み込みが終了するまでループ
         // ここにアニメーションなどの演出追加もあり。
         // 戦闘機が離陸するシーンなど、メインシーンに至る動きが見えるとよさそう
-        while (!handle.IsDone)
+        while (!loadSceneMover.loadComplete)
         {
-            // PercentCompleteは0.0～1.0の進行度を返す
-            // 値が極端な場合の安全対策としてClamp01を使用
-            progressBar.value = Mathf.Clamp01(handle.PercentComplete);
 
             // 1フレーム待機して次へ
             yield return null;
@@ -49,6 +46,5 @@ public class LoadSceneManager : MonoBehaviour
         // activateOnLoad = false のためシーンはまだアクティブになっていない
         // そのため手動でアクティベートする
         yield return handle.Result.ActivateAsync();
-
     }
 }

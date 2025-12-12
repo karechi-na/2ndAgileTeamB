@@ -4,6 +4,7 @@
 //=================================================================================================
 
 
+using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -22,22 +23,25 @@ public enum UserID : int
 
 public class PlayerController : MonoBehaviour
 {
-    // ステージのレイヤー名
-    private readonly string LAYER_NAME_STAGELAYER = "StageLayer";
-
-    [Header("プレイヤーのリジッドボディ")]
-    [SerializeField] private Rigidbody rigidbody = null;
+    // ステージのタグ名
+    private readonly string TAG_NAME_STAGELAYER = "Stage";
 
     //ゲームマネージャー
     private GameManager gameManager;
 
-    //GamePad
-    private Gamepad gamePad = null;
+    [Header("取得したキャンバスのCanvasMangerを取得")]
+    public CanvasManager canvasManager = null;
 
-    //ゲームパッドの入力変数
-    private Vector3 input = Vector3.zero;
+    [Header("ユーザー判定用enum")]
+    public UserID userId = UserID.None;
+
+    // プレイヤーのHP
+    private int hp = 0;
 
     #region プレイヤーの移動にかかわる変数群
+    [Header("プレイヤーのリジッドボディ")]
+    [SerializeField] private Rigidbody rb = null;
+
     [Header("プレイヤーのスピード"), Range(60, 120)]
     public float speed = 0;
 
@@ -72,7 +76,6 @@ public class PlayerController : MonoBehaviour
 
     public float autoLevelSpeed = 2.0f;
 
-    private Quaternion pitchRot = Quaternion.identity;
     private float rollValue = 0.0f;
     private float pitchAngle = 0.0f;
 
@@ -84,6 +87,12 @@ public class PlayerController : MonoBehaviour
     #endregion
 
     #region ボタン判定用変数群
+    //GamePad
+    private Gamepad gamePad = null;
+
+    //ゲームパッドの入力変数
+    private Vector3 input = Vector3.zero;
+
     //ボタンの長押し判定用
     private float holdThreshold = 0.2f;
 
@@ -91,9 +100,6 @@ public class PlayerController : MonoBehaviour
     private float holdTimeY = 0.0f;
     private float holdTimeB = 0.0f;
     #endregion
-
-    // ユーザー判定用enum
-    public UserID userId = UserID.None;
 
     #region 装備の変数群
     [Header("銃武装オブジェクト１")]
@@ -147,18 +153,17 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float warningOffDelta = 0.0f;
     #endregion
 
-    [Header("取得したキャンバスのCanvasMangerを取得")]
-    public CanvasManager canvasManager = null;
-
     #region 死亡時に使う変数
-    [Header("志望判定フラグ")]
+    [Header("死亡判定フラグ")]
     public bool deathFlag = false;
 
     [Header("死亡時に使うプレハブ")]
     [SerializeField] private GameObject playerExplosionPrefab = null;
     [SerializeField] private GameObject playerExplosionEffect = null;
-    #endregion
 
+    [Header("リスポーンする際に使うTransform")]
+    [SerializeField] private Transform[] respawnPosition = null;
+    #endregion
 
     /// <summary>
     /// プレイヤーの状態(鬼か逃走者か)
@@ -170,6 +175,9 @@ public class PlayerController : MonoBehaviour
     }
     public PlayerState state;   // 現在の状態
 
+    /// <summary>
+    /// 初期設定処理
+    /// </summary>
     private void Start()
     {
         //ゲームパッド割り当て
@@ -184,8 +192,16 @@ public class PlayerController : MonoBehaviour
             state = PlayerState.Runner;
         else
             state = PlayerState.Hunter;
+
+        rb = GetComponent<Rigidbody>();
+
+        // hp初期化
+        hp = 100;
     }
 
+    /// <summary>
+    /// 更新(ミサイルなどの武器にかかわる処理を実行)
+    /// </summary>
     private void Update()
     {
         if (gamePad == null || deathFlag) return;
@@ -315,13 +331,18 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-
+        if (hp <= 0)
+        {
+            StartCoroutine(DeathAnimation());
+        }
     }
 
+    /// <summary>
+    /// 更新(機体の操作にまつわる処理)
+    /// </summary>
     private void FixedUpdate()
     {
         if (deathFlag) return;
-
 
         #region プレイヤー操作処理
         // スティック入力取得
@@ -355,7 +376,7 @@ public class PlayerController : MonoBehaviour
 
         // ---- 移動 ----
         //yawPivot.position += tiltPivot.forward * (speed * Time.deltaTime);
-        rigidbody.MovePosition(rigidbody.position + tiltPivot.forward * (speed * Time.fixedDeltaTime));
+        rb.MovePosition(rb.position + tiltPivot.forward * (speed * Time.fixedDeltaTime));
         #endregion
 
         if (stick.x != 0.0f)
@@ -415,6 +436,8 @@ public class PlayerController : MonoBehaviour
                 collisionBullet.gameObject.transform.parent = Singleton.instance.dustBox.transform;
                 Singleton.instance.dustIndex++;
 
+                // hpを2減らす
+                hp -= 2;
             }
         }
 
@@ -431,12 +454,9 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("衝突");
-
         // ステージ衝突時
-        if (collision.gameObject.CompareTag("Stage")) 
+        if (collision.gameObject.CompareTag(TAG_NAME_STAGELAYER))
         {
-            Debug.Log("ステージです");
             // 爆破演出
             StartCoroutine(DeathAnimation());
         }
@@ -507,12 +527,17 @@ public class PlayerController : MonoBehaviour
         DestroyExplosionParticle destroyExplosionParticle = deathEffect.GetComponent<DestroyExplosionParticle>();
 
         // 各プレハブの爆破処理を実行
-        fragmentMove.Explode();
-        StartCoroutine(destroyExplosionParticle.ExplosionStart());
+        fragmentMove.Explode(); // 機体爆散処理呼び出し
+        StartCoroutine(destroyExplosionParticle.ExplosionStart()); // 爆破エフェクトコルーチン呼び出し
 
-        yield return new WaitForSeconds(5.0f);
+        // 計5秒待機
+        yield return new WaitForSeconds(4.3f);
+        yield return canvasManager.blackOutImage.DOFade(1, 0.7f).WaitForCompletion();
 
-        PlayerRendererSwitch(deathFlag);
+        RespawnPositionSet();
+
+        // 死亡判定をおろす
+        PlayerRendererSwitch(deathFlag); // 再表示
         deathFlag = false;
 
         // 5秒後破棄
@@ -526,9 +551,22 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void PlayerRendererSwitch(bool switching)
     {
-        foreach (var renderer in GetComponentsInChildren<Renderer>())
+        // プレイヤーのパーツすべてのRenderをオフにする
+        foreach (Renderer renderer in GetComponentsInChildren<Renderer>())
         {
             renderer.enabled = !switching;
         }
+    }
+
+    /// <summary>
+    /// リスポーン位置をランダムに抽選するメソッド
+    /// </summary>
+    private void RespawnPositionSet()
+    {
+        // ランダムに抽選
+        int randomSet = Random.Range(0, respawnPosition.Length);
+
+        // 位置を変更
+        transform.position = respawnPosition[randomSet].position;
     }
 }
