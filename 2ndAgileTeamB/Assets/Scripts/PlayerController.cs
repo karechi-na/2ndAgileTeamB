@@ -434,7 +434,7 @@ public class PlayerController : MonoBehaviour
         Debug.Log("衝突");
 
         // ステージ衝突時
-        if (collision.gameObject.CompareTag("Stage")) ;
+        if (collision.gameObject.CompareTag("Stage")) 
         {
             Debug.Log("ステージです");
             // 爆破演出
@@ -490,14 +490,19 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private IEnumerator DeathAnimation()
     {
+        // 死亡フラグを立てる
         deathFlag = true;
+        // Renderを非表示にし見た目だけキル
         PlayerRendererSwitch(deathFlag);
+        // カメラ等のプレイヤーを参照しているクラスでのnullを防ぐためSetActiveのfalseはしない
 
-        // 爆発演出用プレハブを生成
-        // 生成したプレハブのクラスを取得
+        // 爆発演出用プレハブ(機体)を生成
+        // 生成した機体プレハブのクラスを取得
         GameObject deathPrefab = Instantiate(playerExplosionPrefab, transform.position, Quaternion.identity);
         FragmentMove fragmentMove = deathPrefab.GetComponent<FragmentMove>();
 
+        // 爆発演出用プレハブ(爆破エフェクト)を生成
+        // 生成した爆破エフェクトプレハブのクラスを取得
         GameObject deathEffect = Instantiate(playerExplosionEffect, transform.position, Quaternion.identity);
         DestroyExplosionParticle destroyExplosionParticle = deathEffect.GetComponent<DestroyExplosionParticle>();
 
