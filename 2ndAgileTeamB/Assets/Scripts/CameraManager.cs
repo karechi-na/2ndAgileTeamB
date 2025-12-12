@@ -16,11 +16,6 @@ public class CameraManager : MonoBehaviour
     [Header("ƒvƒŒƒCƒ„[‚Æ‚Ìz•ûŒü‚Ì‹——£")]
     public float cameraDistance = 0.0f;
 
-    private void Start()
-    {
-        //transform.SetParent (player);
-    }
-
     private void LateUpdate()
     {
         if (player == null) return;
