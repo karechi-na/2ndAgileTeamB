@@ -23,9 +23,6 @@ public enum UserID : int
 
 public class PlayerController : MonoBehaviour
 {
-    // ステージのタグ名
-    private readonly string TAG_NAME_STAGELAYER = "Stage";
-
     //ゲームマネージャー
     private GameManager gameManager;
 
@@ -37,6 +34,10 @@ public class PlayerController : MonoBehaviour
 
     // プレイヤーのHP
     private int hp = 0;
+
+    // 勝利判定をするときに使うbool値
+    // 全員がfalseのときは勝者なし
+    public bool winnerJudgeFlag = false;
 
     #region プレイヤーの移動にかかわる変数群
     [Header("プレイヤーのリジッドボディ")]
@@ -175,10 +176,7 @@ public class PlayerController : MonoBehaviour
     }
     public PlayerState state;   // 現在の状態
 
-    /// <summary>
-    /// 初期設定処理
-    /// </summary>
-    private void Start()
+    private void Awake()
     {
         //ゲームパッド割り当て
         gamePad = Singleton.instance.gamePads[(int)userId];
@@ -186,17 +184,36 @@ public class PlayerController : MonoBehaviour
 
         if (gamePad == null)
             Debug.LogWarning($"Player{userId}のGamePadが未割当です。");
+    }
 
+    /// <summary>
+    /// 初期設定処理
+    /// </summary>
+    private void Start()
+    {
         //プレイヤーの状態を割り振り
         if ((int)userId == Singleton.instance.playerCondition)
+        {
             state = PlayerState.Runner;
+            winnerJudgeFlag = true;
+        }
         else
+        {
             state = PlayerState.Hunter;
+            winnerJudgeFlag = false;
+        }
 
+        // Rigidbody取得
         rb = GetComponent<Rigidbody>();
 
         // hp初期化
         hp = 100;
+
+        // 各プレイヤーの生成位置を指定
+        int startPositionArrayNumber = (int)userId;
+
+        // スタートポジションに移動
+        RespawnPositionSet(startPositionArrayNumber - 1);
     }
 
     /// <summary>
@@ -409,7 +426,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("scan"))
+        if (other.CompareTag(TagSettings.TAG_NAME_SCAN))
         {
             var scanObject = other.GetComponent<ScanController>();
             if (scanObject != null && scanObject.playerID != userId)
@@ -418,7 +435,7 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        if (other.CompareTag("heal"))
+        if (other.CompareTag(TagSettings.TAG_NAME_HEAL))
         {
             if (rotationSpeed < 50)
             {
@@ -426,7 +443,7 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        if (other.CompareTag("Bullet"))
+        if (other.CompareTag(TagSettings.TAG_NAME_BULLET))
         {
             var collisionBullet = other.GetComponent<Bullet>();
 
@@ -441,12 +458,17 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        if (other.CompareTag("scanItem"))
+        if (other.CompareTag(TagSettings.TAG_NAME_SCAN_ITEM))
         {
             scanCount++;
             other.gameObject.SetActive(false);
         }
 
+        // 旗を取得時勝利判定用フラグを立てる
+        if (other.CompareTag(TagSettings.TAG_NAME_FLAG_ITEM))
+        {
+            winnerJudgeFlag = true;
+        }
     }
 
     /// <summary>
@@ -455,7 +477,7 @@ public class PlayerController : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         // ステージ衝突時
-        if (collision.gameObject.CompareTag(TAG_NAME_STAGELAYER))
+        if (collision.gameObject.CompareTag(TagSettings.TAG_NAME_STAGELAYER))
         {
             // 爆破演出
             StartCoroutine(DeathAnimation());
@@ -516,6 +538,9 @@ public class PlayerController : MonoBehaviour
         PlayerRendererSwitch(deathFlag);
         // カメラ等のプレイヤーを参照しているクラスでのnullを防ぐためSetActiveのfalseはしない
 
+        // 勝利者ではなくする
+        winnerJudgeFlag = false;
+
         // 爆発演出用プレハブ(機体)を生成
         // 生成した機体プレハブのクラスを取得
         GameObject deathPrefab = Instantiate(playerExplosionPrefab, transform.position, Quaternion.identity);
@@ -534,15 +559,23 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSeconds(4.3f);
         yield return canvasManager.blackOutImage.DOFade(1, 0.7f).WaitForCompletion();
 
-        RespawnPositionSet();
+        // 復活位置をランダムに抽選
+        int randomSet = Random.Range(0, respawnPosition.Length);
+
+        // ポジション変更
+        RespawnPositionSet(randomSet);
+        
+        PlayerRendererSwitch(deathFlag); // 再表示
+        
+        yield return canvasManager.blackOutImage.DOFade(0, 0.2f).WaitForCompletion();
 
         // 死亡判定をおろす
-        PlayerRendererSwitch(deathFlag); // 再表示
         deathFlag = false;
 
         // 5秒後破棄
         Destroy(deathPrefab, 5.0f);
         Destroy(deathEffect, 5.0f);
+
     }
 
     /// <summary>
@@ -561,11 +594,8 @@ public class PlayerController : MonoBehaviour
     /// <summary>
     /// リスポーン位置をランダムに抽選するメソッド
     /// </summary>
-    private void RespawnPositionSet()
+    private void RespawnPositionSet(int randomSet)
     {
-        // ランダムに抽選
-        int randomSet = Random.Range(0, respawnPosition.Length);
-
         // 位置を変更
         transform.position = respawnPosition[randomSet].position;
     }

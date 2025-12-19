@@ -12,11 +12,11 @@ EditorBuildSettings:
     path: Assets/LoadSceneAssets/LoadAnimationScene.unity
     guid: b438a4c5e19990545b7f7c5b9a8bddbe
   - enabled: 0
-    path: Assets/Scenes/LoadScene.unity
-    guid: 530ae197749166b4eba4b1f058c1ab98
-  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 0
+    path: Assets/Scenes/LoadScene.unity
+    guid: 530ae197749166b4eba4b1f058c1ab98
   - enabled: 1
     path: Assets/Scenes/EndScene.unity
     guid: 2b5cfb7d0d25f0f4d9de19f36bd375e3

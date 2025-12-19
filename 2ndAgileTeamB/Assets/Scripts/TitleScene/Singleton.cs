@@ -23,6 +23,9 @@ public class Singleton : MonoBehaviour
     // 最後に逃げ側だった人を保持する変数
     public int winnerNum = 0;
 
+    // 勝利者がいないときに立つフラグ
+    public bool notWinner = false;
+
     //生成したオブジェクトのゴミ箱
     public GameObject dustBox = null;
 
