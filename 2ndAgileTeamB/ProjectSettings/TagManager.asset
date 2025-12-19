@@ -13,6 +13,8 @@ TagManager:
   - heal
   - scanItem
   - Stage
+  - WinnerFlag
+  - f22
   layers:
   - Default
   - TransparentFX

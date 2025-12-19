@@ -12,5 +12,7 @@ public static class TagSettings
     public static readonly string TAG_NAME_HEAL = "heal";
     public static readonly string TAG_NAME_SCAN_ITEM = "scanItem";
     public static readonly string TAG_NAME_STAGELAYER = "Stage";
+    public static readonly string TAG_NAME_BODER = "Boder";
+    public static readonly string TAG_NAME_F22 = "f22";
     public static readonly string TAG_NAME_FLAG_ITEM = "WinnerFlag";
 }
