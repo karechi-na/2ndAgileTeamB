@@ -30,6 +30,8 @@ public class LoadSceneMover : MonoBehaviour
     [SerializeField] private GameObject playerExplosionPrefab = null;
     [SerializeField] private GameObject playerExplosionEffect = null;
 
+    private float skippingTime = 0.0f;
+
     [Header("ロードシーンのアニメーション終了時にtrueになるフラグ")]
     public bool loadComplete = false;
 
@@ -48,6 +50,11 @@ public class LoadSceneMover : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (skippingTime < 5.1f)
+        {
+            skippingTime += Time.deltaTime;
+        }
+
         sceneCamera.LookAt(f22Object.transform.position);
 
         if (cameraPositionNumber == 2)
@@ -76,6 +83,17 @@ public class LoadSceneMover : MonoBehaviour
         if (cameraPositionNumber == 7)
         {
 
+        }
+
+        if (skippingTime > 5.0f)
+        {
+            if (Singleton.instance.gamePads[0].aButton.isPressed ||
+                Singleton.instance.gamePads[1].aButton.isPressed ||
+                Singleton.instance.gamePads[2].aButton.isPressed ||
+                Singleton.instance.gamePads[3].aButton.isPressed)
+            {
+                loadComplete = true;
+            }
         }
     }
 
@@ -154,7 +172,7 @@ public class LoadSceneMover : MonoBehaviour
         Debug.Log("1");
 
         // 5秒待機(2秒待機 + 3秒で画面暗転)
-       // yield return null;
+        // yield return null;
 
         Debug.Log("12");
 

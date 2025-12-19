@@ -24,16 +24,22 @@ public class EndSceneManager : MonoBehaviour
     private bool[] titleBackFlag = { false, false, false, false };
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         // 一括でfalseに初期化
         Array.Fill(titleBackFlag, false);
 
-        winnerText.text = $"winner {Singleton.instance.winnerNum + 1}P!";
+        if (!Singleton.instance.notWinner)
+        {
+            winnerText.text = $"winner {Singleton.instance.winnerNum + 1}P!";
+        }
+        else
+        {
+            winnerText.text = "勝者なし！";
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         // タイトルに戻れる状況かチェックする
         // 各プレイヤーがAボタンを押す
@@ -42,7 +48,7 @@ public class EndSceneManager : MonoBehaviour
             var pad = Singleton.instance.gamePads[i];
 
             if (pad.aButton.isPressed && !titleBackFlag[i])
-                titleBackFlag[i] = true ;
+                titleBackFlag[i] = true;
         }
 
 
