@@ -5,7 +5,10 @@
 
 
 using DG.Tweening;
+using NUnit.Framework;
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,8 +24,20 @@ public enum UserID : int
     [Tooltip("左下")] UserID_4
 }
 
+public interface IFlagObserver
+{
+    void OnFlagDropped(UserID id, Vector3 dropPosition);
+
+    void OnFlagPicked(UserID id);
+}
+
 public class PlayerController : MonoBehaviour
 {
+    // フラグを未所持状態にするメソッドを呼び出すオブザーバー
+    private List<IFlagObserver> flagObserver = new List<IFlagObserver>();
+
+    public event Action<PlayerState> OnStateChanged;
+
     //ゲームマネージャー
     private GameManager gameManager;
 
@@ -43,22 +58,22 @@ public class PlayerController : MonoBehaviour
     [Header("プレイヤーのリジッドボディ")]
     [SerializeField] private Rigidbody rb = null;
 
-    [Header("プレイヤーのスピード"), Range(60, 120)]
+    [Header("プレイヤーのスピード"), UnityEngine.Range(60, 120)]
     public float speed = 0;
 
-    [Header("プレイヤーのマックススピード"), Range(5, 120)]
+    [Header("プレイヤーのマックススピード"), UnityEngine.Range(5, 120)]
     public float maxSpeed = 0.0f;
 
-    [Header("プレイヤーの最小スピード"), Range(1, 60)]
+    [Header("プレイヤーの最小スピード"), UnityEngine.Range(1, 60)]
     public float minSpeed = 0.0f;
 
     [Header("旋回スピード")]
     public float rotationSpeed = 0.0f;
 
-    [Header("傾きの角度(ロール最大値)"), Range(0, 90)]
+    [Header("傾きの角度(ロール最大値)"), UnityEngine.Range(0, 90)]
     public float maxRoll = 0.0f;
 
-    [Header("傾きの角度(ピッチ最大値)"), Range(1, 90)]
+    [Header("傾きの角度(ピッチ最大値)"), UnityEngine.Range(1, 90)]
     public float maxPitch = 0.0f;
 
     [Header("傾きの補間スピード")]
@@ -191,18 +206,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void Start()
     {
-        //プレイヤーの状態を割り振り
-        if ((int)userId == Singleton.instance.playerCondition)
-        {
-            state = PlayerState.Runner;
-            winnerJudgeFlag = true;
-        }
-        else
-        {
-            state = PlayerState.Hunter;
-            winnerJudgeFlag = false;
-        }
-
+        
         // Rigidbody取得
         rb = GetComponent<Rigidbody>();
 
@@ -467,7 +471,10 @@ public class PlayerController : MonoBehaviour
         // 旗を取得時勝利判定用フラグを立てる
         if (other.CompareTag(TagSettings.TAG_NAME_FLAG_ITEM))
         {
-            winnerJudgeFlag = true;
+            foreach (var observer in flagObserver)
+            {
+                observer.OnFlagPicked(userId);
+            }
         }
     }
 
@@ -482,6 +489,15 @@ public class PlayerController : MonoBehaviour
             // 爆破演出
             StartCoroutine(DeathAnimation());
         }
+    }
+
+    /// <summary>
+    /// プレイヤーの状態を設定
+    /// </summary>
+    public void SetState(PlayerState newState)
+    {
+        state = newState;
+        OnStateChanged?.Invoke(state);
     }
 
     /// <summary>
@@ -539,7 +555,10 @@ public class PlayerController : MonoBehaviour
         // カメラ等のプレイヤーを参照しているクラスでのnullを防ぐためSetActiveのfalseはしない
 
         // 勝利者ではなくする
-        winnerJudgeFlag = false;
+        foreach (var observer in flagObserver)
+        {
+            observer.OnFlagDropped(userId, transform.position);
+        }
 
         // 爆発演出用プレハブ(機体)を生成
         // 生成した機体プレハブのクラスを取得
@@ -560,7 +579,7 @@ public class PlayerController : MonoBehaviour
         yield return canvasManager.blackOutImage.DOFade(1, 0.7f).WaitForCompletion();
 
         // 復活位置をランダムに抽選
-        int randomSet = Random.Range(0, respawnPosition.Length);
+        int randomSet = UnityEngine.Random.Range(0, respawnPosition.Length);
 
         // ポジション変更
         RespawnPositionSet(randomSet);
@@ -599,5 +618,21 @@ public class PlayerController : MonoBehaviour
         // 位置を変更
         transform.position = respawnPosition[randomSet].position;
         transform.rotation = respawnPosition[randomSet].rotation;
+    }
+
+    /// <summary>
+    /// フラグオブザーバーの追加
+    /// </summary>
+    public void AddFlagObserver(IFlagObserver iFlag)
+    {
+        if (!flagObserver.Contains(iFlag))
+            flagObserver.Add(iFlag);
+    }
+    /// <summary>
+    /// フラグオブザーバーの登録解除
+    /// </summary>
+    public void RemoveFlagObserver(IFlagObserver iFlag)
+    {
+        flagObserver.Remove(iFlag);
     }
 }

@@ -20,23 +20,17 @@ public class PlayerConditionDisplay : MonoBehaviour
 
     void Start()
     {
-        //myTextを取得
         myText = GetComponent<TextMeshProUGUI>();
-
-        //プレイヤーにアタッチされているPlayerControllerを取得
         playerController = player.GetComponent<PlayerController>();
+
+        playerController.OnStateChanged += UpdateUI;
     }
 
-    void Update()
+    private void UpdateUI(PlayerController.PlayerState state)
     {
-        //intをenumにキャスト
-        PlayerController.PlayerState playerState = (PlayerController.PlayerState)playerController.state;
+        myText.text = state.ToString();
 
-        //プレイヤーの状態をUIに反映
-        myText.text = playerState.ToString();
-
-        //プレイヤーの状態に合わせてUIのカラーを変更
-        switch (playerController.state)
+        switch (state)
         {
             case PlayerController.PlayerState.Runner:
                 myText.color = Color.blue;
@@ -45,6 +39,5 @@ public class PlayerConditionDisplay : MonoBehaviour
                 myText.color = Color.red;
                 break;
         }
-
     }
 }
