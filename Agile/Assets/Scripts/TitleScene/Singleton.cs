@@ -21,7 +21,7 @@ public class Singleton : MonoBehaviour
     public int playerCondition = 0;
 
     // 最後に逃げ側だった人を保持する変数
-    public int winnerNum = 0;
+    public int winnerNum = (int)UserID.None;
 
     //生成したオブジェクトのゴミ箱
     public GameObject dustBox = null;
