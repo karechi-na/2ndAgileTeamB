@@ -14,6 +14,9 @@ public class GameManager : MonoBehaviour
     [Header("シーン遷移先の情報を持ったスクリプタブルオブジェクト")]
     [SerializeField] private SceneReference sceneReference;
 
+    [Header("勝利判定フラグスクリプト")]
+    [SerializeField] private WinnerFlag winnerFlag = null;
+
     [Header("プレイヤーのプレハブ")]
     [SerializeField] private GameObject playerPrefab = null;
 
@@ -38,10 +41,15 @@ public class GameManager : MonoBehaviour
 
     [Header("各プレイヤーの登録しておくGameObject型配列")]
     [SerializeField] private GameObject[] players = new GameObject[4];
+    private PlayerController[] playerControllers;
 
     //カウントダウン
     private float startCountDownTime = 0;
 
+    private void Start()
+    {
+       InitializeGame();
+    }
 
     private void Update()
     {
@@ -65,20 +73,13 @@ public class GameManager : MonoBehaviour
                 // プレイヤーの操作を不可能に
                 gameEndFlag = true;
 
-                foreach (var player in players)
+                if (winnerFlag.currentHolder != UserID.None)
                 {
-                    if (player == null) continue;
-
-                    PlayerController playerController = player.GetComponent<PlayerController>();
-                    if (playerController == null) continue;
-
-                    if (playerController.winnerJudgeFlag)
-                    {
-                        // 旗を持っている人を見つけたらそのプレイヤーのIDを登録
-                        Singleton.instance.winnerNum = (int)playerController.userId;
-
-                        // いない場合winnerNumは初期値-1のままで勝者なしの判定になる
-                    }
+                    Singleton.instance.winnerNum = (int)winnerFlag.currentHolder;
+                }
+                else
+                {
+                    Singleton.instance.winnerNum = -1;
                 }
 
                 // シーン遷移
@@ -88,6 +89,33 @@ public class GameManager : MonoBehaviour
             string seconds = Mathf.FloorToInt(timerSeconds).ToString("D2");
             timerText.text = timerMinutes + ":" + seconds;
 
+        }
+    }
+
+    /// <summary>
+    /// プレイヤーの初期状態(おに、逃げ)設定メソッド
+    /// </summary>
+    private void InitializeGame()
+    {
+        for (int i = 0; i <= players.Length; i++)
+        {
+            playerControllers[i] = players[i].GetComponent<PlayerController>();
+        }
+        int firstHolderIndex = Singleton.instance.playerCondition;
+        UserID firstHolderId = playerControllers[firstHolderIndex].userId;
+
+        winnerFlag.OnInitialize(firstHolderId);
+
+        foreach (var pcs in playerControllers)
+        {
+            if (pcs.userId == firstHolderId)
+            {
+                pcs.SetState(PlayerController.PlayerState.Hunter);
+            }
+            else
+            {
+                pcs.SetState(PlayerController.PlayerState.Runner);
+            }
         }
     }
 
