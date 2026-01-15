@@ -5,6 +5,7 @@
 
 using UnityEngine;
 using TMPro;
+using System;
 using System.Collections;
 using UnityEngine.SceneManagement;
 
@@ -50,7 +51,7 @@ public class GameManager : MonoBehaviour
             if (timerMinutes >= 0.0f && timerSeconds >= 0.0f)
             {
                 timerSeconds -= Time.deltaTime;
-                
+
 
                 if (timerSeconds <= 0.0f && timerMinutes >= 0.0f)
                 {
@@ -64,32 +65,24 @@ public class GameManager : MonoBehaviour
                 // プレイヤーの操作を不可能に
                 gameEndFlag = true;
 
-                //最後の逃走者を見つける
-                PlayerController runnerPlayer = null;
-
                 foreach (var player in players)
                 {
                     if (player == null) continue;
 
                     PlayerController playerController = player.GetComponent<PlayerController>();
-                    if (playerController != null && playerController.state == PlayerController.PlayerState.Runner)
+                    if (playerController == null) continue;
+
+                    if (playerController.winnerJudgeFlag)
                     {
-                        runnerPlayer = playerController;
-                        break;
+                        // 旗を持っている人を見つけたらそのプレイヤーのIDを登録
+                        Singleton.instance.winnerNum = (int)playerController.userId;
+
+                        // いない場合winnerNumは初期値-1のままで勝者なしの判定になる
                     }
                 }
 
-                //シーン遷移後に勝者が誰か表示するためにSingletonに勝者の番号を渡す
-                if (runnerPlayer != null)
-                {
-                    Singleton.instance.winnerNum = (int)runnerPlayer.userId;
-
-                    SceneManager.LoadScene(sceneReference.EndSceneName);
-                }
-                else
-                {
-                    Debug.LogWarning("勝者がいませんでした！");
-                }
+                // シーン遷移
+                SceneManager.LoadScene(sceneReference.EndSceneName);
             }
             // 2桁表示に変換
             string seconds = Mathf.FloorToInt(timerSeconds).ToString("D2");

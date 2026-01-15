@@ -24,16 +24,34 @@ public class EndSceneManager : MonoBehaviour
     private bool[] titleBackFlag = { false, false, false, false };
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         // 一括でfalseに初期化
         Array.Fill(titleBackFlag, false);
 
-        winnerText.text = $"winner {Singleton.instance.winnerNum + 1}P!";
+        // テキスト表示
+        switch (Singleton.instance.winnerNum)
+        {
+            // 勝者なし
+            case -1:
+                winnerText.text = "No winner...";
+                break;
+            // 勝者表示
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                winnerText.text = $"winner {Singleton.instance.winnerNum + 1}P!";
+                break;
+            // 例外
+            default:
+                winnerText.text = "bagutta!";
+                break;
+        }
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         // タイトルに戻れる状況かチェックする
         // 各プレイヤーがAボタンを押す
@@ -42,7 +60,7 @@ public class EndSceneManager : MonoBehaviour
             var pad = Singleton.instance.gamePads[i];
 
             if (pad.aButton.isPressed && !titleBackFlag[i])
-                titleBackFlag[i] = true ;
+                titleBackFlag[i] = true;
         }
 
 
@@ -62,9 +80,6 @@ public class EndSceneManager : MonoBehaviour
         // 条件を満たしたら遷移
         if (allPressedFlag)
         {
-            //逃げ側のプレイヤー決定
-            Singleton.instance.playerCondition = UnityEngine.Random.Range(0, 4);
-
             //シーン遷移
             StartCoroutine(LoadScene());
         }
