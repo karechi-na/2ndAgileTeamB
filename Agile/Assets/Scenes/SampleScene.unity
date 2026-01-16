@@ -3816,6 +3816,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: useBullets
+      value: 
+      objectReference: {fileID: 1459904005871772422, guid: beceaa02827341e4aaa966a6f68b5c00, type: 3}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: canvasManager
       value: 
       objectReference: {fileID: 1864571038}
@@ -3823,6 +3827,14 @@ PrefabInstance:
       propertyPath: respawnPosition
       value: 
       objectReference: {fileID: 1484600852}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: bulletReFireTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: bulletFireDIstanceTime
+      value: 0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: respawnPosition.Array.size
       value: 4
@@ -3914,6 +3926,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b76e3db24b56340832169d2427d464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &20059704 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6552791155490974375, guid: f80c7142297005142a9c1b864d443070, type: 3}
+  m_PrefabInstance: {fileID: 20059699}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &20244093
 GameObject:
   m_ObjectHideFlags: 0
@@ -139453,6 +139470,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1765643434}
+  cameraPosition: {fileID: 1765643436}
   cameraHeight: 3
   cameraDistance: 5
 --- !u!81 &706709871
@@ -156416,6 +156434,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1381992488}
+  cameraPosition: {fileID: 1381992490}
   cameraHeight: 3
   cameraDistance: 5
 --- !u!81 &797096084
@@ -219472,6 +219491,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1124087287}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: useBullets
+      value: 
+      objectReference: {fileID: 1459904005871772422, guid: beceaa02827341e4aaa966a6f68b5c00, type: 3}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: canvasManager
       value: 
       objectReference: {fileID: 1803785641}
@@ -219479,6 +219502,14 @@ PrefabInstance:
       propertyPath: respawnPosition
       value: 
       objectReference: {fileID: 1484600852}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: bulletReFireTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: bulletFireDIstanceTime
+      value: 0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: respawnPosition.Array.size
       value: 4
@@ -219570,6 +219601,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b76e3db24b56340832169d2427d464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &1124087289 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6552791155490974375, guid: f80c7142297005142a9c1b864d443070, type: 3}
+  m_PrefabInstance: {fileID: 1124087284}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1124530994
 GameObject:
   m_ObjectHideFlags: 0
@@ -273379,6 +273415,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1381992488}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: useBullets
+      value: 
+      objectReference: {fileID: 1459904005871772422, guid: beceaa02827341e4aaa966a6f68b5c00, type: 3}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: canvasManager
       value: 
       objectReference: {fileID: 1326670541}
@@ -273386,6 +273426,14 @@ PrefabInstance:
       propertyPath: respawnPosition
       value: 
       objectReference: {fileID: 1484600852}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: bulletReFireTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: bulletFireDIstanceTime
+      value: 0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: respawnPosition.Array.size
       value: 4
@@ -273477,6 +273525,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b76e3db24b56340832169d2427d464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &1381992490 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6552791155490974375, guid: f80c7142297005142a9c1b864d443070, type: 3}
+  m_PrefabInstance: {fileID: 1381992485}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &1382036843
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -351666,6 +351719,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1124087287}
+  cameraPosition: {fileID: 1124087289}
   cameraHeight: 3
   cameraDistance: 5
 --- !u!81 &1760736845
@@ -352570,6 +352624,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1765643434}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: useBullets
+      value: 
+      objectReference: {fileID: 1459904005871772422, guid: beceaa02827341e4aaa966a6f68b5c00, type: 3}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: canvasManager
       value: 
       objectReference: {fileID: 1769375577}
@@ -352577,6 +352635,14 @@ PrefabInstance:
       propertyPath: respawnPosition
       value: 
       objectReference: {fileID: 1484600852}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: bulletReFireTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
+      propertyPath: bulletFireDIstanceTime
+      value: 0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 6531241410656045363, guid: f80c7142297005142a9c1b864d443070, type: 3}
       propertyPath: respawnPosition.Array.size
       value: 4
@@ -352668,6 +352734,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b76e3db24b56340832169d2427d464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &1765643436 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6552791155490974375, guid: f80c7142297005142a9c1b864d443070, type: 3}
+  m_PrefabInstance: {fileID: 1765643431}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1766201611
 GameObject:
   m_ObjectHideFlags: 0
@@ -408324,6 +408395,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 20059702}
+  cameraPosition: {fileID: 20059704}
   cameraHeight: 3
   cameraDistance: 5
 --- !u!81 &2036381422

@@ -4,11 +4,15 @@
 //=================================================================================================
 
 using UnityEngine;
+using DG.Tweening;
 
 public class CameraManager : MonoBehaviour
 {
     [Header("プレイヤー")]
     [SerializeField] private Transform player = null;
+
+    [Header("カメラの補正位置")]
+    [SerializeField] private Transform cameraPosition = null;
 
     [Header("カメラの高さ")]
     public float cameraHeight = 0.0f;
@@ -21,23 +25,26 @@ public class CameraManager : MonoBehaviour
         if (player == null) return;
 
         // roll を無視したいのでプレイヤーの forward だけ使う
-        Vector3 forward = player.forward;
-        forward.y = player.forward.y;
-        forward.Normalize();
+        transform.position = cameraPosition.position;
+        transform.eulerAngles = new Vector3(cameraPosition.eulerAngles.x, cameraPosition.eulerAngles.y, 0.0f);
+        //Vector3 forward = player.forward;
+        //forward.y = player.forward.y;
+        //forward.Normalize();
 
-        // カメラの回転（上下左右に追従）
-        Quaternion rot = Quaternion.LookRotation(forward, player.up);
+        //// カメラの回転（上下左右に追従）
+        ////Quaternion rot = Quaternion.LookRotation(forward, player.up);
+        //transform.DOLookAt(player.position, 0.5f);
 
-        // オフセット
-        Vector3 offset = rot * new Vector3(0, cameraHeight, -cameraDistance);
+        //// オフセット
+        //Vector3 offset =  new Vector3(0, cameraHeight, -cameraDistance);
 
-        transform.position = player.position + offset;
+        //transform.position = player.position + offset;
 
-        // カメラをプレイヤー方向へ向ける（UP固定）
-        transform.rotation = Quaternion.LookRotation(
-            player.position - transform.position,
-            player.up
-        );
+        //// カメラをプレイヤー方向へ向ける（UP固定）
+        //transform.rotation = Quaternion.LookRotation(
+        //    player.position - transform.position,
+        //    player.up
+        //);
     }
 
     /// <summary>

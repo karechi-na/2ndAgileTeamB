@@ -387394,6 +387394,37 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1 &1938536784697364420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5684108392398871764}
+  m_Layer: 0
+  m_Name: FirePos_L
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5684108392398871764
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938536784697364420}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.5, y: 0, z: 7.35}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6654186516327678796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1993532712234855407
 GameObject:
   m_ObjectHideFlags: 0
@@ -444039,6 +444070,9 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5913556701218593616}
+  - {fileID: 6552791155490974375}
+  - {fileID: 3933050896511931100}
+  - {fileID: 5684108392398871764}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2870705238851229375
@@ -444124,7 +444158,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46b76e3db24b56340832169d2427d464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rigidbody: {fileID: 2793156550636999196}
+  canvasManager: {fileID: 0}
+  userId: -1
+  winnerJudgeFlag: 0
+  rb: {fileID: 0}
   speed: 60
   maxSpeed: 20
   minSpeed: 1
@@ -444139,16 +444176,22 @@ MonoBehaviour:
   - {fileID: 327055572232615966}
   - {fileID: 6379788663134011321}
   sonicBoomParticle: {fileID: 8390008186491492953}
-  userId: -1
   minigun1: {fileID: 2442827313714986055}
   minigun2: {fileID: 450860343645802437}
   flare1: {fileID: 3851829068201724552}
   flare2: {fileID: 994549196309460233}
-  misairus: {fileID: 3048378987438586834, guid: cc5c325cf25affe4d912703343cca7a2, type: 3}
+  misairus: {fileID: 3048378987438586834, guid: e986028eb7b78ef4eb9c68f0a63cdefd, type: 3}
   misairuCount: 4
   lookOn: {fileID: 0}
   huch: {fileID: 2870705238851229375}
   isFire: 0
+  useBullets: {fileID: 1459904005871772422, guid: beceaa02827341e4aaa966a6f68b5c00, type: 3}
+  isBulletFire: 0
+  bulletFireTransform:
+  - {fileID: 3933050896511931100}
+  - {fileID: 5684108392398871764}
+  bulletFireDIstanceTime: 0
+  bulletReFireTime: 0
   scanLightObject: {fileID: 5879007334745979314}
   scanCount: 0
   scanController: {fileID: 5568232759554561566, guid: a1b7a2f2dae5c0e45b1ee8619345348d, type: 3}
@@ -444156,10 +444199,10 @@ MonoBehaviour:
   isWarningFlag: 0
   warningOffTime: 0
   warningOffDelta: 0
-  canvasManager: {fileID: 0}
   deathFlag: 0
   playerExplosionPrefab: {fileID: 1824070710934869949, guid: ea16dc67c03598f48a33d416a9e9cfa5, type: 3}
   playerExplosionEffect: {fileID: 546185121696734850, guid: dd9e38720fab8a443b91b77a914e443a, type: 3}
+  respawnPosition: []
   state: 0
 --- !u!1 &2186398779171826355
 GameObject:
@@ -702995,6 +703038,37 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1 &3336802705254345211
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6552791155490974375}
+  m_Layer: 0
+  m_Name: CamPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6552791155490974375
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3336802705254345211}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 4.87, z: -21.27}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6654186516327678796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3346134112593492897
 GameObject:
   m_ObjectHideFlags: 0
@@ -1797776,6 +1797850,37 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1 &8323717874140661727
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3933050896511931100}
+  m_Layer: 0
+  m_Name: FirePos_R
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3933050896511931100
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8323717874140661727}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.5, y: 0, z: 7.35}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6654186516327678796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8327098413562328684
 GameObject:
   m_ObjectHideFlags: 0
