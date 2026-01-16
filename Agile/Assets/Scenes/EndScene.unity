@@ -1129,7 +1129,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1000, y: 100}
+  m_SizeDelta: {x: 1500, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1305457723
 MonoBehaviour:
@@ -1536,6 +1536,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sceneReference: {fileID: 11400000, guid: 1f18efc719c4ef7439975edffe483ad7, type: 2}
   winnerText: {fileID: 1305457723}
+  rankingUI:
+  - {fileID: 676604158}
+  - {fileID: 1215322853}
+  - {fileID: 253313295}
+  - {fileID: 149235740}
+  rankingFrame:
+  - {fileID: 1448854207}
+  - {fileID: 1275353372}
+  - {fileID: 156262422}
 --- !u!4 &1942820943
 Transform:
   m_ObjectHideFlags: 0
