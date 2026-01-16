@@ -24,18 +24,27 @@ public enum UserID : int
     [Tooltip("左下")] UserID_4
 }
 
+/// <summary>
+/// フラッグオブザーバー
+/// </summary>
 public interface IFlagObserver
 {
+    // プレイヤー死亡時呼び出し
     void OnFlagDropped(UserID id, Vector3 dropPosition);
 
+    // 旗を拾ったときに呼び出し
     void OnFlagPicked(UserID id);
 }
 
+/// <summary>
+/// プレイヤーの動作にまつわるクラス
+/// </summary>
 public class PlayerController : MonoBehaviour
 {
     // フラグを未所持状態にするメソッドを呼び出すオブザーバー
     private List<IFlagObserver> flagObserver = new List<IFlagObserver>();
 
+    // プレイヤーのStateが変わったときに呼び出されるイベント
     public event Action<PlayerState> OnStateChanged;
 
     //ゲームマネージャー
@@ -58,22 +67,22 @@ public class PlayerController : MonoBehaviour
     [Header("プレイヤーのリジッドボディ")]
     [SerializeField] private Rigidbody rb = null;
 
-    [Header("プレイヤーのスピード"), UnityEngine.Range(60, 120)]
+    [Header("プレイヤーのスピード")]
     public float speed = 0;
 
-    [Header("プレイヤーのマックススピード"), UnityEngine.Range(5, 120)]
+    [Header("プレイヤーのマックススピード")]
     public float maxSpeed = 0.0f;
 
-    [Header("プレイヤーの最小スピード"), UnityEngine.Range(1, 60)]
+    [Header("プレイヤーの最小スピード")]
     public float minSpeed = 0.0f;
 
     [Header("旋回スピード")]
     public float rotationSpeed = 0.0f;
 
-    [Header("傾きの角度(ロール最大値)"), UnityEngine.Range(0, 90)]
+    [Header("傾きの角度(ロール最大値)")]
     public float maxRoll = 0.0f;
 
-    [Header("傾きの角度(ピッチ最大値)"), UnityEngine.Range(1, 90)]
+    [Header("傾きの角度(ピッチ最大値)")]
     public float maxPitch = 0.0f;
 
     [Header("傾きの補間スピード")]

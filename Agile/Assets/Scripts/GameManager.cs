@@ -5,10 +5,12 @@
 
 using UnityEngine;
 using TMPro;
-using System;
 using System.Collections;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// ゲーム全体を見るクラス
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     [Header("シーン遷移先の情報を持ったスクリプタブルオブジェクト")]
@@ -46,11 +48,17 @@ public class GameManager : MonoBehaviour
     //カウントダウン
     private float startCountDownTime = 0;
 
+    /// <summary>
+    /// 初期化
+    /// </summary>
     private void Start()
     {
        InitializeGame();
     }
 
+    /// <summary>
+    /// 更新
+    /// </summary>
     private void Update()
     {
         if (!gameEndFlag)
@@ -97,15 +105,21 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void InitializeGame()
     {
+        // 各プレイヤーが持つPlayerControllerを取得
         for (int i = 0; i <= players.Length; i++)
         {
             playerControllers[i] = players[i].GetComponent<PlayerController>();
         }
+        
+        // タイトルから本編に移る際に決めた逃げ側が誰かを取得
         int firstHolderIndex = Singleton.instance.playerCondition;
+        // 取得した数字を一致するPlayerControllerのuserIDを取得
         UserID firstHolderId = playerControllers[firstHolderIndex].userId;
 
+        // 旗が持つ勝者が誰かの初期化をする
         winnerFlag.OnInitialize(firstHolderId);
 
+        // 各プレイヤーのStateを設定
         foreach (var pcs in playerControllers)
         {
             if (pcs.userId == firstHolderId)
