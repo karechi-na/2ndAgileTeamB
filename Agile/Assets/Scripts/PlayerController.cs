@@ -153,6 +153,22 @@ public class PlayerController : MonoBehaviour
 
     [Header("ミサイルを発射したかのトリガー")]
     [SerializeField] private bool isFire = false;
+
+    [Header("発射する弾のプレハブ")]
+    [SerializeField] private BulletController useBullets = null;
+
+    [Header("機関銃を発射しているかのフラグ")]
+    [SerializeField] private bool isBulletFire = false;
+
+    [Header("弾の発射位置のTransform")]
+    [SerializeField] private Transform[] bulletFireTransform = null;
+
+    [Header("弾の発射間隔")]
+    [SerializeField] private float bulletFireDIstanceTime = 0.0f;
+
+    [Header("弾が再発射可能になるまでの時間")]
+    [SerializeField] private float bulletReFireTime = 0.0f;
+
     #endregion
 
     #region 索敵にかかわる変数群
@@ -251,16 +267,11 @@ public class PlayerController : MonoBehaviour
                 holdTimeB = 0.0f;
 
             //機関銃操作
-            if (gamePad.rightTrigger.isPressed)
+            if (gamePad.rightTrigger.isPressed && !isBulletFire)
             {
-                minigun1.isFire = true;
-                minigun2.isFire = true;
+                StartCoroutine(BulletFire());
             }
-            else
-            {
-                minigun1.isFire = false;
-                minigun2.isFire = false;
-            }
+            
 
             //フレア操作
             if (gamePad.xButton.isPressed)
@@ -545,6 +556,34 @@ public class PlayerController : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// 機関銃発射コルーチン
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator BulletFire()
+    {
+        isBulletFire = true;
+        for(int i = 0;i < 5; i++)
+        {
+            for(int j = 0;j < 2; j++)
+            {
+                BulletController nowFireBullet = Instantiate(useBullets);
+                if(j % 2 == 0)
+                {
+                    nowFireBullet.transform.position = bulletFireTransform[0].position;
+                }
+                else
+                {
+                    nowFireBullet.transform.position = bulletFireTransform[1].position;
+                }
+                nowFireBullet.transform.eulerAngles = transform.eulerAngles;
+                nowFireBullet.BulletFire();
+            }
+            yield return new WaitForSeconds(bulletFireDIstanceTime);
+        }
+        yield return new WaitForSeconds(bulletReFireTime);
+        isBulletFire = false;
+    }
     private IEnumerator ThisScand()
     {
         scanLightObject.SetActive(true);
