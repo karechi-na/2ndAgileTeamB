@@ -4,6 +4,7 @@
 //=============================================================================================
 
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System;
@@ -20,6 +21,12 @@ public class EndSceneManager : MonoBehaviour
     [Header("勝利者が誰か表示するTextMeshPro")]
     [SerializeField] private TextMeshProUGUI winnerText = null;
 
+    [Header("順位のUI（1，2，3，4）")]
+    [SerializeField] private TextMeshProUGUI[] rankingUI = null;
+
+    [Header("順位を区切るフレーム")]
+    [SerializeField] private Image[] rankingFrame = null;
+
     //タイトル遷移用確認フラグ
     private bool[] titleBackFlag = { false, false, false, false };
 
@@ -29,11 +36,20 @@ public class EndSceneManager : MonoBehaviour
         // 一括でfalseに初期化
         Array.Fill(titleBackFlag, false);
 
+
         // テキスト表示
         switch (Singleton.instance.winnerNum)
         {
             // 勝者なし
             case -1:
+                foreach (var ui in rankingUI)
+                {
+                    ui.text = "";
+                }
+                foreach (var image in rankingFrame)
+                {
+                    image.enabled = false;
+                }
                 winnerText.text = "No winner...";
                 break;
             // 勝者表示
@@ -41,6 +57,7 @@ public class EndSceneManager : MonoBehaviour
             case 1:
             case 2:
             case 3:
+                UiInitialize();
                 winnerText.text = $"winner {Singleton.instance.winnerNum + 1}P!";
                 break;
             // 例外
@@ -95,5 +112,22 @@ public class EndSceneManager : MonoBehaviour
 
         // シーン切り替え
         SceneManager.LoadScene(sceneReference.TitleSceneName);
+    }
+
+    /// <summary>
+    /// UIを初期状態にする(勝者がいる状態を前提)
+    /// </summary>
+    private void UiInitialize()
+    {
+        // 順位表示TextMeshProに数字を割り振り
+        for (int i = 0; i <= rankingUI.Length; i++)
+        {
+            rankingUI[i].text = $"{i + 1}";
+        }
+        // 枠線を表示
+        foreach (var image in rankingFrame)
+        {
+            image.enabled = true;
+        }
     }
 }
