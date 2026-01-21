@@ -169,6 +169,11 @@ public class PlayerController : MonoBehaviour
     [Header("弾が再発射可能になるまでの時間")]
     [SerializeField] private float bulletReFireTime = 0.0f;
 
+    [Header("フレア(修正版)")]
+    [SerializeField] private FlareController useFlare = null;
+
+    [SerializeField] private bool isFlare = false;
+
     #endregion
 
     #region 索敵にかかわる変数群
@@ -276,8 +281,9 @@ public class PlayerController : MonoBehaviour
             //フレア操作
             if (gamePad.xButton.isPressed)
             {
-                flare1.FlareSet();
-                flare2.FlareSet();
+                //flare1.FlareSet();
+                //flare2.FlareSet();
+                StartCoroutine(FlareStart());
             }
 
             //ミサイル操作
@@ -589,6 +595,37 @@ public class PlayerController : MonoBehaviour
         scanLightObject.SetActive(true);
         yield return new WaitForSeconds(10.0f);
         scanLightObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// フレア発射コルーチン　
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator FlareStart()
+    {
+        isFlare = true;
+        for (int i = 0; i < 12; i++)
+        {
+            for (int j = 0; j < 2; j++)
+            {
+                FlareController flare = Instantiate(useFlare, transform.position, transform.rotation);
+                if (j % 2 == 0)
+                {
+                    flare.transform.position = minigun1.transform.position;
+                }
+                else
+                {
+                    flare.transform.position = minigun2.transform.position;
+                }
+                flare.FlareFire(rb.linearVelocity.magnitude);
+            }
+            yield return new WaitForSeconds(0.15f);
+        }
+
+
+        yield return new WaitForSeconds(3f);
+
+        isFlare = false;
     }
 
     /// <summary>

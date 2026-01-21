@@ -444192,6 +444192,8 @@ MonoBehaviour:
   - {fileID: 5684108392398871764}
   bulletFireDIstanceTime: 0
   bulletReFireTime: 0
+  useFlare: {fileID: 190387216923070428, guid: eeededead3a787744b4801ba5deb0dfb, type: 3}
+  isFlare: 0
   scanLightObject: {fileID: 5879007334745979314}
   scanCount: 0
   scanController: {fileID: 5568232759554561566, guid: a1b7a2f2dae5c0e45b1ee8619345348d, type: 3}
@@ -759639,7 +759641,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7758844015865452698
 Transform:
   m_ObjectHideFlags: 0
@@ -783491,7 +783493,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &9089377817676081371
 Transform:
   m_ObjectHideFlags: 0
