@@ -38,8 +38,7 @@ public class GameManager : MonoBehaviour
     public bool gameEndFlag = false;
 
     //カウントダウンタイマー
-    public float timerMinutes = 1.0f;
-    public float timerSeconds = 0.0f;
+    public float totalTime = 180.0f;
 
     [Header("各プレイヤーの登録しておくGameObject型配列")]
     [SerializeField] private GameObject[] players = new GameObject[4];
@@ -61,43 +60,21 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        if (!gameEndFlag)
+        if (gameEndFlag) return;
+
+        totalTime -= Time.deltaTime;
+
+        if (totalTime <= 0.0f)
         {
-            //タイマー
-            if (timerMinutes >= 0.0f && timerSeconds >= 0.0f)
-            {
-                timerSeconds -= Time.deltaTime;
-
-
-                if (timerSeconds <= 0.0f && timerMinutes >= 0.0f)
-                {
-                    timerSeconds = 59.9999f;
-                    timerMinutes -= 1;
-                }
-            }
-            // タイマーが0になったら
-            else
-            {
-                // プレイヤーの操作を不可能に
-                gameEndFlag = true;
-
-                if (winnerFlag.currentHolder != UserID.None)
-                {
-                    Singleton.instance.winnerNum = (int)winnerFlag.currentHolder;
-                }
-                else
-                {
-                    Singleton.instance.winnerNum = -1;
-                }
-
-                // シーン遷移
-                SceneManager.LoadScene(sceneReference.EndSceneName);
-            }
-            // 2桁表示に変換
-            string seconds = Mathf.FloorToInt(timerSeconds).ToString("D2");
-            timerText.text = timerMinutes + ":" + seconds;
-
+            EndGame();
+            return;
         }
+
+        int minutes = Mathf.FloorToInt(totalTime / 60.0f);
+        int seconds = Mathf.FloorToInt(totalTime % 60.0f);
+
+        timerText.text = $"{minutes} : {seconds}";
+
     }
 
     /// <summary>
@@ -131,6 +108,17 @@ public class GameManager : MonoBehaviour
                 pcs.SetState(PlayerController.PlayerState.Runner);
             }
         }
+    }
+
+    private void EndGame()
+    {
+        gameEndFlag = true;
+
+        Singleton.instance.winnerNum =
+            winnerFlag.currentHolder != UserID.None
+            ? (int)winnerFlag.currentHolder : -1;
+
+        SceneManager.LoadScene(sceneReference.EndSceneName);
     }
 
     private IEnumerator StartCountDown()

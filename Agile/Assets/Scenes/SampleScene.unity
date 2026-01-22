@@ -170497,7 +170497,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 950}
-  m_SizeDelta: {x: 300, y: 100}
+  m_SizeDelta: {x: 1500, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &862308595
 MonoBehaviour:
@@ -406184,15 +406184,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneReference: {fileID: 11400000, guid: 1f18efc719c4ef7439975edffe483ad7, type: 2}
-  winnerFlag: {fileID: 0}
+  winnerFlag: {fileID: 79536586}
   playerPrefab: {fileID: 2185911296347063389, guid: f80c7142297005142a9c1b864d443070, type: 3}
   canvasPrefab: {fileID: 3887279933996164203, guid: f26a6008b31b2b845a612e2d2d10ab5e, type: 3}
   conditionCanvas: {fileID: 1185101790}
   timerText: {fileID: 862308595}
   startCountDownText: {fileID: 2078033659}
   gameEndFlag: 0
-  timerMinutes: 3
-  timerSeconds: 0
+  totalTime: 60
   players:
   - {fileID: 20059700}
   - {fileID: 1124087285}
