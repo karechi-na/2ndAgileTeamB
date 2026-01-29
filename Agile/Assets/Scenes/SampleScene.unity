@@ -406191,7 +406191,7 @@ MonoBehaviour:
   timerText: {fileID: 862308595}
   startCountDownText: {fileID: 2078033659}
   gameEndFlag: 0
-  totalTime: 60
+  totalTime: 180
   players:
   - {fileID: 20059700}
   - {fileID: 1124087285}

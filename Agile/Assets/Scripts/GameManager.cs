@@ -50,7 +50,7 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// 初期化
     /// </summary>
-    private void Start()
+    private void OnEnable()
     {
        InitializeGame();
     }
@@ -83,9 +83,17 @@ public class GameManager : MonoBehaviour
     private void InitializeGame()
     {
         // 各プレイヤーが持つPlayerControllerを取得
-        for (int i = 0; i <= players.Length; i++)
+        //for (int i = 0; i < players.Length; i++)
+        //{
+        //    playerControllers[i] = players[i].GetComponent<PlayerController>();
+        //}
+
+        playerControllers = new PlayerController[players.Length];
+        int i = 0;
+        foreach (var player in players)
         {
-            playerControllers[i] = players[i].GetComponent<PlayerController>();
+            playerControllers[i] = player.GetComponent<PlayerController>();
+            i++;
         }
         
         // タイトルから本編に移る際に決めた逃げ側が誰かを取得
@@ -101,11 +109,11 @@ public class GameManager : MonoBehaviour
         {
             if (pcs.userId == firstHolderId)
             {
-                pcs.SetState(PlayerController.PlayerState.Hunter);
+                pcs.SetState(PlayerController.PlayerState.Runner);
             }
             else
             {
-                pcs.SetState(PlayerController.PlayerState.Runner);
+                pcs.SetState(PlayerController.PlayerState.Hunter);
             }
         }
     }

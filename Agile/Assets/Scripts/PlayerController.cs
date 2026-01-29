@@ -11,6 +11,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 /// <summary>
 /// プレイヤー番号のenum
@@ -247,7 +248,8 @@ public class PlayerController : MonoBehaviour
         int startPositionArrayNumber = (int)userId;
 
         // スタートポジションに移動
-        RespawnPositionSet(startPositionArrayNumber - 1);
+        RespawnPositionSet(startPositionArrayNumber);
+        OnStateChanged?.Invoke(state);
     }
 
     /// <summary>
@@ -643,6 +645,8 @@ public class PlayerController : MonoBehaviour
         foreach (var observer in flagObserver)
         {
             observer.OnFlagDropped(userId, transform.position);
+            // OnFlagDropped内でplayerのstateが変わっているので引数として渡すだけでおk
+            OnStateChanged?.Invoke(state);
         }
 
         // 爆発演出用プレハブ(機体)を生成
@@ -664,7 +668,7 @@ public class PlayerController : MonoBehaviour
         yield return canvasManager.blackOutImage.DOFade(1, 0.7f).WaitForCompletion();
 
         // 復活位置をランダムに抽選
-        int randomSet = UnityEngine.Random.Range(0, respawnPosition.Length);
+        int randomSet = Random.Range(0, respawnPosition.Length);
 
         // ポジション変更
         RespawnPositionSet(randomSet);
@@ -700,9 +704,14 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void RespawnPositionSet(int randomSet)
     {
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
         // 位置を変更
-        transform.position = respawnPosition[randomSet].position;
-        transform.rotation = respawnPosition[randomSet].rotation;
+        rb.position = respawnPosition[randomSet].position;
+        rb.rotation = respawnPosition[randomSet].rotation;
+
+        rb.MovePosition(rb.position);
     }
 
     /// <summary>
@@ -713,6 +722,7 @@ public class PlayerController : MonoBehaviour
         if (!flagObserver.Contains(iFlag))
             flagObserver.Add(iFlag);
     }
+
     /// <summary>
     /// フラグオブザーバーの登録解除
     /// </summary>

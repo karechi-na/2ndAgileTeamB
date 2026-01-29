@@ -18,7 +18,7 @@ public class PlayerConditionDisplay : MonoBehaviour
     private PlayerController playerController = null;
 
 
-    void Start()
+    private void Awake()
     {
         myText = GetComponent<TextMeshProUGUI>();
         playerController = player.GetComponent<PlayerController>();
@@ -26,7 +26,12 @@ public class PlayerConditionDisplay : MonoBehaviour
         playerController.OnStateChanged += UpdateUI;
     }
 
-    private void UpdateUI(PlayerController.PlayerState state)
+    public void UIInitialize()
+    {
+
+    }
+
+    public void UpdateUI(PlayerController.PlayerState state)
     {
         myText.text = state.ToString();
 
