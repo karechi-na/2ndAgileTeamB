@@ -3,10 +3,16 @@ using UnityEngine.InputSystem;
 using System;
 using System.Collections;
 using UnityEngine.SceneManagement;
-using DG.Tweening;
 
 public class UIDirector : MonoBehaviour
 {
+    private enum DisplayState
+    {
+        [Tooltip("操作説明外の時")] game,
+        [Tooltip("操作説明表示中")] instruction
+    }
+    private DisplayState displayState = DisplayState.game;
+
     [Header("シーン遷移先の情報をまとめたスクリプタブルオブジェクト")]
     [SerializeField] private SceneReference sceneRef = null;
 
@@ -17,6 +23,8 @@ public class UIDirector : MonoBehaviour
     private void Start()
     {
         TitleSceneManager.Instance.TmpEnabled(true);
+        TitleSceneManager.Instance.InstructionImageDisplay(false);
+        TitleSceneManager.Instance.InstructionTextChange();
 
         Array.Fill(startFlag, false);
 
@@ -29,48 +37,80 @@ public class UIDirector : MonoBehaviour
 
     private void Update()
     {
-        if (titleFlag)
+        // シーンの状態で処理が変わる
+        if (displayState == DisplayState.game)
         {
-            // プレイヤーの準備完了確認処理
-            for (int i = 0; i < Singleton.instance.gamePads.Length; i++)
-            {
-                // i番地に登録されているGamePadを受け取る
-                var pad = Singleton.instance.gamePads[i];
+            #region 操作説明の画像表示状態に切り替える処理
+            TitleSceneManager.Instance.InstructionTextChange("Ybutton : Instruction");
 
-                // 受け取ったGamePadがAボタンを押したら実行
-                if (pad.aButton.isPressed && !startFlag[i])
+            if (Singleton.instance.gamePads[0].yButton.isPressed ||
+                Singleton.instance.gamePads[1].yButton.isPressed ||
+                Singleton.instance.gamePads[2].yButton.isPressed ||
+                Singleton.instance.gamePads[3].yButton.isPressed)
+            {
+                displayState = DisplayState.instruction;
+            }
+            #endregion
+
+            #region シーン切り替えに関する処理
+            if (titleFlag)
+            {
+                // プレイヤーの準備完了確認処理
+                for (int i = 0; i < Singleton.instance.gamePads.Length; i++)
                 {
-                    // シーン遷移用フラグのi番地をtrueに
-                    startFlag[i] = true;
-                    // 各プレイヤーに対応したテキストを更新
-                    TitleSceneManager.Instance.TextChange(i,"OK");
-                    // テキストにDOTweenでアニメーションをつける
-                    TitleSceneManager.Instance.TmpBlink(i);
+                    // i番地に登録されているGamePadを受け取る
+                    var pad = Singleton.instance.gamePads[i];
+
+                    // 受け取ったGamePadがAボタンを押したら実行
+                    if (pad.aButton.isPressed && !startFlag[i])
+                    {
+                        // シーン遷移用フラグのi番地をtrueに
+                        startFlag[i] = true;
+                        // 各プレイヤーに対応したテキストを更新
+                        TitleSceneManager.Instance.TextChange(i, "OK");
+                        // テキストにDOTweenでアニメーションをつける
+                        TitleSceneManager.Instance.TmpBlink(i);
+                    }
                 }
             }
-        }
 
-        // 以下はシーン遷移条件を満たしているかを見る
-        bool allPressedFlag = true;
+            // 以下はシーン遷移条件を満たしているかを見る
+            bool allPressedFlag = true;
 
-        for (int i = 0; i < startFlag.Length; i++)
-        {
-            // falseのフラグが見つかったら
-            if (!startFlag[i])
+            for (int i = 0; i < startFlag.Length; i++)
             {
-                // 遷移条件のフラグをfalseにして遷移できないようにしてforから抜ける
-                allPressedFlag = false;
-                break;
+                // falseのフラグが見つかったら
+                if (!startFlag[i])
+                {
+                    // 遷移条件のフラグをfalseにして遷移できないようにしてforから抜ける
+                    allPressedFlag = false;
+                    break;
+                }
             }
-        }
-        // 条件を満たしたら遷移
-        if (allPressedFlag)
-        {
-            //逃げ側のプレイヤー決定
-            Singleton.instance.playerCondition = UnityEngine.Random.Range(0, 4);
+            // 条件を満たしたら遷移
+            if (allPressedFlag)
+            {
+                //逃げ側のプレイヤー決定
+                Singleton.instance.playerCondition = UnityEngine.Random.Range(0, 4);
 
-            //シーン遷移
-            StartCoroutine(SceneTransition());
+                //シーン遷移
+                StartCoroutine(SceneTransition());
+            }
+            #endregion
+        }
+        else if (displayState == DisplayState.instruction)
+        {
+            TitleSceneManager.Instance.InstructionImageDisplay(true);
+            TitleSceneManager.Instance.InstructionTextChange("Bbutton : Close");
+
+            if (Singleton.instance.gamePads[0].bButton.isPressed ||
+                Singleton.instance.gamePads[1].bButton.isPressed ||
+                Singleton.instance.gamePads[2].bButton.isPressed ||
+                Singleton.instance.gamePads[3].bButton.isPressed)
+            {
+                TitleSceneManager.Instance.InstructionImageDisplay(false);
+                displayState = DisplayState.game;
+            }
         }
     }
 
