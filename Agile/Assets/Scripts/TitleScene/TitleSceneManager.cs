@@ -21,12 +21,22 @@ public class TitleSceneManager : SingletonMonobehaviour<TitleSceneManager>
 
     public void TextChange(int gamePadNumber, string changeText)
     {
-        uiBlink.TextChange(gamePadNumber, changeText);
+        uiBlink.PlayerReadyTextChange(gamePadNumber, changeText);
     }
 
     public void TmpBlink(int gamePadNumber)
     {
         uiBlink.TmpBlink(gamePadNumber);
+    }
+
+    public void InstructionImageDisplay(bool displayFlag)
+    {
+        uiBlink.InstructionImageDisplay(displayFlag);
+    }
+
+    public void InstructionTextChange(string changeText = "")
+    {
+        uiBlink.InstructionTextChange(changeText);
     }
 
     public IEnumerator ImageColorChange()
