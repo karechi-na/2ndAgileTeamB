@@ -5,7 +5,6 @@
 
 
 using DG.Tweening;
-using NUnit.Framework;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -584,7 +583,7 @@ public class PlayerController : MonoBehaviour
                 {
                     nowFireBullet.transform.position = bulletFireTransform[1].position;
                 }
-                nowFireBullet.transform.eulerAngles = transform.eulerAngles;
+                nowFireBullet.transform.eulerAngles = tiltPivot.transform.eulerAngles;
                 nowFireBullet.BulletFire();
             }
             yield return new WaitForSeconds(bulletFireDIstanceTime);
