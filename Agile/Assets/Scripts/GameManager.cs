@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
     public float totalTime = 180.0f;
 
     [Header("各プレイヤーの登録しておくGameObject型配列")]
-    [SerializeField] private GameObject[] players = new GameObject[4];
+    [SerializeField] public GameObject[] players = new GameObject[4];
     private PlayerController[] playerControllers;
 
     //カウントダウン
