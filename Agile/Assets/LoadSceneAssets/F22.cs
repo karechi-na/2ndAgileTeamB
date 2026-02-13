@@ -49,6 +49,8 @@ public class F22 : MonoBehaviour
     [SerializeField] private Vector3 OldPos = Vector3.zero;//直前のフレームでの座標
 
     [SerializeField] private GameObject[] jetParticles = null;
+
+    [SerializeField] private bool isCanControlle = false;
     private void Awake()
     {
         gameObject.tag = "Player";
@@ -129,79 +131,83 @@ public class F22 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //カメラ切り替え
-        if (MyCam != null)
+        if (isCanControlle)
         {
-            if (Input.GetKeyDown(KeyCode.C))
+            //カメラ切り替え
+            if (MyCam != null)
             {
-                FPS = !FPS;
-                MyCam.SendMessage("TargetChange", FPS ? Pilot : TFM);
+                if (Input.GetKeyDown(KeyCode.C))
+                {
+                    FPS = !FPS;
+                    MyCam.SendMessage("TargetChange", FPS ? Pilot : TFM);
+                }
+            }
+            //機体操縦
+            Roll = Input.GetAxis("Horizontal");
+            Pitch = Input.GetAxis("Vertical");
+            //方向舵
+            Rudder.localRotation = Quaternion.Lerp(Rudder.localRotation, Quaternion.Euler(Vector3.up * -90f * Roll), 0.5f);
+            Vector3 RudderAng = Rudder.localEulerAngles;
+            if (RudderAng.y < -180f)
+            {
+                RudderAng.y += 360;
+            }
+            else if (RudderAng.y > 180f)
+            {
+                RudderAng.y -= 360;
+            }
+            RudderAng.y = Mathf.Clamp(RudderAng.y, -45f, 45f);
+            Rudder.localEulerAngles = RudderAng;
+
+            RudderL.localRotation = Quaternion.Lerp(RudderL.localRotation, Quaternion.Euler(Vector3.up * -90f * Roll), 0.5f);
+            Vector3 RudderAngL = RudderL.localEulerAngles;
+            if (RudderAngL.y < -180f)
+            {
+                RudderAngL.y += 360;
+            }
+            else if (RudderAngL.y > 180f)
+            {
+                RudderAngL.y -= 360;
+            }
+            RudderAngL.y = Mathf.Clamp(RudderAngL.y, -45f, 45f);
+            RudderL.localEulerAngles = RudderAngL;
+            //昇降舵
+            Elevator.localRotation = Quaternion.Lerp(Elevator.localRotation, Quaternion.Euler(Vector3.right * 90f * -Pitch), 0.5f);
+            Vector3 ElvAng = Elevator.localEulerAngles;
+            if (ElvAng.x < -180f)
+            {
+                ElvAng.x += 360f;
+            }
+            else if (ElvAng.x > 180f)
+            {
+                ElvAng.x -= 360;
+            }
+            ElvAng.x = Mathf.Clamp(ElvAng.x, -45f, 45f);
+            Elevator.localEulerAngles = ElvAng;
+
+            ElevatorL.localRotation = Quaternion.Lerp(ElevatorL.localRotation, Quaternion.Euler(Vector3.right * 90f * -Pitch), 0.5f);
+            Vector3 ElvAngL = ElevatorL.localEulerAngles;
+            if (ElvAngL.x < -180f)
+            {
+                ElvAngL.x += 360f;
+            }
+            else if (ElvAngL.x > 180f)
+            {
+                ElvAngL.x -= 360;
+            }
+            ElvAngL.x = Mathf.Clamp(ElvAngL.x, -45f, 45f);
+            ElevatorL.localEulerAngles = ElvAngL;
+            //アクセル(六段階)
+            if (Input.GetKeyDown(KeyCode.F))
+            {
+                Accel++;
+            }
+            else if (Input.GetKeyDown(KeyCode.R))
+            {
+                Accel--;
             }
         }
-        //機体操縦
-        Roll = Input.GetAxis("Horizontal");
-        Pitch = Input.GetAxis("Vertical");
-        //方向舵
-        Rudder.localRotation = Quaternion.Lerp(Rudder.localRotation, Quaternion.Euler(Vector3.up * -90f * Roll), 0.5f);
-        Vector3 RudderAng = Rudder.localEulerAngles;
-        if (RudderAng.y < -180f)
-        {
-            RudderAng.y += 360;
-        }
-        else if (RudderAng.y > 180f)
-        {
-            RudderAng.y -= 360;
-        }
-        RudderAng.y = Mathf.Clamp(RudderAng.y, -45f, 45f);
-        Rudder.localEulerAngles = RudderAng;
-
-        RudderL.localRotation = Quaternion.Lerp(RudderL.localRotation, Quaternion.Euler(Vector3.up * -90f * Roll), 0.5f);
-        Vector3 RudderAngL = RudderL.localEulerAngles;
-        if (RudderAngL.y < -180f)
-        {
-            RudderAngL.y += 360;
-        }
-        else if (RudderAngL.y > 180f)
-        {
-            RudderAngL.y -= 360;
-        }
-        RudderAngL.y = Mathf.Clamp(RudderAngL.y, -45f, 45f);
-        RudderL.localEulerAngles = RudderAngL;
-        //昇降舵
-        Elevator.localRotation = Quaternion.Lerp(Elevator.localRotation, Quaternion.Euler(Vector3.right * 90f * -Pitch), 0.5f);
-        Vector3 ElvAng = Elevator.localEulerAngles;
-        if (ElvAng.x < -180f)
-        {
-            ElvAng.x += 360f;
-        }
-        else if (ElvAng.x > 180f)
-        {
-            ElvAng.x -= 360;
-        }
-        ElvAng.x = Mathf.Clamp(ElvAng.x, -45f, 45f);
-        Elevator.localEulerAngles = ElvAng;
-
-        ElevatorL.localRotation = Quaternion.Lerp(ElevatorL.localRotation, Quaternion.Euler(Vector3.right * 90f * -Pitch), 0.5f);
-        Vector3 ElvAngL = ElevatorL.localEulerAngles;
-        if (ElvAngL.x < -180f)
-        {
-            ElvAngL.x += 360f;
-        }
-        else if (ElvAngL.x > 180f)
-        {
-            ElvAngL.x -= 360;
-        }
-        ElvAngL.x = Mathf.Clamp(ElvAngL.x, -45f, 45f);
-        ElevatorL.localEulerAngles = ElvAngL;
-        //アクセル(六段階)
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            Accel++;
-        }
-        else if (Input.GetKeyDown(KeyCode.R))
-        {
-            Accel--;
-        }
+        
         Accel = Mathf.Clamp(Accel, 0, 6);
         //エンジン出力
         if (Accel == 0 && Power > 0)
