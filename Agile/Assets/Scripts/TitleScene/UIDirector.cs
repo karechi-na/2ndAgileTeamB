@@ -67,7 +67,7 @@ public class UIDirector : MonoBehaviour
                         // シーン遷移用フラグのi番地をtrueに
                         startFlag[i] = true;
                         // 各プレイヤーに対応したテキストを更新
-                        TitleSceneManager.Instance.TextChange(i, "OK");
+                        TitleSceneManager.Instance.PlayerReadyTextChange(i, "OK");
                         // テキストにDOTweenでアニメーションをつける
                         TitleSceneManager.Instance.TmpBlink(i);
                     }
@@ -150,10 +150,15 @@ public class UIDirector : MonoBehaviour
                             );
 
         // Imageの色を黒色に
-        yield return TitleSceneManager.Instance.ImageColorChange();
+        TitleSceneManager.Instance.ImageColorChange();
+        yield return TitleSceneManager.Instance.ImageFadeOut(1.0f);
+        TitleSceneManager.Instance.PlayerBackGroundDisplay(true);
+        TitleSceneManager.Instance.PlayerNameDisplay(true);
+        TitleSceneManager.Instance.PlayerReadyTextDisplay(true);
 
         // 文字消す
         TitleSceneManager.Instance.TmpEnabled(false);
+        TitleSceneManager.Instance.LogoEnabled(false);
 
         // 0.5秒待機
         yield return new WaitForSeconds(0.5f);
