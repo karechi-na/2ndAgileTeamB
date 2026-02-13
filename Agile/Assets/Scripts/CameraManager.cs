@@ -20,6 +20,12 @@ public class CameraManager : MonoBehaviour
     [Header("プレイヤーとのz方向の距離")]
     public float cameraDistance = 0.0f;
 
+    [Header("ゲームシーンのマネージャー")]
+    [SerializeField] private GameManager gameManager = null;
+
+    [Header("各プレイヤーが視認できるキャンバスのTransform")]
+    [SerializeField] private Transform[] eyeCanvasUI = null;
+
     private void LateUpdate()
     {
         if (player == null) return;
@@ -45,6 +51,10 @@ public class CameraManager : MonoBehaviour
         //    player.position - transform.position,
         //    player.up
         //);
+        for(int i = 0; i < eyeCanvasUI.Length; i++)
+        {
+            eyeCanvasUI[i].LookAt(gameManager.players[i].transform);
+        }
     }
 
     /// <summary>

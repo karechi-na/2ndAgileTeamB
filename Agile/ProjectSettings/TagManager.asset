@@ -31,10 +31,10 @@ TagManager:
   - Player2CanLook
   - Player3CanLook
   - Player4CanLook
-  - 
-  - 
-  - 
-  - 
+  - Player1NotCanLook
+  - Player2NotCanLook
+  - Player3NotCanLook
+  - Player4NotCanLook
   - 
   - 
   - 
