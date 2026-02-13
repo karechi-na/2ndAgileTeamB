@@ -14,19 +14,24 @@ public class TitleSceneManager : SingletonMonobehaviour<TitleSceneManager>
     [Header("UIŠÖŒW‚ðˆµ‚¤ƒNƒ‰ƒX")]
     [SerializeField] private UIBlink uiBlink = null;
     
+    public void LogoEnabled(bool logoEnabled)
+    {
+        uiBlink.LogoEnabled(logoEnabled);
+    }
+
+    public void ImageColorChange()
+    {
+        uiBlink.ImageColorChange();
+    }
+
+    public IEnumerator ImageFadeOut(float fadeValue)
+    {
+        yield return uiBlink.ImageFadeOut(fadeValue);
+    }
+
     public void TmpEnabled(bool enabledFlag)
     {
         uiBlink.TmpEnebled(enabledFlag);
-    }
-
-    public void TextChange(int gamePadNumber, string changeText)
-    {
-        uiBlink.PlayerReadyTextChange(gamePadNumber, changeText);
-    }
-
-    public void TmpBlink(int gamePadNumber)
-    {
-        uiBlink.TmpBlink(gamePadNumber);
     }
 
     public void InstructionImageDisplay(bool displayFlag)
@@ -39,13 +44,29 @@ public class TitleSceneManager : SingletonMonobehaviour<TitleSceneManager>
         uiBlink.InstructionTextChange(changeText);
     }
 
-    public IEnumerator ImageColorChange()
+    public void PlayerBackGroundDisplay(bool displayFlag)
     {
-        yield return uiBlink.ImageColorChange();
+        uiBlink.PlayerBackGroundDisplay(displayFlag);
     }
 
-    public IEnumerator ImageFadeOut(float fadeValue)
+    public void PlayerNameDisplay(bool displayFlag)
     {
-        yield return uiBlink.ImageFadeOut(fadeValue);
+        uiBlink.PlayerNameDisplay(displayFlag);
     }
+
+    public void PlayerReadyTextDisplay(bool displayFlag)
+    {
+        uiBlink.PlayerReadyTextDisplay(displayFlag);
+    }
+
+    public void PlayerReadyTextChange(int gamePadNumber, string changeText)
+    {
+        uiBlink.PlayerReadyTextChange(gamePadNumber, changeText);
+    }
+
+    public void TmpBlink(int gamePadNumber)
+    {
+        uiBlink.TmpBlink(gamePadNumber);
+    }
+
 }
