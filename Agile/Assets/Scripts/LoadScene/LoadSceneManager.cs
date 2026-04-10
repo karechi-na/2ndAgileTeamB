@@ -1,6 +1,9 @@
+//===================================================================
+// 担当：スズキ
+//===================================================================
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 using UnityEngine.AddressableAssets;
 using System.Collections;
 
